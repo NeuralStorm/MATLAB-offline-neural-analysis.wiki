@@ -1,0 +1,1 @@
+Currently the functions have two dependencies: the Matlab Offline Files SDK from [Plexon](https://plexon.com/software-downloads/#software-downloads-SDKs) and the RECFIELD TOOLBOX (citation pending).
