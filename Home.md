@@ -5,7 +5,7 @@ It is important to remember that this library is still being actively worked on 
 ## Current Functions:
 1. main.m
 2. parser.m
-3. calculate_PSTH.m (this name will be changed to format_PSTH.m)
+3. format_PSTH.m
 4. graph_PSTH.m
 5. crude_bootstrapper.m
 6. crude_classifier.m
