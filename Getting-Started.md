@@ -3,13 +3,13 @@ The raw *.plx files passed into the analysis pipeline have a required naming con
 
 `animalGroup.animalId.experimentGroup.recordingSession.recordingDate.plx` where the recording date follows the format YYYYMMDD.
 
-ex: `EX.01.control.1.20190101.plx`
+ex: `EX.01.control.1.20190101.plx` and their type requirements are the following: `str.int.str.int.int.plx`
 
 However, this naming format will soon be changed to the following format:
 
 `animalGroupAnimalId_experimentGroup_recordingSession_recordingDate.plx` where the recording date follows the same date format of YYYYMMDD.
 
-ex: `EX01_control_1_20190101.plx`
+ex: `EX01_control_1_20190101.plx` and their type requirements are the following: `str.str.int.int.plx`
 
 # Initial Directory Structure
 In order to run any of the code, the files must be organized in a certain way since the program makes certain assumption about file structure as it processes the data. The code is meant to run batch analysis on multiple animals so it expects a main directory with several sub-directories. Each sub-directory corresponds to a specific animal and inside the sub-directory should be all of the .plx or .pl2 files to be analyzed, as shown below.
@@ -19,21 +19,25 @@ ___
 Animal
      ├──Animal_1
      │      ├──*.plx
-     │      └──Animal_1_labels.csv
+     │      └──Animal.1.labels.csv
      └──Animal_2
             ├──*.plx
-            └──Animal_2_labels.csv
+            └──Animal.2.labels.csv
 ```
+Side note: The naming convention for the labels file will also change to `animalId_labels.csv`. (Ex: `animal1_labels.csv`).
 ___
 # Labels
 As you might have noticed, a labels file is also needed in each sub-directory, which is needed to label the channels for all future processing after the initial parsing. 
 ## Example labels.csv:
 
-| Channels      | Label         | value |
-| ------------- |:-------------:| -----:|
-| sig001a       | Right         | 1     |
-|     ...       |      ...      |  ...  |
-| sig064d       | Left          |     2 |
+| Channels      | Label         | Value |RecordingSession|Date     |Notes|
+| :-----------: |:-------------:| :----:|:--------------:|:-------:|:---:|
+| sig001a       | Right         | 1     |1               |YYYYMMDD |Blah |
+|     ...       |      ...      |  ...  |...             |...      |...  |
+| sig064d       | Left          |     2 |1               |YYYYMMDD |Blah |
+| sig001a       | Right         | 1     |2               |YYYYMMDD |Blah |
+|     ...       |      ...      |  ...  |...             |...      |...  |
+| sig064d       | Left          |     2 |2               |YYYYMMDD |Blah |
 ___
 # More on Directory Structure
 After the files are finished being parsed, a new directory will appear. Depending on what functions are run in the main, it will alter add directories or append the information onto the files. This is what the overall structure will look like after running multiple functions.
