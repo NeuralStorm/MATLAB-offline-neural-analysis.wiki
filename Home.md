@@ -12,6 +12,7 @@ It is important to remember that this library is still being actively worked on 
 7. confusion_matrix.m (Will likely be removed in the future)
 8. synergy_redundancy.m (Parameters and expectations for how this works will likely change)
 9. csv_exporter.m
+10. readVariables.m
 
 ## Future Progression:
 Receptive field analaysis functions
