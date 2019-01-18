@@ -1,0 +1,1 @@
+The readVariables.m function is a function that takes variables and their corresponding values and exports them into an excel document in the Tilt_Project folder. To do this, call the function in your code and input all the variables that the user wants in the excel sheet. The function will prompt the user to select the folder in which to put the excel document.
