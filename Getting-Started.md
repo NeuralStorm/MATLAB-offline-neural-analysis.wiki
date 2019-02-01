@@ -1,13 +1,15 @@
 # Filename Convention
 The raw *.plx files passed into the analysis pipeline have a required naming convention that must be followed. Currently that convention looks a little like this:
 
-`animalGroup.animalId.experimentGroup.recordingSession.recordingDate.plx` where the recording date follows the format YYYYMMDD.
+EXA = Study ID; 001 = Animal ID; ExperimentalGroup =control, sham, etc; # = recording session; YYYYMMDD = date
+
+`EXA.001.ExperimentalGroup.#.YYYYMMDD.plx`
 
 ex: `EX.01.control.1.20190101.plx` and their type requirements are the following: `str.int.str.int.int.plx`
 
 However, this naming format will soon be changed to the following format:
 
-`animalGroupAnimalId_experimentGroup_recordingSession_recordingDate.plx` where the recording date follows the same date format of YYYYMMDD.
+`EXA001_ExperimentalGroup_#_YYYYMMDD.plx`
 
 ex: `EX01_control_1_20190101.plx` and their type requirements are the following: `str.str.int.int.plx`
 
