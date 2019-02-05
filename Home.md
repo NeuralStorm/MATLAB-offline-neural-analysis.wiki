@@ -7,12 +7,10 @@ It is important to remember that this library is still being actively worked on 
 2. parser.m
 3. format_PSTH.m
 4. graph_PSTH.m
-5. crude_bootstrapper.m
-6. crude_classifier.m
-7. confusion_matrix.m (Will likely be removed in the future)
-8. synergy_redundancy.m (Parameters and expectations for how this works will likely change)
-9. csv_exporter.m
-10. readVariables.m
+5. receptive_field_analysis.m
+6. nv_calculation.m
+7. z_score_nv.m
+8. readVariables.m
 
 ## Future Progression:
 Receptive field analaysis functions
