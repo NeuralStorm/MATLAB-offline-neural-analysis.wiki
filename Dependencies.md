@@ -5,4 +5,4 @@ The offline SDK is necessary for parser.m to extract out the information from th
 The scrollsubplot is required to make the region plots that contain all the channels' psth in a single .fig file. You can either: 1) Always keep make_subplot as false or 2) Download and add [scrollsubplot.m](https://www.mathworks.com/matlabcentral/fileexchange/7730-scrollsubplot) to Matlab's  path.
 
 # NeuroToolbox
-TBA -- Needed for the crudeboostrapper and classifier which currently don't work.
+TBD
