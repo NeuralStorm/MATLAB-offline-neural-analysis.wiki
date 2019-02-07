@@ -9,23 +9,88 @@ None, instead you tweak the parameters inside of `main.m`.
 ## Global Parameters
 These parameters are unique to `main.m` alone and does not apply to the other functions. These control the parameters for each step of the analysis that you are running.
 
+- label_channels - labels channels after files are finished being parsed. If the parser is ran then this must also be true, but this can be ran to relabel the channels as long as the parsed files exist.  
+  - true: labels channels according to labels csv (must also be true if parse_files is true).  
+  - false: does not label channels  
 - bin_size - sets the bin size for the PSTH
 - pre_time - time window before the event, pre and post times do not have to be equal
 - post_time - time window after event, pre and post times do not have to be equal
 - ignored_animals - Give exact name of directory inside of data directory that you want skipped
 
 ## Parser Parameters
+### Purpose: parse data out of .plx files
+
+- parse_files - Controls if the raw .plx files are parsed -> should only need to parse files once
+  - true: parses .plx files (label_channels MUST also be true)
+  - false: skips parsing
 - total_trials - How many times an event was repeated going to be depricated (still used in neural_trajectories)
 - total_events - Tells the code how many events to look for
 - trial_lower_bound - Acts as a lower bound when finding events in the parser. Event channels with less than the lower bound will be skipped.
 - is_non_strobed_and_strobed - Used to tell the parser if there is both strobed and non strobed animals in the animal set.  
-If animal set is only strobed -> will use strobed event values  
-If animal set is only non-strobed -> will use event channel to label events
+  - true: Use the event map to map the non-strobed events to strobed events
+  - false:
+    - strobed only: will use strobed event values  
+    - non-strobed only: will use event channel to label events
 - event_map - Used to map non strobbed animal events to strobed event values -> assumes event channels are in categorical order
 
 ## Format PSTH Parameters
+### Purpose: Creates PSTH by lining up channel timestamps and event timestamps
+- create_psth - Controls if format_PSTH is ran
+  - true: creates PSTH  
+  - false: does not create the PSTH  
 - wanted_events - If left empty, wanted_events will default to all events above lower threshold. To select specific events, you must know the specific channel the event happened in
 - trial_range - Inclusive Range, if left empty it will use all available event. Otherwise, it will cut all trials outside of the range. ex: [1 300] would look at trials 1 through 300 and ignore any trials afterwards
+
+## Receptive Field Analysis Parameters
+### Purpose: Does a receptive field analysis on the PSTHs
+
+- rf_analysis - Controls if receptive field analysis is ran
+  - true: receptive field analysis will be ran on the PSTHs
+  - false: receptive field analysis is skipped
+- span - number of bins, centered on the current bin the moving average filter will be applied to
+- threshold_scale - avg background activity + threshold_scale * standard deviation(background activity)
+- sig_bins - determines how many consecutive bins are needed for significant response
+- sig_check - Significant response first checks if there are enough consecutive bins and then applies one of the two tests below
+  - 0 = no statistical testing;
+  - 1 = two-sample t test on pre and post psth;
+  - 2 = unpaired two-sample Kolmogorov-Smirnov test on pre and post psth
+
+## Graph PSTH Parameters
+### Purpose: Visual sanity check of PSTHs (saves figures as .fig and .png)
+
+- make_psth_graphs - Controls if PSTH plots are made. 
+  - true: plot the PSTH with event start and
+     - Significant neurons: event start, threshold, first, and last bin latency
+     - Nonsignificant neurons: event start and threshold
+  - false: plot PSTH with event start
+- make_region_subplot - Controls if a .fig image is made with all the PSTHs from a given region is created
+  - true: will make individual plots and region subplots
+    - [Requires scroll subplot dependency](https://www.mathworks.com/matlabcentral/fileexchange/7730-scrollsubplot)
+  - false: Will only make individual plots
+- sub_columns - determines how many columns are in the subplot
+
+## Normalized Variance Parameters
+### Purpose: Examine the variance of channels before event onset
+
+- nv_analysis - Controls if normalized variance is calculated
+  - true: calculates the normalized variance
+  - false: does not do calculate the normalized variance
+- epsilon - Used to prevent accidental division by 0
+- norm_var_scaling - Used to scale the normalized variance depending on filter
+- separate_events - Determines whether or not the event sets are combined or not for the normalized variance typically you will want to keep events separated
+  - true: Keeps events in separate sets
+  - false: Combines events into the same set
+
+## Information Analysis Parameters
+### Purpose: Looks at overall information carried by the channels
+
+- info_analysis - Controls if bootstrapping and other forms of information analysis is ran
+  - true: bootstraps data
+  - info_analysis = false: does not do the information analysis
+- unit_classification - Controls population or single unit classification
+  - True: unit classification
+  - False: population classification
+- boot_iterations - Sets how many bootstrap iterations are done (1 = classification only)
 
 # Output parameters
 This function does not explicitly output anything, but the functions that you call will have various outputs and saved files. Please see the representative documentation for each function call.
