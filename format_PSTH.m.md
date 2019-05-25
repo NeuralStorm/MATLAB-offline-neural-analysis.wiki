@@ -1,0 +1,21 @@
+# Purpose
+Given neuron spike times and event spike times, creates a relative response matrix with dimensionality Trials X (Neurons * Total bins) with a window from pre time to post time with bin size steps. The summation of the columns of the relative response matrix gives the overall PSTH for the each neuron across all trials. These are normalized by number of trials for each event.
+# Input
+event_ts: Dimensionality: total trials X 2. Column 1 contains the event label for the trial time stamp. Column 2 trial time stamp sorted chronologically.
+* labeled_neurons: 
+* bin_size: Determines how big the bin will be when binning the neuron spike times in event window.
+* pre_time: Determine how long of a window to take before event onset.
+* post_time: Determine how long of a window to take after event onset.
+* wanted_events: Array of events that you want to analyze. Must match event labels in event_ts. If left empty, takes all events in event_ts.
+* trial_range: Determines what trials to be used when creating the PSTH. If left empty, it uses all trials.
+# Output
+* event_struct: Struct with the following fields:
+  * all_events: Cell array with dimensions events x 2. Column 1 contains event labels while column 2 contains a cell array with sorted timestamps for given event.
+  * region_name(s): region name is determined by the label_neurons.m function which reads and labels channels based on the labels csv file. This region field is a nested struct with the following fields:  
+    * relative_response: Matrix with dimension: trials x (neurons * total bins)
+    * event_label: Nested struct with the following fields:
+      * relative response: Matrix with dimension: event trials x (neurons * total bins)
+      * norm_pre_time_activity:
+      * norm_post_time_activity:
+* event_ts: Will likely be removed soon. Same event_ts as the input.
+* event_strings: Will likely be removed soon. Automated event labels. (Let's say you had 1 as an event, this will be formatted as event_1)
