@@ -1,6 +1,7 @@
 # Welcome to the Tilt-Project wiki!
 Here you will find brief explanations of each of the functions, the parameters expected, data formats expected, and the outputs of each function.
 It is important to remember that this library is still being actively worked on and a lot of these functions will likely drastically change in the future. This library is in a crude form right now.
+## Envisioned scope for batch analysis and directions
 
 ## Current Functions:
 1. main.m
@@ -9,8 +10,3 @@ It is important to remember that this library is still being actively worked on 
 4. graph_PSTH.m
 5. receptive_field_analysis.m
 6. nv_calculation.m
-7. z_score_nv.m
-8. readVariables.m
-
-## Future Progression:
-Receptive field analaysis functions
