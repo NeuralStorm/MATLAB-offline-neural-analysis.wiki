@@ -1,5 +1,5 @@
 # Purpose
-This is effectively the master function that controls what happens with the raw data and what forms of analysis are ran for it. On the first batch analysis, you must run `parser.m` and `label_neurons.m` to extract out the details from the original .plx files.
+This is effectively the master function that controls what happens with the raw data and what forms of analysis are ran for it. On the first batch analysis, you must run `parser.m` and `label_neurons.m` to extract out the details from the original .plx files and to label the neurons. Below you will find the parameters that you can set in the config file.
 
 # Parameters
 
@@ -18,7 +18,8 @@ These parameters are unique to `main.m` alone and does not apply to the other fu
 - ignored_animals - Give exact name of directory inside of data directory that you want skipped
 
 ## Parser Parameters
-### Purpose: parse data out of .plx files
+### Purpose
+Parse data out of .plx files
 
 - parse_files - Controls if the raw .plx files are parsed -> should only need to parse files once
   - true: parses .plx files (label_channels MUST also be true)
@@ -34,7 +35,8 @@ These parameters are unique to `main.m` alone and does not apply to the other fu
 - event_map - Used to map non strobbed animal events to strobed event values -> assumes event channels are in categorical order
 
 ## Format PSTH Parameters
-### Purpose: Creates PSTH by lining up channel timestamps and event timestamps
+### Purpose
+Creates PSTH by lining up channel timestamps and event timestamps
 - create_psth - Controls if format_PSTH is ran
   - true: creates PSTH  
   - false: does not create the PSTH  
@@ -56,7 +58,8 @@ These parameters are unique to `main.m` alone and does not apply to the other fu
   - 2 = unpaired two-sample Kolmogorov-Smirnov test on pre and post psth
 
 ## Graph PSTH Parameters
-### Purpose: Visual sanity check of PSTHs (saves figures as .fig and .png)
+### Purpose
+Visual sanity check of PSTHs (saves figures as .fig and .png)
 
 - make_psth_graphs - Controls if PSTH plots are made. 
   - true: plot the PSTH with event start and
@@ -70,7 +73,8 @@ These parameters are unique to `main.m` alone and does not apply to the other fu
 - sub_columns - determines how many columns are in the subplot
 
 ## Normalized Variance Parameters
-### Purpose: Examine the variance of channels before event onset
+### Purpose
+Examine the variance of channels before event onset
 
 - nv_analysis - Controls if normalized variance is calculated
   - true: calculates the normalized variance
@@ -81,16 +85,28 @@ These parameters are unique to `main.m` alone and does not apply to the other fu
   - true: Keeps events in separate sets
   - false: Combines events into the same set
 
-## Information Analysis Parameters
-### Purpose: Looks at overall information carried by the channels
+## PSTH Classification
+### Purpose
+Classifies each trial with a leave one out process to create event templates and taking the Euclidean distance for each bin between the event template and the trial template. The minimum distance found from taking the Euclidean distance from each event template is the classified event. This process can then be bootstrapped to find the random information and correct the information found from the confusion matrix generated from the classification process.
+- psth_classify - Controls if psth classification is ran
+  - psth_classify = true: classifies region population and unit data
+  - psth_classify = false: does not classify the data
+- bootstrap_classifier - Controls if psth classification is ran
+  - True: bootstraps region population and unit data
+  - False: does not bootstrap the data
+- boot_iterations      - Sets how many bootstrap iterations are done (1 = classification only)
+- calc_syn_red         - Contols if synergy redundancy calculation is made based on classification
+- bootstrap_classifier - Controls if psth classification is ran
+  - True: uses corrected information found from bootstrapping
+  - False: Uses classifier information
 
-- info_analysis - Controls if bootstrapping and other forms of information analysis is ran
-  - true: bootstraps data
-  - info_analysis = false: does not do the information analysis
-- unit_classification - Controls population or single unit classification
-  - True: unit classification
-  - False: population classification
-- boot_iterations - Sets how many bootstrap iterations are done (1 = classification only)
+## Information Analysis Parameters
+### Purpose
+Find the timing and count entropies for events as well as the mutual information.
+
+- info_analysis - Controls if mutual information is calculated for dataset
+  - True: Finds mutual info analysis
+  - False: Skips mutual info analysis
 
 # Output parameters
 This function does not explicitly output anything, but the functions that you call will have various outputs and saved files. Please see the representative documentation for each function call.
