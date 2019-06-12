@@ -30,40 +30,7 @@ Side note: The naming convention for the labels file will also change to `animal
 ___
 There are two expected .csv files required to run `main.m`: (1) a config file and (2) a label file.
 # Config
-The config file specifies the parameters that control the analysis that main runs on your dataset. A config file needs to present in every animal directory with the variables listed below and their value. Below you will find a table of the variables, the expected types, the description, and where the variables are used.
-
-|Variable Name|Type| Description |Variable use|
-|:-----------:|:--:| :----------:|:----------:|
-|label_channels|Boolean|Controls if neurons are labeled according to labels csv|Determines later structure fields.|
-|bin_size|Float or int|Size of bin to bin neural activity|format_PSTH, graph_PSTH, influences receptive field analysis|
-|pre_time|Float or int| Pre time window before event onset|format_PSTH, graph_PSTH, influences receptive field analysis and normalized variance analysis|
-|post_time|Float or int|Post time window after event onset|format_PSTH, graph_PSTH, influences receptive field analysis|
-|ignore_animal|Boolean|Controls if animal will be ignored in analysis|Top level, controls if animal is even looked at.|
-|parse_files|Boolean|Controls if .plx files are parsed|parser|
-|total_trials|Int|Total trials for each event|parser|
-|trial_lower_bound|Int|Lower limit of expected trials for each event|parser|
-|total_events|Int|How many events are there|parser|
-|is_non_strobed_and_strobed|Boolean|Controls mapping between strobed and non strobed recordings|parser|
-|event_map|Array of ints|Control how event channels are mapped when above is true. Can be left empty if above is false.|parser|
-|create_psth|Boolean|Controls if PSTH is created from data|format_psth|
-|trial_range|Array with 2 ints|Inclusive range that will slice the trial timestamps within range. If left empty, it will look at all events.|format_psth and everything downstream|
-|wanted_events|Array of ints|Controls which events are analyzed. If empty, it looks at all events.|format_psth and everything downstream|
-|rf_analysis|Boolean|Controls if receptive field analysis is ran.|receptive_field_analysis|
-|span|Int|Controls how many bins are smoothed for receptive field analysis.|receptive_field_analysis|
-|threshold_scale|Float or int|Determines how many standard deviation of the background firing rate the threshold is scaled by|receptive_field_analysis|
-|sig_bins|Int|Determines how many consecutive bins are needed above threshold for a response to be significant.|receptive_field_analysis|
-|sig_check|Int|Determines how a significant response is determined. 0: Only uses the threshold and consecutive bins. 1: Uses two-sample t test on pre and post psth 2: unpaired two-sample Kolmogorov-Smirnov test on pre and post psth|receptive_field_analysis|
-|make_psth_graphs|Boolean|Creates PSTH graphs from the PSTH.|graph_PSTH|
-|make_region_subplot|Boolean|Creates a single .fig with all of the neurons PSTH for a given region.|graph_PSTH|
-|sub_columns|Int|Determines how many PSTHs are plotted on a given row.|graph_PSTH|
-|nv_analysis|Boolean|Controls if the normalized variance analysis is ran on the dataset.|nv_calc|
-|epsilon|Float|Constant used to prevent division by zero. See Chruchland et al. 2006 for more details.|nv_calc|
-|norm_var_scaling|Float|Used to scale the normalized variance depending on filter. See Chruchland et al. 2006 for more details.|nv_calc
-|separate_events|Boolean|Controls if event trials are separated or combined for the normalized variance analysis.|nv_calc|
-|info_analysis|Boolean|Controls if mutual information analysis and the PSTH classifier is ran.|mutual_info, PSTH classifier|
-|unit_classification|Boolean|Controls if the PSTH classifier tries to classify trials with the region population or individual neurons.|PSTH classifier|
-|boot_iterations|Int|Controls how many bootstrap iterations are ran to remove the random information from the information extraction from the PSTH based classifier.|PSTH classifier|
-
+The config file specifies the parameters used throughout your analysis and controls how the analysis is ran. A config file needs to present in every animal directory with the variables listed below and their value. See the [Config CSV wiki](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config) for more information.
 
 # Labels
 As you might have noticed, a labels file is also needed in each sub-directory, which is needed to label the channels for all future processing after the initial parsing. 
