@@ -21,12 +21,13 @@ ___
 Animal
      ├──Animal_1
      │      ├──*.plx
-     │      └──Animal.1.labels.csv
+     │      ├──StudyAnimalId_config.csv
+     │      └──StudyAnimalId_labels.csv
      └──Animal_2
             ├──*.plx
-            └──Animal.2.labels.csv
+            ├──StudyAnimalId_config.csv
+            └──StudyAnimalId_labels.csv
 ```
-Side note: The naming convention for the labels file will also change to `animalId_labels.csv`. (Ex: `animal1_labels.csv`).
 ___
 There are two expected .csv files required to run `main.m`: (1) a config file and (2) a label file.
 # Config
