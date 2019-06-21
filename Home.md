@@ -3,10 +3,12 @@ Here you will find brief explanations of each of the functions, the parameters e
 It is important to remember that this library is still being actively worked on and a lot of these functions will likely drastically change in the future. This library is in a crude form right now.
 ## Envisioned scope for batch analysis and directions
 
-## Current Functions:
-1. main.m
-2. parser.m
-3. format_PSTH.m
-4. graph_PSTH.m
-5. receptive_field_analysis.m
-6. nv_calculation.m
+## Current Scope:
+1. Main: Controls analysis flow
+2. Parser: Parses .plx and .pl2 into expected data structures
+3. PSTH formatter: Format data into PSTH format
+4. PSTH grapher: Graphs PSTHs for sanity checks
+5. Receptive Field: Checks for significant response and finds attributes of response if significant
+6. Normalized Variance: Looks at how variance of background firing rate changes across sessions
+7. PSTH Classifier: Classifies trial by creating PSTH templates from trials using leave one out
+8. PSTH bootstrapper: Shuffles trial labels to find random info in classifier
