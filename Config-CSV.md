@@ -66,6 +66,7 @@ ICA is done by EEGLab. Therefore, you must have EEGLab in order to run this anal
 |max_steps|Int|Max training steps, default = 512|calc_ica|When ic_analysis true|
 |bias|String|bias adjustment, default = 'on'|calc_ica|When ic_analysis true|
 |momentum|float|Training momentum [0<#<1], default = 0|calc_ica|When ic_analysis true|
+|rnd_reset|boolean|Control if random seed is reset to return same decmposition. Default = false|calc_ica|When ic_analysis true|
 |verbose|String|Give detailed messages in terminal. default = 'off'|calc_ica|When ic_analysis true|
 
 ### Receptive Field Analysis
@@ -146,5 +147,6 @@ Once you have chosen the PSTH format or the MNTS format followed by PCA or ICA, 
 |max_steps|512|
 |bias|on|
 |momentum|0|
+|rnd_reset|0|
 |verbose|off|
 
