@@ -60,7 +60,7 @@ ICA is done by EEGLab. Therefore, you must have EEGLab in order to run this anal
 |ic_pc|int|#pcs used for ICA, default = 0|calc_ica|When ic_analysis true|
 |extended|Int|# blocks for extended-ica|calc_ica|When ic_analysis true|
 |sphering|String|'on': spheres data, 'off': doesnt sphere data, default = 'on'|calc_ica|When ic_analysis true|
-|anneal|Float|controls speed of convergence. (0, 1] default: .9, if extended: .98|calc_ica|When ic_analysis true|
+|anneal|Float or string|controls speed of convergence. Can set anneal to default for defaults. (0, 1] default: .9, if extended: .98|calc_ica|When ic_analysis true|
 |anneal_deg|Int|Weight change for anneal, default = 70|calc_ica|When ic_analysis true|
 |stop|Float or string|Stops training when weight change is less than stop. Can set stop to default for default action. default = 1e-6, tot channels < 33, default = 1e-7|calc_ica|When ic_analysis true|
 |max_steps|Int|Max training steps, default = 512|calc_ica|When ic_analysis true|
@@ -141,7 +141,7 @@ Once you have chosen the PSTH format or the MNTS format followed by PCA or ICA, 
 |ic_pc|0|
 |extended|0|
 |sphering|on|
-|anneal|0.9|
+|anneal|default|
 |anneal_deg|70|
 |stop|default|
 |max_steps|512|
