@@ -2,7 +2,26 @@
 Given neuron spike times and event spike times, creates a relative response matrix with dimensionality Trials X (Neurons * Total bins) with a window from pre time to post time with bin size steps. The summation of the columns of the relative response matrix gives the overall PSTH for the each neuron across all trials. These are normalized by number of trials for each event.
 # Input
 event_ts: Dimensionality: total trials X 2. Column 1 contains the event label for the trial time stamp. Column 2 trial time stamp sorted chronologically.
-* labeled_neurons: 
+* labeled_neurons: Struct with fields for each region in the dataset. The units are organized by regions and the raw information for the region units is stored in a cell array for each region.   
+----
+## Example Struct
+### labeled_neurons =   
+1x1 struct with (# of region) fields:  
+  * left: (# of units) x 6 cell array  
+  * right: (# of units) x 6 cell array  
+### labeled_neurons.right =
+|Unit Name|Region Name| Region Value|Unit Timestamps|Recording Date|Notes|
+|:-------:|:---------:|:-----------:|:-------------:|:------------:|:---:|
+|sig001a|right|1|# timestamps x 1 double array|112015|Good SNR|
+|&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|
+|sig015a|right|1|# timestamps x 1 double array|112015|Bad SNR|
+### labeled_neurons.left =
+|Unit Name|Region Name| Region Value|Unit Timestamps|Recording Date|Notes|
+|:-------:|:---------:|:-----------:|:-------------:|:------------:|:---:|
+|sig016a|left|2|# timestamps x 1 double array|112015|Good SNR|
+|&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|
+|sig032a|left|2|# timestamps x 1 double array|112015|Bad SNR|
+-----
 * bin_size: Determines how big the bin will be when binning the neuron spike times in event window.
 * pre_time: Determine how long of a window to take before event onset.
 * post_time: Determine how long of a window to take after event onset.
