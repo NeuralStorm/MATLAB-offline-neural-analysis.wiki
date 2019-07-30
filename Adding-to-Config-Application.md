@@ -18,3 +18,7 @@
 ## To add in default values for variables
 
 UPDATE THIS SECTION
+
+## Adding tool tip to variables
+
+UPDATE THIS SECTION
