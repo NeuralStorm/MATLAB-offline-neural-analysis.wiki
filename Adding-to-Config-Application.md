@@ -15,6 +15,6 @@
 2. When adding the variable string and variable value to the arrays, do an if statement to check to see if that app component is enabled or not. If it is add it, if not do nothing.
 3. For enabling and disabling the variable, go to the checkButtons function and go to the if statement that checks to see whether the dependent variable is set to true or not. In the if statement set the enable and editable fields of the app component to 'on' or 'off' depending on the dependent variable. If the variable is not an edit field, then do not change the editable field of the app component as this will allow users to add in their own values (ex. dropdown component).
 
-## To add in default values
+## To add in default values for variables
 
 UPDATE THIS SECTION
