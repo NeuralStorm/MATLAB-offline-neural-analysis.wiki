@@ -69,6 +69,7 @@ ICA is done by EEGLab. Therefore, you must have EEGLab in order to run this anal
 |rnd_reset|boolean|Control if random seed is reset to return same decmposition. Default = false|calc_ica|When ic_analysis true|
 |verbose|String|Give detailed messages in terminal. default = 'off'|calc_ica|When ic_analysis true|
 
+
 ### Receptive Field Analysis
 |Variable Name|Type| Description |Variable use|Required|
 |:-----------:|:--:| :----------:|:----------:|:------:|
@@ -77,14 +78,21 @@ ICA is done by EEGLab. Therefore, you must have EEGLab in order to run this anal
 |sig_bins|Int|# consecutive bins needed above threshold for significance|rf_analysis|When rf_analysis true|
 |sig_check|Int|Control statistical check for significant response|rf_analysis|When rf_analysis true|
 ---
+
+
 ## Remaining Analysis Options
 Once you have chosen the PSTH format or the MNTS format followed by PCA or ICA, these are the remaining analysis that can be ran on the subsequent PSTHs generated from above.
+
+
 ### PSTH Graphing
 |Variable Name|Type| Description |Variable use|Required|
 |:-----------:|:--:| :----------:|:----------:|:------:|
 |make_region_subplot|Boolean|Plot all units on single .fig|graph_PSTH|When make_psth_graphs true|
-|sub_columns|Int|How many PSTHs plotted on row.|graph_PSTH|When make_psth_graphs true|
+|sub_columns|Int|# columns shown in subplot figure per scroll|graph_PSTH|When make_psth_graphs true|
+|sub_rows|Int|# rows shown in subplot figure per scroll|graph_PSTH|When make_psth_graphs true|
 ---
+
+
 ### Normalized Variance Analysis
 |Variable Name|Type| Description |Variable use|Required|
 |:-----------:|:--:| :----------:|:----------:|:------:|
@@ -92,6 +100,8 @@ Once you have chosen the PSTH format or the MNTS format followed by PCA or ICA, 
 |norm_var_scaling|Float|Scale the normalized variance|nv_calc|When nv_analysis true|
 |separate_events|Boolean|Separate event trials or combine all trials|nv_calc|When nv_analysis true|
 ---
+
+
 ### PSTH Classifier
 |Variable Name|Type| Description |Variable use|Required|
 |:-----------:|:--:| :----------:|:----------:|:------:|
@@ -131,6 +141,7 @@ Once you have chosen the PSTH format or the MNTS format followed by PCA or ICA, 
 |sig_check|1|
 |make_region_subplot|true|
 |sub_columns|4|
+|sub_rows|2|
 |epsilon|0.01|
 |norm_var_scaling|0.2|
 |separate_events|false|
