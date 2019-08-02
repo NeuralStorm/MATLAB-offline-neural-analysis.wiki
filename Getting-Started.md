@@ -1,17 +1,17 @@
 # Filename Convention
-The raw *.plx files passed into the analysis pipeline have a required naming convention that must be followed. Currently that convention looks a little like this:
-
+The raw *.plx/*.pl2 files passed into the analysis pipeline have a required naming convention that must be followed. Currently that convention looks a little like this:
+## New File Format
 EXA = Study ID; 001 = Animal ID; ExperimentalGroup =control, sham, etc; # = recording session; YYYYMMDD = date
 
+`EXA001_ExperimentalGroup_#_YYYYMMDD_option.plx`
+
+ex: `EX01_control_1_20190101.plx` and their type requirements are the following: `str_str_int_int_string.plx`
+
+
+## Old File Format
 `EXA.001.ExperimentalGroup.#.YYYYMMDD.plx`
 
 ex: `EX.01.control.1.20190101.plx` and their type requirements are the following: `str.int.str.int.int.plx`
-
-However, this naming format will soon be changed to the following format:
-
-`EXA001_ExperimentalGroup_#_YYYYMMDD.plx`
-
-ex: `EX01_control_1_20190101.plx` and their type requirements are the following: `str.str.int.int.plx`
 
 # Initial Directory Structure
 In order to run any of the code, the files must be organized in a certain way since the program makes certain assumption about file structure as it processes the data. The code is meant to run batch analysis on multiple animals so it expects a main directory with several sub-directories. Each sub-directory corresponds to a specific animal and inside the sub-directory should be all of the .plx or .pl2 files to be analyzed, as shown below.
