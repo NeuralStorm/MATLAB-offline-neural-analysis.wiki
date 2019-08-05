@@ -12,8 +12,7 @@ For each region:
                 offset time = spike set - trial timestamp
                 binned response = histcounts(offset time, event window)
 ```
-The pseudo code above shows how the code goes through and bins the data. In matlab, histcounts takes the event window as edges from pre time < step
-
+The pseudo code above shows how the code goes through and bins the data. In matlab, histcounts takes the event window as edges for the histogram. Each bin is inclusive on the left side and exclusive on the right ( (] ), except for the last bin which is inclusive on both sides ( () ). The relative response matrix is build trial by trial as the code iterates in alphabetical order of events and then chronological order of trials. The PSTH is defined as the sumation of the columns (the sum of all bins across all trials) and is normalized by the number of total events during the organization.
 
 # Input
 event_ts: Dimensionality: total trials X 2. Column 1 contains the event label for the trial time stamp. Column 2 trial time stamp sorted chronologically.
