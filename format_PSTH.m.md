@@ -1,5 +1,20 @@
 # Purpose
 Given neuron spike times and event spike times, creates a relative response matrix with dimensionality Trials X (Neurons * Total bins) with a window from pre time to post time with bin size steps. The summation of the columns of the relative response matrix gives the overall PSTH for the each neuron across all trials. These are normalized by number of trials for each event.
+---
+# Algorithm
+The PSTH is formatted by going through the following layers:  
+```m
+event window = pre time: bin size (step): post time
+For each region:
+    For each event:
+        For each spike set:
+            For each trial timestamp:
+                offset time = spike set - trial timestamp
+                binned response = histcounts(offset time, event window)
+```
+The pseudo code above shows how the code goes through and bins the data. In matlab, histcounts takes the event window as edges from pre time < step
+
+
 # Input
 event_ts: Dimensionality: total trials X 2. Column 1 contains the event label for the trial time stamp. Column 2 trial time stamp sorted chronologically.
 * labeled_neurons: Struct with fields for each region in the dataset. The units are organized by regions and the raw information for the region units is stored in a cell array for each region.   
