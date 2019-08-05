@@ -3,7 +3,6 @@ To determine if a response is significant or not and if the response is signific
 
 # Algorithm
 ```m
-event window = pre time: bin size (step): post time
 For each region:
   For each event:
     For each spike set:
@@ -18,4 +17,33 @@ For each region:
       if is_sig
         calculate receptive field measures
 ```
+
+# Input
+
+* labeled_neurons: Struct with fields for each region in the dataset. The units are organized by regions and the raw information for the region units is stored in a cell array for each region.   
+
+* event_struct: Struct with the following fields:
+  * all_events: total events x 1 cell array
+    * Column 1: Event string
+    * Column 2: total event trials X 1 double array of chronological event timestamps
+  * region_name(s): region name is determined by the label_neurons.m function which reads and labels channels based on the labels csv file. This region field is a nested struct with the following fields:  
+    * relative_response: Matrix with dimension: trials x (neurons * total bins)
+    * event_label: Nested struct with the following fields:
+      * relative response: Matrix with dimension: event trials x (neurons * total bins)
+      * norm_pre_time_activity:
+      * norm_post_time_activity:
+* bin_size: bin size used in PSTH
+* threshold_scale: # of stds to scale background firing rate
+* sig_check: int where 0 = no stats check, 1 = paired t test, 2 = ks test on pre and post psth
+* sig_bins: int to check for # of consecutive bins in post time psth above threshold
+* span: int that specifies # of bins to smooth in a sliding window average
+* analysis_column_names:  
+```m
+analysis_column_names = {'region', 'channel', 'event', 'significant', ...
+  'background_rate', 'background_std', 'threshold', 'first_latency', 'last_latency', 'duration', ...
+  'peak_latency', 'peak_response', 'corrected_peak', 'response_magnitude', 'corrected_response_magnitude', ...
+  'total_sig_events', 'principal_event', 'norm_magnitude', 'notes'};
+```
+
+# Output
 
