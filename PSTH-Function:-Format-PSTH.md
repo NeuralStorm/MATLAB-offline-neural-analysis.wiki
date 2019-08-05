@@ -1,6 +1,6 @@
 # Purpose
 Given neuron spike times and event spike times, creates a relative response matrix with dimensionality Trials X (Neurons * Total bins) with a window from pre time to post time with bin size steps. The summation of the columns of the relative response matrix gives the overall PSTH for the each neuron across all trials. These are normalized by number of trials for each event.
----
+
 # Algorithm
 The PSTH is formatted by going through the following layers:  
 ```m
@@ -17,7 +17,7 @@ The pseudo code above shows how the code goes through and bins the data. In matl
 # Input
 event_ts: Dimensionality: total trials X 2. Column 1 contains the event label for the trial time stamp. Column 2 trial time stamp sorted chronologically.
 * labeled_neurons: Struct with fields for each region in the dataset. The units are organized by regions and the raw information for the region units is stored in a cell array for each region.   
-----
+
 ## Example Struct
 ### labeled_neurons =   
 1x1 struct with (# of region) fields:  
