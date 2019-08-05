@@ -15,7 +15,9 @@ For each region:
 The pseudo code above shows how the code goes through and bins the data. In matlab, histcounts takes the event window as edges for the histogram. Each bin is inclusive on the left side and exclusive on the right ( (] ), except for the last bin which is inclusive on both sides ( () ). The relative response matrix is build trial by trial as the code iterates in alphabetical order of events and then chronological order of trials. The PSTH is defined as the sumation of the columns (the sum of all bins across all trials) and is normalized by the number of total events during the organization.
 
 # Input
-event_ts: Dimensionality: total trials X 2. Column 1 contains the event label for the trial time stamp. Column 2 trial time stamp sorted chronologically.
+* event_ts: total trials X 2 double organized in chronological order of events
+  * Column 1: event label (int)
+  * Column 2: event timestamp
 * labeled_neurons: Struct with fields for each region in the dataset. The units are organized by regions and the raw information for the region units is stored in a cell array for each region.   
 
 ## Example Struct
