@@ -15,8 +15,11 @@ For each region:
         % 0 = no stats check, 1 = paired t test, 2 = ks test on pre and post psth
         is_sig = significance check 
       if is_sig
-        calculate receptive field measures
-```
+        background firing rate = mean(pre time psth)
+        background std = std(pre time psth)
+        calculate receptive field(post time psth)
+```  
+Note that in order to determine a significant response, a smoothed PSTH is used, but all of the analysis measures that are ultimately reported use the unsmoothed PSTH.
 
 # Input
 
@@ -46,4 +49,5 @@ analysis_column_names = {'region', 'channel', 'event', 'significant', ...
 ```
 
 # Output
-
+## CSV File
+When the receptive field analysis is ran from the batch_rec_field function, a CSV file will be created and appended to with the information of all animals in the dataset ran by the batch analysis.
