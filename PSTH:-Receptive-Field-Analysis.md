@@ -50,4 +50,7 @@ analysis_column_names = {'region', 'channel', 'event', 'significant', ...
 
 # Output
 ## CSV File
-When the receptive field analysis is ran from the batch_rec_field function, a CSV file will be created and appended to with the information of all animals in the dataset ran by the batch analysis.
+When the receptive field analysis is ran from the batch_rec_field function, a CSV file will be created and appended to with the information of all animals in the dataset ran by the batch analysis. The column headers are:   
+```
+animal, group, date, record_session, pre_time, post_time, bin_size, sig_check, sig_bins, span, threshold_scale, region, channel, event, significant, background_rate, background_std, threshold, first_latency, last_latency, duration, peak_latency, peak_response, corrected_peak, response_magnitude, corrected_response_magnitude, total_sig_events, principal_event, norm_magnitude, notes
+```
