@@ -18,7 +18,7 @@ In order to run any of the code, the files must be organized in a certain way si
 ___
 ## Example Layout:
 ```bash
-Animal
+Project Data
      ├──Animal_1
      │      ├──*.plx
      │      ├──StudyAnimalId_config.csv
