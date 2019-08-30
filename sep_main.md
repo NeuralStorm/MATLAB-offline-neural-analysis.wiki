@@ -39,4 +39,8 @@ This is the main function that transforms the raw data to sep data and give the 
 * If there is 'notch_filtered_map' in the output file, it means lowpass_filtered_map/highpass_filtered_map/bandpass_filtered_map is produced based on the notch filtered data. If there is no 'notch_filtered_map' in the output file, it means lowpass_filtered_map/highpass_filtered_map/bandpass_filtered_map is produced directly based on the parsed data.
 ## Sep_slicing
 ### Instruction
-* 
+* In the section, the entire board band data is sliced out into SEP around the stimulus time. And then get the averaged SEP for every channel.
+### Input
+* animal name
+* filter_path
+* config.start_window and config.end_window: the entire window of sep. e.g. A window from -500ms to 500ms can be set as 0.5 for start_window and 0.5 for end_window in the config file.
