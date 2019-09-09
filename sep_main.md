@@ -58,13 +58,13 @@ This is the main function that transforms the raw data to sep data and give the 
 * config parameters: config.baseline_start_window, config.baseline_end_window, config.standard_deviation_coefficient, config.early_start, config.early_end, config.late_start, config.late_end
 ### Output
 * sep_analysis_results： A struct including 34 fields for all channels. The fields are as following:
-animal_id: animal name
-channel_name
-sep_window: the entire window of sep
-early_window: the range of the first window after stimulus time
-late_window: the range of the second window after stimulus time
-sep_sliced_data: an array consisting of sep data points for one channel
-neg_peak1, neg_peak1_latency: the value and latency of negative peak in the early window (if there is no value below the neg threshold, this value would be NaN).
-pos_peak1, pos_peak1_latency: the value and latency of positive peak in the early window (if there is no value above the pos threshold, this value would be NaN).
+* animal_id: animal name
+* channel_name
+* sep_window: the entire window of sep
+* early_window: the range of the first window after stimulus time
+* late_window: the range of the second window after stimulus time
+* sep_sliced_data: an array consisting of sep data points for one channel
+* neg_peak1, neg_peak1_latency: the value and latency of negative peak in the early window (if there is no value below the * neg threshold, this value would be NaN).
+* pos_peak1, pos_peak1_latency: the value and latency of positive peak in the early window (if there is no value above the * pos threshold, this value would be NaN).
 
 
