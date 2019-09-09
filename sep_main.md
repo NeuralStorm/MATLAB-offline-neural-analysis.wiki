@@ -39,8 +39,32 @@ This is the main function that transforms the raw data to sep data and give the 
 * If there is 'notch_filtered_map' in the output file, it means lowpass_filtered_map/highpass_filtered_map/bandpass_filtered_map is produced based on the notch filtered data. If there is no 'notch_filtered_map' in the output file, it means lowpass_filtered_map/highpass_filtered_map/bandpass_filtered_map is produced directly based on the parsed data.
 ## Sep_slicing
 ### Instruction
-* In the section, the entire board band data is sliced out into SEP around the stimulus time. And then get the averaged SEP for every channel.
+* In the section, the entire board band data is sliced out into SEP around the stimulus time. And then get the averaged SEP for every channel(attention: the board band data to be processed should be the data after bandpass filter).
 ### Input
 * animal name
 * filter_path
 * config.start_window and config.end_window: the entire window of sep. e.g. A window from -500ms to 500ms can be set as 0.5 for start_window and 0.5 for end_window in the config file.
+* bandpass_filtered_map, board_dig_in_data, sample_rate
+### Output
+* sep_l2h_map: Averaged sep for each channel. The first column is the channel name. The second column is the sep data.
+* sep_window: the entire window of sep
+## Sep_analysis
+### Instruction
+* In this section, analysis is done to extract useful information from sep data. The analysis consists of calculating the threshold according to the background noise, finding the negative and positive peaks(and also latency) inside the early window and late window.
+### Input
+* animal_name
+* parsed_path
+* sep_slicing_path
+* config parameters: config.baseline_start_window, config.baseline_end_window, config.standard_deviation_coefficient, config.early_start, config.early_end, config.late_start, config.late_end
+### Output
+* sep_analysis_results： A struct including 34 fields for all channels. The fields are as following:
+animal_id: animal name
+channel_name
+sep_window: the entire window of sep
+early_window: the range of the first window after stimulus time
+late_window: the range of the second window after stimulus time
+sep_sliced_data: an array consisting of sep data points for one channel
+neg_peak1, neg_peak1_latency: the value and latency of negative peak in the early window (if there is no value below the neg threshold, this value would be NaN).
+pos_peak1, pos_peak1_latency: the value and latency of positive peak in the early window (if there is no value above the pos threshold, this value would be NaN).
+
+
