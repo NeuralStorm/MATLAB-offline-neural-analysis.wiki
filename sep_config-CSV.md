@@ -5,6 +5,7 @@ Below you will find a table of the variables, the expected types, a brief descri
 ## Config CSV description
 ---
 ### Required
+Attention: If you want to use the lowpass/highpass/bandpass filter based on the notch_filtered data, please set the is_notch_filter as True at the same time. If is_notch_filter is false, lowpass/highpass/bandpass filter will use the board band data directly.
 |Variable Name|Type| Description |Variable use|Required|
 |:-----------:|:--:| :----------:|:----------:|:------:|
 |ignore_animal|Boolean|Skip animal|Top level, controls if the animal is even looked at.|Yes|
@@ -29,6 +30,23 @@ Below you will find a table of the variables, the expected types, a brief descri
 |bandpass_filter_order|Int|the order of bandpass filter|Filter|when is_bandpass_filter is true|
 |bandpass_filter_low_fc|Int|the low cutoff frequency of bandpass filter|Filter|when is_bandpass_filter is true|
 |bandpass_filter_high_fc|Int|the high cutoff frequency of bandpass filter|Filter|when is_bandpass_filter is true|
+---
+### Sep_slicing
+|Variable Name|Type| Description |Variable use|Required|
+|:-----------:|:--:| :----------:|:----------:|:------:|
+|start_window|Int|the start time of the entire window for sep|Sep_slicing|when is_sep_slicing is true|
+|end_window|Int|the end time of the entire window for sep|Sep_slicing|when is_sep_slicing is true|
+---
+### Sep_analysis
+|Variable Name|Type| Description |Variable use|Required|
+|:-----------:|:--:| :----------:|:----------:|:------:|
+|baseline_start_window|Int|the start time of the background window for sep|Sep_analysis|when is_sep_analysis is true|
+|baseline_end_window|Int|the end time of the background window for sep|Sep_analysis|when is_sep_analysis is true|
+|standard_deviation_coefficient|Int|standard deviation coefficient to determine the threshold based on background noises|Sep_analysis|when is_sep_analysis is true|
+|early_start|Int|the start time of the early window for sep|Sep_analysis|when is_sep_analysis is true|
+|early_end|Int|the end time of the early window for sep|Sep_analysis|when is_sep_analysis is true|
+|late_start|Int|the start time of the late window for sep|Sep_analysis|when is_sep_analysis is true|
+|late_end|Int|the end time of the late window for sep|Sep_analysis|when is_sep_analysis is true|
 
 
 
