@@ -66,5 +66,16 @@ This is the main function that transforms the raw data to sep data and give the 
 * sep_sliced_data: an array consisting of sep data points for one channel
 * neg_peak1, neg_peak1_latency: the value and latency of negative peak in the early window (if there is no value below the * neg threshold, this value would be NaN).
 * pos_peak1, pos_peak1_latency: the value and latency of positive peak in the early window (if there is no value above the * pos threshold, this value would be NaN).
-
-
+* sig_early: If neg_peak1 or pos_peak1 is valid, this value will be 1, otherwise 0.
+* neg_peak2, neg_peak2_latency: the value and latency of negative peak in the late window (if there is no value below the * neg threshold, this value would be NaN).
+* pos_peak2, pos_peak2_latency: the value and latency of positive peak in the late window (if there is no value above the * pos threshold, this value would be NaN).
+* sig_late: If neg_peak2 or pos_peak2 is valid, this value will be 1, otherwise 0.
+* pos_peak3, pos_peak3_latency, neg_peak3, neg_peak3_latency: extra peaks that can be added manually in the gui (the default value is NaN)
+* sig_response: If sig_early or sig_late is valid, this value will be 1, otherwise 0.
+* background: the averaged value for data in the background window
+* background_sd: the standard value for data in the background window
+* posthresh: threshold for positive value to judge the significance
+* negthresh: threshold for negative value to judge the significance 
+* file_name: file name of the loaded file
+### Notes
+* Attention: file_name is extracted from the file in the parsed_path.
