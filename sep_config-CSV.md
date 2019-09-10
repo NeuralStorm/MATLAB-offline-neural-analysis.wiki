@@ -1,11 +1,12 @@
-# Config (identical with Config.CSV)
-The config file is a two column csv. Column one contains the variable name and column two contains its value. A config file needs to be present in every animal directory. The config csv needs to match the variable names listed in the table. The configuration file is loaded and stored in a struct using the import_config function.
+# Config 
+(the description is identical with Config CSV)
+The config file is a two-column csv. Column one contains the variable name and column two contains its value. A config file needs to be present in every animal directory. The config csv needs to match the variable names listed in the table. The configuration file is loaded and stored in a struct using the import_config function.
 
 Below you will find a table of the variables, the expected types, a brief description, where the variables are used, and when a variable is required. More information can be found within each function's wiki. An example CSV is posted below the table.
 ## Config CSV description
 ---
 ### Required
-Attention: If you want to use the lowpass/highpass/bandpass filter based on the notch_filtered data, please set the is_notch_filter as True at the same time. If is_notch_filter is false, lowpass/highpass/bandpass filter will use the board band data directly.
+Attention: If you want to use the lowpass/highpass/bandpass filter based on the notch-filtered data, please set the is_notch_filter as True at the same time. If is_notch_filter is false, lowpass/highpass/bandpass filter will use the board band data directly.
 |Variable Name|Type| Description |Variable use|Required|
 |:-----------:|:--:| :----------:|:----------:|:------:|
 |ignore_animal|Boolean|Skip animal|Top level, controls if the animal is even looked at.|Yes|
