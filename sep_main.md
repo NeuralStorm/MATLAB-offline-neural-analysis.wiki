@@ -45,6 +45,26 @@ This is the main function that transforms the raw data to sep data and give the 
 * filter_path
 * config.start_window and config.end_window: the entire window of sep. e.g. A window from -500ms to 500ms can be set as 0.5 for start_window and 0.5 for end_window in the config file.
 * bandpass_filtered_map, board_dig_in_data, sample_rate
+### Algorithm
+```m
+for i = 1:num_channels        
+    disp(['Channel ', int2str(i), '...']);
+    temp_row = [];
+    temp_sep = [];
+    mean_sep = [];   
+    for x = 1:length(stim_ts)  
+        first_sample = stim_ts(x) + (sample_rate * window(1));  
+        last_sample = stim_ts(x) + (sample_rate * window(2)); 
+        temp_row = [];
+        for y = first_sample:last_sample  
+            temp_row = [temp_row, amp_sig(i, y)];
+        end    
+        temp_sep = [temp_row; temp_sep];
+    end
+    mean_sep = mean(temp_sep);
+    final_sep = [final_sep; mean_sep];
+end
+```
 ### Output
 * sep_l2h_map: Averaged sep for each channel. The first column is the channel name. The second column is the sep data.
 * sep_window: the entire window of sep
