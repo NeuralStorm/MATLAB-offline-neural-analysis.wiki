@@ -7,6 +7,7 @@ Below you will find a table of the variables, the expected types, a brief descri
 ---
 ### Required
 Attention: If you want to use the lowpass/highpass/bandpass filter based on the notch-filtered data, please set the is_notch_filter as True at the same time. If is_notch_filter is false, lowpass/highpass/bandpass filter will use the board band data directly.
+
 |Variable Name|Type| Description |Variable use|Required|
 |:-----------:|:--:| :----------:|:----------:|:------:|
 |ignore_animal|Boolean|Skip animal|Top level, controls if the animal is even looked at.|Yes|
