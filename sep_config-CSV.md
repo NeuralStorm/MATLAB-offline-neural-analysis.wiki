@@ -16,9 +16,19 @@ Below you will find a table of the variables, the expected types, a brief descri
 |is_sep_slicing|Boolean|silce out sep from board band data|Sep_slicing|Yes|
 |is_sep_analysis|Boolean|analyze sep to find out useful information|Sep_analysis|Yes|
 ---
-### Parser
+### Filter
 |Variable Name|Type| Description |Variable use|Required|
 |:-----------:|:--:| :----------:|:----------:|:------:|
+|use_notch_bandstop|Boolean|implement a more effective notch filter(not recommended)|Filter|when is_notch_filter is true|
+|notch_filter_frequency|Int|the center frequency of the notch|Filter|when is_notch_filter is true|
+|notch_filter_bandwidth|Int|the width of the notch|Filter|when is_notch_filter is true|
+|lowpass_filter_order|Int|the order of lowpass filter|Filter|when is_lowpass_filter is true|
+|lowpass_filter_fc|Int|the cutoff frequency of lowpass filter|Filter|when is_lowpass_filter is true|
+|highpass_filter_order|Int|the order of highpass filter|Filter|when is_highpass_filter is true|
+|highpass_filter_fc|Int|the cutoff frequency of highpass filter|Filter|when is_highpass_filter is true|
+|bandpass_filter_order|Int|the order of bandpass filter|Filter|when is_bandpass_filter is true|
+|bandpass_filter_low_fc|Int|the low cutoff frequency of bandpass filter|Filter|when is_bandpass_filter is true|
+|bandpass_filter_high_fc|Int|the high cutoff frequency of bandpass filter|Filter|when is_bandpass_filter is true|
 
 
 
