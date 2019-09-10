@@ -3,3 +3,6 @@ The config file is a two column csv. Column one contains the variable name and c
 
 Below you will find a table of the variables, the expected types, a brief description, where the variables are used, and when a variable is required. More information can be found within each function's wiki. An example CSV is posted below the table.
 ## Config CSV description
+---
+
+
