@@ -4,4 +4,8 @@
 * Save all of the changes to the loaded .mat file.
 # Interface introduction
 
+# File list
+* sep_gui.fig: the interface showing sep for one specific channel, with function for adding, changing, deleting peaks;
+* sep_gui.m: the main file controling
+
  
