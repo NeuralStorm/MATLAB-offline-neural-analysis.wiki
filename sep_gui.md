@@ -3,7 +3,7 @@
 * Allow users to add, change, and delete peaks manually (3 peaks maximum currently).
 * Save all of the changes to the loaded .mat file.
 # Interface introduction
-## load file
+## File loading
 Load the .mat file produced by sep_main "Sep_analysis" section.  After loading, the sep of the first channel will pop up.
 ## Preview interface
 Show sep from all channels.
