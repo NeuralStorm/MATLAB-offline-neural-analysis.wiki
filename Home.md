@@ -9,7 +9,7 @@ It is important to remember that this library is still being actively worked on 
 4. Weiner Filter: TBD
 
 ## Current Scope:
-After parsing out the raw data from .plx/.pl2 files and labeling the associated channels with the desired labels, the dat can flow through either a histogram or component analysis. This flow is determined by running either `psth_main` or `mnts_main` in matlab. The parameters used for the analysis are determined by the config file [(See Config Wiki).](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config)
+After parsing out the raw data from .plx/.pl2 files and labeling the associated channels with the desired labels, the data can flow through either a histogram or component analysis. This flow is determined by running either `psth_main` or `mnts_main` in matlab. The parameters used for the analysis are determined by the config file [(See Config Wiki).](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config)
 
 ### Peri-stimulus Time Histogram (PSTH)
 1. PSTH formatter: Format data into PSTH format
