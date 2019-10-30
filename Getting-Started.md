@@ -37,14 +37,14 @@ The config file specifies the parameters used throughout your analysis and contr
 As you might have noticed, a labels file is also needed in each sub-directory, which is needed to label the channels for all future processing after the initial parsing. 
 ## Example labels.csv:
 
-| Channels      | Label         | Value |RecordingSession|Date     |Notes|
-| :-----------: |:-------------:| :----:|:--------------:|:-------:|:---:|
-| sig001a       | Right         | 1     |1               |YYYYMMDD |Blah |
-|     ...       |      ...      |  ...  |...             |...      |...  |
-| sig064d       | Left          |     2 |1               |YYYYMMDD |Blah |
-| sig001a       | Right         | 1     |2               |YYYYMMDD |Blah |
-|     ...       |      ...      |  ...  |...             |...      |...  |
-| sig064d       | Left          |     2 |2               |YYYYMMDD |Blah |
+| sig_channels  |user_channels| label         | label_id|recording_session|date     |recording_notes|
+| :-----------: |:-----:|:-------------:| :------:|:---------------:|:-------:|:-------------:|
+| sig001a       |sig001 | Right         | 1       |1                |YYYYMMDD |Blah           |
+|     &#8942;   |&#8942;|    &#8942;    |  &#8942;|&#8942;          |&#8942;  |&#8942;        |
+| sig064d       |sig064 | Left          |     2   |1                |YYYYMMDD |Blah           |
+| sig001a       |sig001 | Right         | 1       |2                |YYYYMMDD |Blah           |
+|    &#8942;    |&#8942;|    &#8942;    |  &#8942;|&#8942;          |&#8942;  |&#8942;        |
+| sig064d       |sigg064| Left          |     2   |2                |YYYYMMDD |Blah           |
 ___
 # More on Directory Structure
 After the files are finished being parsed, a new directory will appear. Depending on what functions are run in the main, it will alter add directories or append the information onto the files. This is what the overall structure will look like after running multiple functions.
