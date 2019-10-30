@@ -15,7 +15,7 @@ label_data = intersection(channel map with desired channels in csv, label, recor
 
 ## Example labels.csv:
 
-| sig_channels  |channel| label         | label_id|recording_session|date     |recording_notes|
+| sig_channels  |user_channels| label         | label_id|recording_session|date     |recording_notes|
 | :-----------: |:-----:|:-------------:| :------:|:---------------:|:-------:|:-------------:|
 | sig001a       |sig001 | Right         | 1       |1                |YYYYMMDD |Blah           |
 |     &#8942;   |&#8942;|    &#8942;    |  &#8942;|&#8942;          |&#8942;  |&#8942;        |
