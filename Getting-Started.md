@@ -69,6 +69,7 @@ Since there are multiple forms of analysis that can be ran, the user must have t
 
 - PSTH config (StudyAnimalId_psth_config.csv)
 - MNTS config (StudyAnimalId_mnts_config.csv)
+- SEP config (coming soon) (StudyAnimalId_sep_config.csv)
 - Kalman config (currently in development) (StudyAnimalId_kalman_config.csv)
 
 ### Labels
