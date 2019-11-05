@@ -3,7 +3,8 @@
 2. Ensure data files match file name convention
 3. Create label and config csv
 4. Create parser to extract out event and neural timestamps if your raw files are not compatible with available parsers [See parser wiki for more details](https://github.com/Neurorobtics/Tilt-Project/wiki/Parser)
-5. Run corresponding main function (If you wrote your own poarser, don't forget to change the parser call to your function name)
+5. Make sure all dependencies are on Matlab's path
+6. Run corresponding main function (If you wrote your own poarser, don't forget to change the parser call to your function name)
 
 ____
 ## Step 1: Organizing data
@@ -78,6 +79,9 @@ The labels file is used to select which neurons are used in the analysis. Simila
 ## Step 4: Parsing raw data
 See the [Parser page](https://github.com/Neurorobtics/Tilt-Project/wiki/Parser) for more details.
 
-## Step 5: Main functions
+## Step 5: Dependencies
+Please see the [dependency page](https://github.com/Neurorobtics/Tilt-Project/wiki/Dependencies) for the list of required dependencies and what they are used for.
+
+## Step 6: Main functions
 See the corresponding main page for the desired analysis.
 TODO: Create and link main pages
