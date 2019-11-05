@@ -1,21 +1,26 @@
 # Purpose
-This is effectively the master function that controls what happens with the raw data and what forms of analysis are ran for it. On the first batch analysis, you must run `parser.m` and `label_neurons.m` to extract out the details from the original .plx files and to label the neurons. Below you will find the parameters that you can set in the config file.
+This is effectively the master function that controls what happens with the raw data and what forms of analysis are ran for it. On the first batch analysis, you must run the (parser)[https://github.com/Neurorobtics/Tilt-Project/wiki/Parser] and the (label function)[https://github.com/Neurorobtics/Tilt-Project/wiki/Labels-CSV] to extract out the details from your raw files and to label the data accordingly. Below you will find the parameters that you can set in the config file.
 
 # Parameters
 
 ## Input Parameters
-None, instead you tweak the parameters inside of `main.m`.
+None, instead you tweak the parameters inside of `psth_main.m`.
 
 ## Global Parameters
-These parameters are unique to `main.m` alone and does not apply to the other functions. These control the parameters for each step of the analysis that you are running.
+While the codebase does not use global variables in the traditional programming sense, there are parameters that will influence how the analysis is ran and the results of the analysis.
 
 - label_channels - labels channels after files are finished being parsed. If the parser is ran then this must also be true, but this can be ran to relabel the channels as long as the parsed files exist.  
   - true: labels channels according to labels csv (must also be true if parse_files is true).  
   - false: does not label channels  
 - bin_size - sets the bin size for the PSTH
 - pre_time - time window before the event, pre and post times do not have to be equal
+- pre_start - start of baseline window
+- pre_end - end of baseline window
 - post_time - time window after event, pre and post times do not have to be equal
-- ignored_animals - Give exact name of directory inside of data directory that you want skipped
+- post_start - start of response window used for analysis
+- post_end - end of response window used for analysis
+- ignored_animals - boolean that controls if animal is looked at
+- ignored_sessions - array of recording sessions to skip
 
 ## Parser Parameters
 ### Purpose
