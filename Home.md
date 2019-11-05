@@ -4,10 +4,10 @@ It is important to remember that this library is still being actively worked on 
 
 ## Current Scope:
 There are currently two main pipelines for analyis: (1) binning analysis and (2) component anakysis. This flow is determined by running either `psth_main` or `mnts_main` in matlab. The parameters used for the analysis are determined by the config file [(See Config Wiki).](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config)
-Please see the (refrences page)[https://github.com/Neurorobtics/Tilt-Project/wiki/References] for papers.
+Please see the [references page](https://github.com/Neurorobtics/Tilt-Project/wiki/References) for papers.
 
 ## Peri-stimulus Time Histogram Main (PSTH)
-Here is a broad overview of what the PSTH main can do. Please see the (PSTH main page)[https://github.com/Neurorobtics/Tilt-Project/wiki/PSTH:-PSTH-Main] for more details.
+Here is a broad overview of what the PSTH main can do. Please see the [PSTH main page](https://github.com/Neurorobtics/Tilt-Project/wiki/PSTH:-PSTH-Main) for more details.
 
 1. Parsing the raw data
 2. PSTH formatter: Format data into PSTH format
