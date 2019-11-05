@@ -2,6 +2,9 @@
 Here you will find a brief overview of the codebase and the expected direction the codebase will be heading.
 It is important to remember that this library is still being actively worked on and a lot of these functions will likely drastically change in the future.
 
+# Matlab
+Since this codebase is all in Matlab, we can only provide guarantees that the codebase will work in Matlab 2019+. Some of the functions used require functionality that was written in 2019 and would have to be changed if trying to use an older version of Matlab. The entire config gui requires 2019 and cannot be salvaged in older versions of Matlab.
+
 ## Current Scope:
 There are currently two main pipelines for analyis: (1) binning analysis and (2) component anakysis. This flow is determined by running either `psth_main` or `mnts_main` in matlab. The parameters used for the analysis are determined by the config file [(See Config Wiki).](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config)
 Please see the [references page](https://github.com/Neurorobtics/Tilt-Project/wiki/References) for papers.
