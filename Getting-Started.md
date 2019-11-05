@@ -2,7 +2,7 @@
 1. Organize data in specified directory format
 2. Ensure data files match file name convention
 3. Create label and config csv
-4. Create parser to extract out event and neural timestamps if your raw files are not compatible with available parsers [See parser wiki for more details] (https://github.com/Neurorobtics/Tilt-Project/wiki/Parser)
+4. Create parser to extract out event and neural timestamps if your raw files are not compatible with available parsers [See parser wiki for more details](https://github.com/Neurorobtics/Tilt-Project/wiki/Parser)
 5. Run corresponding main function (If you wrote your own poarser, don't forget to change the parser call to your function name)
 
 ____
