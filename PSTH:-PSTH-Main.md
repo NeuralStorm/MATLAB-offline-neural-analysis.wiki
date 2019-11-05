@@ -1,5 +1,5 @@
 # Purpose
-This is effectively the master function that controls what happens with the raw data and what forms of analysis are ran for it. On the first batch analysis, you must run the (parser)[https://github.com/Neurorobtics/Tilt-Project/wiki/Parser] and the (label function)[https://github.com/Neurorobtics/Tilt-Project/wiki/Labels-CSV] to extract out the details from your raw files and to label the data accordingly. Below you will find the parameters that you can set in the config file.
+This is effectively the master function that controls what happens with the raw data and what forms of analysis are ran for it. On the first batch analysis, you must run the [parser](https://github.com/Neurorobtics/Tilt-Project/wiki/Parser) and the [label function](https://github.com/Neurorobtics/Tilt-Project/wiki/Labels-CSV) to extract out the details from your raw files and to label the data accordingly. Below you will find the parameters that you can set in the config file.
 
 # Parameters
 
