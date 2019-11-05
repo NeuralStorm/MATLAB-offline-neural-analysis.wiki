@@ -5,6 +5,17 @@ Events are defined as points of interests in the recordings. These timestamps wi
 
 Channels are defines as the sorted neurons from the recording and their corresponding spike timestamps which will be used when creating the PSTHs or the MNTSs for future analysis.
 
+## Creating a parser
+Data comes in all shape and sizes and maybe your data cannot be ran through the defined parser. Here are the steps you will need to create your own parser.
+
+1. Define a loop that goes through recording files 
+2. Load files into scope and extract event and neural timestamps
+3. Format timestamps into format specified below
+4. Create dummy variables tscounts and evcounts
+5. Save variables in the parsed directory
+
+TODO: Write batch_parser function to handle file handling. Then steps will be reduced to writing parser and replacing parser function call in the batch parser function.
+
 ## Expected variables
 ### channel_map:
 N X 2 cell array where N is the number of channels/neurons in the file. The first column should be a string with the channel/neuron name. The second column should be a cell array that contains all of the spike timestamps for that channel/neuron.  
