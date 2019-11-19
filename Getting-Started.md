@@ -56,7 +56,7 @@ EXA = Study ID; 001 = Animal ID; ExperimentalGroup = control, sham, etc; Experim
 
 `EXA001_ExperimentalGroup_ExperimentalCondition_#_YYYYMMDD_option.ext`
 
-ex: `EXA001_control_opto_1_20190101.ext` and their type requirements are the following: `str_str_str_int_int_string.plx`
+ex: `EXA001_control_opto_1_20190101_option.ext` and their type requirements are the following: `str_str_str_int_int_string.plx`
 
 NOTE: Recording session type requirement will change from int to string in future versions.
 
