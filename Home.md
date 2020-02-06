@@ -6,21 +6,21 @@ It is important to remember that this library is still being actively worked on 
 Since this codebase is all in Matlab, we can only provide guarantees that the codebase will work in Matlab 2019+. Some of the functions used require functionality that was written in 2019 and would have to be changed if trying to use an older version of Matlab. The entire config gui requires 2019 and cannot be salvaged in older versions of Matlab.
 
 ## Current Scope:
-There are currently two main pipelines for analyis: (1) receptive field analysis or (2) neural trajectory analysis. This flow is determined by running either `psth_main` or `mnts_main` in matlab. The parameters used for the analyses are determined by config files [(See Config Wiki).](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config)
+There are currently two main pipelines for analysis: (1) receptive field analysis or (2) neural trajectory analysis. This flow is determined by running either `psth_main` or `mnts_main` in matlab. The parameters used for the analyses are determined by config files [(See Config Wiki).](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config)
 Please see the [references page](https://github.com/Neurorobtics/Tilt-Project/wiki/References) for papers. Note that the config file for psth_main or mnts_main are different.
 
-## Peri-stimulus Time Histogram Main (PSTH)
-Here is a broad overview of what the PSTH main can do. Please see the [PSTH main page](https://github.com/Neurorobtics/Tilt-Project/wiki/PSTH:-PSTH-Main) for more details.
+##  psth_main (PSTH - Peri-stimulus Time Histogram)
+The receptive field analysis pipeline uses psth_main to control data analysis routines that essential assess the 'receptive field' (or tuning curve) of single cells including the neural variance, allows one to calculate the mutual information between these cells and the information calculated using the PSTH based method  Here is a broad overview of what the PSTH main can do. Please see the [PSTH main page](https://github.com/Neurorobtics/Tilt-Project/wiki/PSTH:-PSTH-Main) for more details.
 
-1. Parsing the raw data
-2. PSTH formatter: Format data into PSTH format
-3. Receptive Field: Checks for significant response and finds attributes of response if significant
-4. PSTH grapher: Graphs PSTHs for sanity checks
-5. Normalized Variance: Looks at how variance of background firing rate changes across sessions
-6. PSTH Classifier: Classifies trial by creating PSTH templates from trials using leave one out  
-  a. PSTH bootstrapper: Shuffles trial labels to find random info in classifier  
-  b. Synergy redundancy: Difference between population and sum of positive mutual info from components of population
-7. Information analysis: Spike and timing entropy, mutual information, and synergy redundancy
+1. parse_files: extract data from your raw data files (e.g. plx/pl2 files) and create a .mat file for the data
+2. label_channel: add metadata to your newly created .mat data files
+3. create_psth: format the data in the PSTH format for further analysis
+3. rf_analysis: identify neurons with a significant responses to an event and finds attributes of that response 
+4. make_psth_graphs: make graphs of the single neurons PSTHs for sanity checks
+5. nv_analysis: calculate the normalized variance of the firing rate in a window across trials during a single session
+6. psth_classifier: classify trial by creating PSTH templates from trial averages using leave one out and calcuilates synergy and redundancy (e.g.)
+  a. bootstrapper_psth: shuffle trial labels to find random information in classifier  
+ 7. mutual_analysis: Spike and timing entropy, mutual information, and synergy redundancy
 
 ## Multineuron Time Series (MNTS)
 1. Parsing the raw data
