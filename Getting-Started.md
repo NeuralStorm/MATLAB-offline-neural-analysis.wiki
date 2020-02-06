@@ -68,7 +68,7 @@ There are two expected .csv files required to run `main.m`: (1) a config file an
 The config file specifies the parameters used throughout your analysis and controls how the analysis is ran. A config file needs to present in every animal directory with the variables listed below and their value. See the [Config CSV wiki](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config) for more information.  
 Since there are multiple forms of analysis that can be ran, the user must have the corresponding config. Possible config options are the following:
 
-- PSTH config (StudyAnimalId_psth_config.csv)
+- [PSTH config](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-config#config) (StudyAnimalId_psth_config.csv) 
 - MNTS config (StudyAnimalId_mnts_config.csv)
 - SEP config (coming soon) (StudyAnimalId_sep_config.csv)
 - Kalman config (currently in development) (StudyAnimalId_kalman_config.csv)
