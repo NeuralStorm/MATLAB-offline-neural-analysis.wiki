@@ -1,6 +1,17 @@
 * [Home][home]
 * [Required Set Up][set_up]
 * [Dependencies][dependencies]
+* [References][references]  
+Spike Analysis
+* [PSTH Main][psth]
+<details>
+  <summary>PSTH Docs</summary><p>  
+
+  * [PSTH Format][format_psth]
+  * [Receptive Field Analysis][rec_field]
+
+</p></details>
+Continuous Analysis
 <details>
   <summary>Misc. Docs</summary><p>
 
@@ -13,6 +24,10 @@
 [set_up]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Required-Set-Up
 [config_gui]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Adding-to-Config-Application
 [dependencies]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Dependencies
+[references]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/References
+[psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-Main
+[format_psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-Format-PSTH
+[rec_field]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-Receptive-Field-Analysis
 <!--
 Reference for above collapsible solution
 https://stackoverflow.com/a/39920717
