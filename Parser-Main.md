@@ -46,6 +46,6 @@ The output changes slightly depending on the data type (spike vs. continuous).
 [psth_main]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-Main
 [labels]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Labels-CSV
 [parser_config]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Config
-[spike_parser]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Spike-Parser
+[spike_parser]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Plexon-Spike-Parser
 [continuous_parser]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Continuous-Parser
 [file_structure]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Required-Set-Up#step-1-organizing-data
