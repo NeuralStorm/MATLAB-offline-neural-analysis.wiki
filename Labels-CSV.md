@@ -1,6 +1,6 @@
 # Labels
 ## Naming Convention
-*labels.csv
+ABC###_labels.csv where ABC = project id and ### = animal id
 
 ## Summary
 In order to organize the data into structs and to analyze groupings of variables correctly, a labels csv is needed. Electrodes may be planted in different locations or layers in the brain and labels provides a way to organize the groups of electrodes into similar groups. A labels file needs to be present in every animal directory. The labeling function expects there to be 7 columns: sig_channels, channel, label, label_id, recording_session, date, and notes. Please see below for an example.
