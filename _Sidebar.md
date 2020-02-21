@@ -1,7 +1,8 @@
 * [Home][home]
 * [Required Set Up][set_up]
 * [Dependencies][dependencies]
-* [References][references]  
+* [References][references]
+* [Parser Main][parser_main]  
 Spike Analysis
 * [PSTH Main][psth]
 <details>
@@ -26,6 +27,7 @@ Continuous Analysis
 [config_gui]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Adding-to-Config-Application
 [dependencies]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Dependencies
 [references]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/References
+[parser_main]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Main
 [psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-Main
 [psth_config]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-config
 [format_psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-Format-PSTH
