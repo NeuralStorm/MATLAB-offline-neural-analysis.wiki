@@ -3,14 +3,18 @@ Given neuron spike times and event spike times, creates a relative response matr
 
 # Algorithm
 The PSTH is formatted by going through the following layers:  
-```m
+```Matlab
 event window = pre time: bin size (step): post time
-For each region:
-    For each event:
-        For each spike set:
-            For each trial timestamp:
+for region = unique_regions
+    for event = unique_events
+        for neuron = unique_neurons
+            for trial = trial_timestamps
                 offset time = spike set - trial timestamp
                 binned response = histcounts(offset time, event window)
+            end
+        end
+    end
+end
 ```
 The pseudo code above shows how the code goes through and bins the data. In matlab, histcounts takes the event window as edges for the histogram. Each bin is inclusive on the left side and exclusive on the right ( (] ), except for the last bin which is inclusive on both sides ( () ). The relative response matrix is build trial by trial as the code iterates in alphabetical order of events and then chronological order of trials. The PSTH is defined as the sumation of the columns (the sum of all bins across all trials) and is normalized by the number of total events during the organization.
 
