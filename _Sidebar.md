@@ -2,10 +2,9 @@
 * [Required Set Up][set_up]
 * [Dependencies][dependencies]
 * [References][references]
-* [Parser Main][parser_main]  
 <details>
-  <summary>Parser Docs</summary><p>  
-
+  <summary><b><u>Parsing</u></b></summary><p>  
+  * [Parser Main][parser_main]  
   * [Parser Config][parser_config]
   * [Parser Labels][parser_labels]
   * [Plexon Spike Parser][plx_parser]
@@ -16,7 +15,7 @@ Spike Analysis
 * [PSTH Main][psth]
 
 <details>
-  <summary>PSTH Docs</summary><p>  
+  <summary><b><u>PSTH</u></b></summary><p>  
 
   * [PSTH Config][psth_config]
   * [PSTH Format][format_psth]
