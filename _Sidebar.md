@@ -2,8 +2,10 @@
 * [Required Set Up][set_up]
 * [Dependencies][dependencies]
 * [References][references]
+
 <details>
-  <summary><b><u>Parsing</u></b></summary><p>  
+  <summary><b><u>Parsing</u></b></summary><p>
+
   * [Parser Main][parser_main]  
   * [Parser Config][parser_config]
   * [Parser Labels][parser_labels]
@@ -12,16 +14,24 @@
 </p></details>  
 Spike Analysis  
 
-* [PSTH Main][psth]
-
 <details>
   <summary><b><u>PSTH</u></b></summary><p>  
-
+  
+  * [PSTH Main][psth]
   * [PSTH Config][psth_config]
   * [PSTH Format][format_psth]
   * [Receptive Field Analysis][rec_field]
 
 </p></details>
+<details>
+  <summary><b><u>MNTS</u></b></summary><p>
+
+  *[MNTS Main]
+  *[MNTS Config]
+  *[MNTS Format]
+
+</p></details>
+
 Continuous Analysis
 <details>
   <summary>Misc. Docs</summary><p>
