@@ -23,15 +23,15 @@ Spike Analysis
   * [Receptive Field Analysis][rec_field]
 
 </p></details>
+
 <details>
   <summary><b><u>MNTS</u></b></summary><p>
 
-  *[MNTS Main][mnts]
-  *[MNTS Config][mnts_config]
-  *[MNTS Format][mnts_format]
+  * [MNTS Main][mnts]
+  * [MNTS Config][mnts_config]
+  * [MNTS Format][mnts_format]
 
 </p></details>
-
 Continuous Analysis
 <details>
   <summary>Misc. Docs</summary><p>
