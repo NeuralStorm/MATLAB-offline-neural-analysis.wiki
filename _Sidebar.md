@@ -26,9 +26,9 @@ Spike Analysis
 <details>
   <summary><b><u>MNTS</u></b></summary><p>
 
-  *[MNTS Main]
-  *[MNTS Config]
-  *[MNTS Format]
+  *[MNTS Main][mnts]
+  *[MNTS Config][mnts_config]
+  *[MNTS Format][mnts_format]
 
 </p></details>
 
@@ -54,6 +54,9 @@ Continuous Analysis
 [psth_config]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-config
 [format_psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-Format-PSTH
 [rec_field]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-Receptive-Field-Analysis
+[mnts]:
+[mnts_config]:
+[mnts_format]:
 <!--
 Reference for above collapsible solution
 https://stackoverflow.com/a/39920717
