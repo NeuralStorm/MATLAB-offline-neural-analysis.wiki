@@ -27,7 +27,24 @@ Project Data
 After the files are finished being parsed, a new directory will appear. Depending on what functions are run in the main, it will alter add directories or append the information onto the files. This is what the overall structure will look like after running multiple functions.
 ## Elaborate Example Layout:
 ```bash
-Project
+Project_ABC
+     ├──Parsed
+         ├──Animal_1
+         ├──Animal_2
+     ├──PSTH
+         ├──Animal_1
+             ├──receptive_field
+         ├──Animal_2
+             ├──receptive_field
+             ├──classifier
+         ├──ABC001_psth_config
+     ├──MNTS
+     ├──SEP
+```
+
+
+
+```bash
      ├──Animal_1
             ├──parsed (parser main)
             │  ├──failed (only generated when error occurs in processing)
