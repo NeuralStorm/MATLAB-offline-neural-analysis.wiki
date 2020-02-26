@@ -28,23 +28,6 @@ After the files are finished being parsed, a new directory will appear. Dependin
 ## Elaborate Example Layout:
 ```bash
 Project_ABC
-     ├──Parsed
-         ├──Animal_1
-         ├──Animal_2
-     ├──PSTH
-         ├──Animal_1
-             ├──receptive_field
-         ├──Animal_2
-             ├──receptive_field
-             ├──classifier
-         ├──ABC001_psth_config
-     ├──MNTS
-     ├──SEP
-```
-
-
-
-```bash
      ├──Animal_1
             ├──parsed (parser main)
             │  ├──failed (only generated when error occurs in processing)
