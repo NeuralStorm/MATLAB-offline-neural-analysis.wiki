@@ -3,16 +3,21 @@ Project_ABC
     ├──Raw
     |    ├──ABC001
     |    |    ├──*.plx
-    |    |    ├──ABC001_labels.csv
+    |    |    └──ABC001_labels.csv
     |    ├──ABC###
     |    |    ├──*.plx
     |    |    └──ABC###_labels.csv
     ├──Parsed
     |    ├──ABC001
+    |    |    ├──*.mat
+    |    |    └──ABC001_labels_log.csv
     |    ├──ABC###
+    |    |    ├──*.mat
+    |    |    └──ABC001_labels_log.csv
     ├──PSTH
     |    ├──ABC001
-    |    |    └──*.mat
+    |    |    ├──*.mat
+    |    |    └──ABC001_log.csv
     |    ├──ABC###
     |    |    ├──*.mat
     |    |    ├──receptive_field
@@ -39,12 +44,12 @@ Project_ABC
     |    └──unit_classifier_results.csv
     ├──MNTS
     |    ├──ABC001
-    |    |    └──*.mat
+    |    |    ├──*.mat
+    |    |    └──ABC001_log.csv
     |    ├──ABC###
     |    |    ├──*.mat
     |    |    ├──PCA
     |    |    |    ├──*.mat
-    |    |    |    ├──ABC###_log.csv
     |    |    |    ├──PSTH
     |    |    |    |    ├──ABC001
     |    |    |    |    |    └──*.mat
@@ -69,19 +74,35 @@ Project_ABC
     |    |    |    |    ├──normalized_variance_results.csv
     |    |    |    |    ├──pop_classifier_results.csv
     |    |    |    |    └──unit_classifier_results.csv
+    |    |    |    └──ABC###_log.csv
     |    |    ├──ICA
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC###_log.csv
     |    |    ├──GPFA
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC###_log.csv
     |    |    └──selected_data_log
     |    |    |    ├──ABC001_selected_data.csv
     |    |    |    └──ABC###_selected_data.csv
     ├──SEP
     |    ├──ABC001
-    |    |    └──*.mat
+    |    |    ├──*.mat
+    |    |    └──ABC001_log.csv
     |    ├──ABC###
     |    |    ├──*.mat
+    |    |    ├──filtered
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC###_log.csv
+    |    |    └──sep_analysis
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC###_log.csv
+    |    |    └──ABC###_log.csv
     ├──selected_data
     |    ├──ABC001_selected_data.csv
-    |    └──ABC###_selected_data.csv
+    |    ├──ABC###_selected_data.csv
+    |    └──selected_data_log
+    |    |    ├──ABC001_selected_data.csv
+    |    |    └──ABC###_selected_data.csv
     ├──parser_config.csv
     ├──psth_config.csv
     └──sep_config.csv
