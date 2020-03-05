@@ -100,13 +100,13 @@ Project_ABC
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
     |    |    └──ABC###_log.csv
+    |    └──selected_data_log
+    |    |    ├──ABC001_selected_data.csv
+    |    |    └──ABC###_selected_data.csv
     |    └──sep_config_log.csv
     ├──selected_data
     |    ├──ABC001_selected_data.csv
     |    ├──ABC###_selected_data.csv
-    |    └──selected_data_log
-    |    |    ├──ABC001_selected_data.csv
-    |    |    └──ABC###_selected_data.csv
     ├──parser_config.csv
     ├──psth_config.csv
     └──sep_config.csv
