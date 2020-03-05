@@ -7,6 +7,7 @@ Project_ABC
     |    ├──ABC###
     |    |    ├──*.plx
     |    |    └──ABC###_labels.csv
+    |    └──parser_config_log.csv
     ├──Parsed
     |    ├──ABC001
     |    |    ├──*.mat
@@ -14,6 +15,7 @@ Project_ABC
     |    ├──ABC###
     |    |    ├──*.mat
     |    |    └──ABC001_labels_log.csv
+    |    └──parser_config_log.csv
     ├──PSTH
     |    ├──ABC001
     |    |    ├──*.mat
@@ -37,11 +39,11 @@ Project_ABC
     |    ├──selected_data_log
     |    |    ├──ABC001_selected_data.csv
     |    |    └──ABC###_selected_data.csv
-    |    ├──psth_config_log.csv
     |    ├──receptive_field_results.csv
     |    ├──normalized_variance_results.csv
     |    ├──pop_classifier_results.csv
-    |    └──unit_classifier_results.csv
+    |    ├──unit_classifier_results.csv
+    |    └──psth_config_log.csv
     ├──MNTS
     |    ├──ABC001
     |    |    ├──*.mat
@@ -69,11 +71,11 @@ Project_ABC
     |    |    |    |    |    |    └──ABC###_log.csv
     |    |    |    |    |    ├──psth_graphs
     |    |    |    |    |    └──ABC###_log.csv
-    |    |    |    |    ├──psth_config_log.csv
     |    |    |    |    ├──receptive_field_results.csv
     |    |    |    |    ├──normalized_variance_results.csv
     |    |    |    |    ├──pop_classifier_results.csv
-    |    |    |    |    └──unit_classifier_results.csv
+    |    |    |    |    ├──unit_classifier_results.csv
+    |    |    |    |    └──psth_config_log.csv
     |    |    |    └──ABC###_log.csv
     |    |    ├──ICA
     |    |    |    ├──*.mat
@@ -84,6 +86,7 @@ Project_ABC
     |    |    └──selected_data_log
     |    |    |    ├──ABC001_selected_data.csv
     |    |    |    └──ABC###_selected_data.csv
+    |    └──mnts_config_log.csv
     ├──SEP
     |    ├──ABC001
     |    |    ├──*.mat
@@ -97,6 +100,7 @@ Project_ABC
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
     |    |    └──ABC###_log.csv
+    |    └──sep_config_log.csv
     ├──selected_data
     |    ├──ABC001_selected_data.csv
     |    ├──ABC###_selected_data.csv
