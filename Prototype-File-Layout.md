@@ -1,12 +1,15 @@
 ```bash
 Project_ABC
+    ├──ABC001_labels.csv
+    ├──ABC###_labels.csv
+    ├──parser_config.csv
+    ├──psth_config.csv
+    ├──sep_config.csv
     ├──Raw
     |    ├──ABC001
-    |    |    ├──*.plx
-    |    |    └──ABC001_labels.csv
+    |    |    └──*.plx
     |    ├──ABC###
-    |    |    ├──*.plx
-    |    |    └──ABC###_labels.csv
+    |    |    └──*.plx
     ├──Parsed
     |    ├──ABC001
     |    |    ├──*.mat
@@ -103,10 +106,4 @@ Project_ABC
     |    |    ├──ABC001_selected_data.csv
     |    |    └──ABC###_selected_data.csv
     |    └──sep_config_log.csv
-    ├──selected_data
-    |    ├──ABC001_selected_data.csv
-    |    ├──ABC###_selected_data.csv
-    ├──parser_config.csv
-    ├──psth_config.csv
-    └──sep_config.csv
 ```
