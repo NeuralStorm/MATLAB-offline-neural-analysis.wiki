@@ -7,7 +7,6 @@ Project_ABC
     |    ├──ABC###
     |    |    ├──*.plx
     |    |    └──ABC###_labels.csv
-    |    └──parser_config_log.csv
     ├──Parsed
     |    ├──ABC001
     |    |    ├──*.mat
