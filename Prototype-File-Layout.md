@@ -38,9 +38,6 @@ Project_ABC
     |    |    |    └──ABC###_log.csv
     |    |    ├──psth_graphs
     |    |    └──ABC###_log.csv
-    |    ├──selected_data_log
-    |    |    ├──ABC001_selected_data.csv
-    |    |    └──ABC###_selected_data.csv
     |    ├──receptive_field_results.csv
     |    ├──normalized_variance_results.csv
     |    ├──pop_classifier_results.csv
@@ -85,9 +82,6 @@ Project_ABC
     |    |    ├──GPFA
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
-    |    |    └──selected_data_log
-    |    |    |    ├──ABC001_selected_data.csv
-    |    |    |    └──ABC###_selected_data.csv
     |    └──mnts_config_log.csv
     ├──SEP
     |    ├──ABC001
@@ -102,8 +96,5 @@ Project_ABC
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
     |    |    └──ABC###_log.csv
-    |    └──selected_data_log
-    |    |    ├──ABC001_selected_data.csv
-    |    |    └──ABC###_selected_data.csv
     |    └──sep_config_log.csv
 ```
