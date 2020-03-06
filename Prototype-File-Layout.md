@@ -5,12 +5,12 @@ Project_ABC
     ├──parser_config.csv
     ├──psth_config.csv
     ├──sep_config.csv
-    ├──Raw
+    ├──raw
     |    ├──ABC001
     |    |    └──*.plx
     |    ├──ABC###
     |    |    └──*.plx
-    ├──Parsed
+    ├──parsed
     |    ├──ABC001
     |    |    ├──*.mat
     |    |    └──ABC001_labels_log.csv
@@ -18,83 +18,71 @@ Project_ABC
     |    |    ├──*.mat
     |    |    └──ABC001_labels_log.csv
     |    └──parser_config_log.csv
-    ├──PSTH
-    |    ├──ABC001
-    |    |    ├──*.mat
-    |    |    └──ABC001_log.csv
-    |    ├──ABC###
-    |    |    ├──*.mat
-    |    |    ├──receptive_field
+    ├──psth
+    |    ├──data
+    |    |    ├──ABC001
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
-    |    |    ├──classifier
+    |    ├──rec_field
+    |    |    ├──ABC001
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
-    |    |    ├──normalized_variance
+    |    ├──classifier
+    |    |    ├──ABC001
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
-    |    |    ├──mutual_information
+    |    ├──normalized_variance
+    |    |    ├──ABC001
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
-    |    |    ├──psth_graphs
-    |    |    └──ABC###_log.csv
+    |    ├──mutual_info
+    |    |    ├──ABC001
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC###_log.csv
+    |    ├──psth_graphs
     |    ├──receptive_field_results.csv
     |    ├──normalized_variance_results.csv
     |    ├──pop_classifier_results.csv
     |    ├──unit_classifier_results.csv
     |    └──psth_config_log.csv
     ├──MNTS
-    |    ├──ABC001
-    |    |    ├──*.mat
-    |    |    └──ABC001_log.csv
-    |    ├──ABC###
-    |    |    ├──*.mat
-    |    |    ├──PCA
+    ├──filtered
+    |    ├──filtered_data
+    |    |    ├──ABC001
     |    |    |    ├──*.mat
-    |    |    |    ├──PSTH
-    |    |    |    |    ├──ABC001
-    |    |    |    |    |    └──*.mat
-    |    |    |    |    ├──ABC###
-    |    |    |    |    |    ├──*.mat
-    |    |    |    |    |    ├──receptive_field
-    |    |    |    |    |    |    ├──*.mat
-    |    |    |    |    |    |    └──ABC###_log.csv
-    |    |    |    |    |    ├──classifier
-    |    |    |    |    |    |    ├──*.mat
-    |    |    |    |    |    |    └──ABC###_log.csv
-    |    |    |    |    |    ├──normalized_variance
-    |    |    |    |    |    |    ├──*.mat
-    |    |    |    |    |    |    └──ABC###_log.csv
-    |    |    |    |    |    ├──mutual_information
-    |    |    |    |    |    |    ├──*.mat
-    |    |    |    |    |    |    └──ABC###_log.csv
-    |    |    |    |    |    ├──psth_graphs
-    |    |    |    |    |    └──ABC###_log.csv
-    |    |    |    |    ├──receptive_field_results.csv
-    |    |    |    |    ├──normalized_variance_results.csv
-    |    |    |    |    ├──pop_classifier_results.csv
-    |    |    |    |    ├──unit_classifier_results.csv
-    |    |    |    |    └──psth_config_log.csv
-    |    |    |    └──ABC###_log.csv
-    |    |    ├──ICA
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
-    |    |    ├──GPFA
-    |    |    |    ├──*.mat
-    |    |    |    └──ABC###_log.csv
-    |    └──mnts_config_log.csv
-    ├──SEP
-    |    ├──ABC001
-    |    |    ├──*.mat
-    |    |    └──ABC001_log.csv
-    |    ├──ABC###
-    |    |    ├──*.mat
-    |    |    ├──filtered
-    |    |    |    ├──*.mat
-    |    |    |    └──ABC###_log.csv
-    |    |    └──sep_analysis
-    |    |    |    ├──*.mat
-    |    |    |    └──ABC###_log.csv
-    |    |    └──ABC###_log.csv
-    |    └──sep_config_log.csv
+    |    ├──sep_sliced
+    |    |    ├──data
+    |    |    |    ├──ABC001
+    |    |    |    |    ├──*.mat
+    |    |    |    |    └──ABC001_log.csv
+    |    |    |    ├──ABC###
+    |    |    |    |    ├──*.mat
+    |    |    |    |    └──ABC###_log.csv
+    |    |    ├──sep_analysis
+    |    |    |    ├──ABC001
+    |    |    |    |    ├──*.mat
+    |    |    |    |    └──ABC001_log.csv
+    |    |    |    ├──ABC###
+    |    |    |    |    ├──*.mat
+    |    |    |    |    └──ABC###_log.csv
+    |    └──sep_analysis_results.csv
 ```
