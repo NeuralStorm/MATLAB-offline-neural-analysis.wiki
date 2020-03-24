@@ -2,6 +2,7 @@
 Project_ABC
     ├──ABC001_labels.csv
     ├──ABC###_labels.csv
+    ├──mnts_config.csv
     ├──parser_config.csv
     ├──psth_config.csv
     ├──sep_config.csv
@@ -10,7 +11,7 @@ Project_ABC
     |    |    └──*.plx
     |    ├──ABC###
     |    |    └──*.plx
-    ├──parsed
+    ├──parsed_spike
     |    ├──ABC001
     |    |    ├──*.mat
     |    |    └──ABC001_labels_log.csv
@@ -61,7 +62,38 @@ Project_ABC
     |    ├──unit_classifier_results.csv
     |    └──psth_config_log.csv
     ├──MNTS
-    ├──filtered
+    |    ├──data
+    |    |    ├──ABC001
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC###_log.csv
+    |    ├──ica
+    |    |    ├──ABC001
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC###_log.csv
+    |    ├──pca
+    |    |    ├──ABC001
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC001_log.csv
+    |    |    ├──ABC###
+    |    |    |    ├──*.mat
+    |    |    |    └──ABC###_log.csv
+    ├──ica_psth (same layout as psth above)
+    ├──pca_psth (same layout as psth above)
+    ├──parsed_continuous
+    |    ├──ABC001
+    |    |    ├──*.mat
+    |    |    └──ABC001_labels_log.csv
+    |    ├──ABC###
+    |    |    ├──*.mat
+    |    |    └──ABC001_labels_log.csv
+    |    └──parser_config_log.csv
+    ├──continuous
     |    ├──filtered_data
     |    |    ├──ABC001
     |    |    |    ├──*.mat
@@ -69,20 +101,25 @@ Project_ABC
     |    |    ├──ABC###
     |    |    |    ├──*.mat
     |    |    |    └──ABC###_log.csv
-    |    ├──sep_sliced
-    |    |    ├──data
+    |    ├──sep
+    |    |    ├──sep_formatted_data
     |    |    |    ├──ABC001
     |    |    |    |    ├──*.mat
     |    |    |    |    └──ABC001_log.csv
     |    |    |    ├──ABC###
     |    |    |    |    ├──*.mat
     |    |    |    |    └──ABC###_log.csv
-    |    |    ├──sep_analysis
+    |    |    ├──sep_gui_data
+    |    |    |    ├──ABC001
+    |    |    |    |    └──*.mat
+    |    |    |    ├──ABC###
+    |    |    |    |    └──*.mat
+    |    |    |    └──sep_results.csv
+    |    |    ├──sep_output_data
     |    |    |    ├──ABC001
     |    |    |    |    ├──*.mat
     |    |    |    |    └──ABC001_log.csv
     |    |    |    ├──ABC###
     |    |    |    |    ├──*.mat
     |    |    |    |    └──ABC###_log.csv
-    |    └──sep_analysis_results.csv
 ```
