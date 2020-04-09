@@ -3,23 +3,41 @@ To determine if a response is significant or not and if the response is signific
 
 # Algorithm
 ```m
-For each region:
-  For each event:
-    For each spike set:
-      smooth_pre_psth = smooth(pre_psth)
-      smooth_post_psth = smooth(post_psth)
-      threshold = avg(smooth_pre_psth) + threshold scale * std(smooth_pre_psth)
-      % Check to make sure there are enough consecutive bins above threshold in post time psth
-      is_consecutive = consecutive_check(smooth_post_psth, threshold, # consecutive bins)
+for each region:
+  for each event:
+    for each neuron:
+      %% Grab PSTH, smooth, and split into baseline and response
+      psth = psth_struct.(region).(event).(neuron).psth
+      psth = smooth(psth, span) % moving average filter
+      [pre_psth, post_psth] = split_psth
+      baseline_psth = pre_psth(pre_start:pre_end)
+      response_psth = post_psth(post_start:post_end)
+
+      %% Determine threshold and find bins above threshold in response
+      threshold = mean(baseline_psth) + (threshold scale * std(baseline_psth))
+      suprathreshold_bins = find(response_psth > threshold)
+      %% Check if suprathreshold bins >= # consecutive bins
+      is_consecutive = consecutive_check(suprathreshold_bins, min_consec_bins)
       if is_consecutive
-        % 0 = no stats check, 1 = paired t test, 2 = ks test on pre and post psth
-        is_sig = significance check 
+        %% 0 = no stats check, 1 = paired t test, 2 = ks test on baseline and response
+        if sig_check == 0
+            is_sig = true
+        elseif sig_check == 1
+            [is_sig, p_val] = ttest2(baseline_psth, response_psth)
+        elseif sig_check == 2
+            [is_sig, p_val] = kstest2(baseline_psth, response_psth)
       if is_sig
-        background firing rate = mean(pre time psth)
-        background std = std(pre time psth)
-        calculate receptive field(post time psth)
+        avg_bfr = mean(baseline_psth)
+        bfr_std = std(baseline_psth)
+        fl = suprathreshold_bins(1) * bin_size
+        ll = suprathreshold_bins(end) * bin_size
+        pl = max(suprathreshold_bins) * bin_size
+        peak = max(suprathreshold_bins)
+        corrected_peak = peak - avg_bfr
+        rm = sum(response_psth(first_bin:last_bin))
+        corrected_rm = rm - avg_bfr
+        duration = fl - ll
 ```  
-Note that in order to determine a significant response, a smoothed PSTH is used, but all of the analysis measures that are ultimately reported use the unsmoothed PSTH.
 
 # Input
 
