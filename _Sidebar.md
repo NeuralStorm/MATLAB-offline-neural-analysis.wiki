@@ -1,5 +1,6 @@
 * [Home][home]
 * [Required Set Up][set_up]
+* [File Layout][file_layout]
 * [Dependencies][dependencies]
 * [References][references]
 
@@ -57,6 +58,7 @@ Continuous Analysis
 [mnts]:https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/MNTS:-MNTS-Main
 [mnts_config]:https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/MNTS:-MNTS-config
 [mnts_format]:https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/MNTS:-Format-MNTS
+[file_layout]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout
 <!--
 Reference for above collapsible solution
 https://stackoverflow.com/a/39920717
