@@ -16,8 +16,11 @@ for each region:
       %% Determine threshold and find bins above threshold in response
       threshold = mean(baseline_psth) + (threshold scale * std(baseline_psth))
       suprathreshold_bins = find(response_psth > threshold)
+
       %% Check if suprathreshold bins >= # consecutive bins
       is_consecutive = consecutive_check(suprathreshold_bins, min_consec_bins)
+
+      %% Statistical testing
       if is_consecutive
         %% 0 = no stats check, 1 = paired t test, 2 = ks test on baseline and response
         if sig_check == 0
@@ -26,7 +29,16 @@ for each region:
             [is_sig, p_val] = ttest2(baseline_psth, response_psth)
         elseif sig_check == 2
             [is_sig, p_val] = kstest2(baseline_psth, response_psth)
+
+      %% IF neuron's response is significant, find receptive field metrics
       if is_sig
+        if unsmoothed_recfield_metrics
+            %% Grab and split unsmoothed PSTH for measures
+            psth = psth_struct.(region).(event).(neuron).psth
+            [pre_psth, post_psth] = split_psth
+            baseline_psth = pre_psth(pre_start:pre_end)
+            response_psth = post_psth(post_start:post_end)
+        %% Gather receptive field metrics
         avg_bfr = mean(baseline_psth)
         bfr_std = std(baseline_psth)
         fl = suprathreshold_bins(1) * bin_size
@@ -37,33 +49,54 @@ for each region:
         rm = sum(response_psth(first_bin:last_bin))
         corrected_rm = rm - avg_bfr
         duration = fl - ll
+
+%% GO through all significant neurons and normalize based on their responses across events
+for neuron in sig_neurons
+    %% Grab events for current neuron
+    sig_events = sig_neurons.event(neuron)
+    sig_magnitudes = sig_neuron.response_magnitude(neuron)
+    max_magnitude = max(sig_magnitudes)
+    norm_magnitude = sig_magnitudes ./ max_magnitude
+    principal_event = sig_events(max_magnitude)
+    total_sig_events = length(sig_events)
 ```  
 
 # Input
 
-* labeled_neurons: Struct with fields for each region in the dataset. The units are organized by regions and the raw information for the region units is stored in a cell array for each region.   
+* label_log: Struct with fields for each region in the dataset. Each field is a copy of the labels file with the selected channels only.
 
-* event_struct: Struct with the following fields:
+* psth_struct: Struct with the following fields:
   * all_events: total events x 1 cell array
     * Column 1: Event string
     * Column 2: total event trials X 1 double array of chronological event timestamps
-  * region_name(s): region name is determined by the label_neurons.m function which reads and labels channels based on the labels csv file. This region field is a nested struct with the following fields:  
+  * region_name(s):  
     * relative_response: Matrix with dimension: trials x (neurons * total bins)
     * event_label: Nested struct with the following fields:
-      * relative response: Matrix with dimension: event trials x (neurons * total bins)
-      * norm_pre_time_activity:
-      * norm_post_time_activity:
-* bin_size: bin size used in PSTH
-* threshold_scale: # of stds to scale background firing rate
-* sig_check: int where 0 = no stats check, 1 = paired t test, 2 = ks test on pre and post psth
-* sig_bins: int to check for # of consecutive bins in post time psth above threshold
+      * relative_response: event trials x (neurons * total bins)
+      * psth: 1 x (neurons * total bins)
+      * channel_name fields:
+        * relative_response: event trials x (total bins)
+        * psth: 1 x (total bins)
+
+* bin_size: bin size used to create PSTH
+* pre_time: Left edge of PSTH
+* pre_start: Left edge of baseline window
+* pre_end: Right edge of baseline window
+* post_start: Left edge of response window
+* post_end: Right edge of response window
 * span: int that specifies # of bins to smooth in a sliding window average
+  * Since smoothing is done with moving average filter, span must be odd and greater than or equal to 3 for smoothing to occur.
+* threshold_scale: # of stds to scale background firing rate
+* sig_check: int where 0 = no stats check, 1 = paired t test, 2 = ks test on baseline and response windows
+* sig_alpha: Alpha value for statistical testing
+* consec_bins: int # of consecutive bins required above threshold
+* unsmoothed_recfield_metrics: to use smoothed or unsmoothed psth for measures
 * analysis_column_names:  
 ```m
 analysis_column_names = {'region', 'channel', 'event', 'significant', ...
   'background_rate', 'background_std', 'threshold', 'first_latency', 'last_latency', 'duration', ...
   'peak_latency', 'peak_response', 'corrected_peak', 'response_magnitude', 'corrected_response_magnitude', ...
-  'total_sig_events', 'principal_event', 'norm_magnitude', 'notes'};
+  'total_sig_events', 'principal_event', 'norm_magnitude', 'recording_notes'};
 ```
 
 # Output
