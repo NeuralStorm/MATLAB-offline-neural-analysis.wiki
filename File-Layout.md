@@ -115,7 +115,7 @@ Project_ABC_experiment
     |    |    |    ├──ABC###
     |    |    |    |    └──*.mat
     |    |    |    └──sep_results.csv
-    |    |    ├──sep_output_data
+    |    |    ├──sep_autoanalysis_data
     |    |    |    ├──ABC001
     |    |    |    |    ├──*.mat
     |    |    |    |    └──ABC001_log.csv
