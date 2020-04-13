@@ -35,9 +35,9 @@ Spike Analysis
 </p></details>
 Continuous Analysis
 <details>
-  <summary>Misc. Docs</summary><p>
+  <summary>Analog</summary><p>
 
-  * [Adding-to-Config-Application][config_gui]
+  * [Analog Config][analog_config]
 
 </p></details>
 
@@ -59,6 +59,7 @@ Continuous Analysis
 [mnts_config]:https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/MNTS:-MNTS-config
 [mnts_format]:https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/MNTS:-Format-MNTS
 [file_layout]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout
+[analog_config]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Analog-Config
 <!--
 Reference for above collapsible solution
 https://stackoverflow.com/a/39920717
