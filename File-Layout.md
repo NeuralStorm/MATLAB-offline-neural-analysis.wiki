@@ -5,7 +5,7 @@ Project_ABC_experiment
     ├──mnts_config.csv
     ├──parser_config.csv
     ├──psth_config.csv
-    ├──analog_config.csv
+    ├──continuous_config.csv
     ├──raw
     |    ├──ABC001
     |    |    └──*.plx
