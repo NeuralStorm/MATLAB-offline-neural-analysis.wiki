@@ -9,44 +9,10 @@
 ____
 ## Step 1: Organizing data
 
-In order to run any of the code, the files must be organized in a certain way since the program makes certain assumption about file structure as it processes the data. The code is meant to run batch analysis on multiple animals so it expects a main directory with several sub-directories. Each sub-directory corresponds to a specific animal and inside the sub-directory should be all of the .plx or .pl2 files to be analyzed, as shown below.
+In order to run any of the code, the files must be organized in a certain way since the program makes certain assumption about file structure as it processes the data. The code is meant to run batch analysis on multiple animals so it expects a main directory with several sub-directories. Please see the [file layout wiki page](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout) for more details.
 ___
-### Example Layout:
-```bash
-Project Data
-     ├──Animal_1
-     │      ├──*.plx
-     │      ├──StudyAnimalId_*_config.csv
-     │      └──StudyAnimalId_labels.csv
-     └──Animal_2
-            ├──*.plx
-            ├──StudyAnimalId_config.csv
-            └──StudyAnimalId_labels.csv
-```
 
 After the files are finished being parsed, a new directory will appear. Depending on what functions are run in the main, it will alter add directories or append the information onto the files. This is what the overall structure will look like after running multiple functions.
-## Elaborate Example Layout:
-```bash
-Project_ABC
-     ├──Animal_1
-            ├──parsed (parser main)
-            │  ├──failed (only generated when error occurs in processing)
-            │  │  └──*.mat
-            │  ├──psth (format_psth.m)
-            │  │  ├──receptive_field_analysis (receptive_field_analysis.m)
-            │  │  │  └──*.mat
-            │  │  ├──psth_graphs (graph_psth.m)
-            │  │  │  └──*.mat
-            │  │  ├──normalized_variance_analysis (nv_calculation.m)
-            │  │  │  └──*.mat
-            │  │  ├──classifier (crude_bootstrapper.m)
-            │  │  │ └──*.mat
-            │  │  └──*.mat
-            │  └──*.mat
-            ├──*.plx
-            └──Animal_1_labels.csv
-```
-This is not an exhaustive file structure of all the directories created, but simply to give you an idea of how the files are stored. The failed directories are only generated when an error occurs at a given step and if you go into the failed directory and look at the generated .mat file it will tell you more on what went wrong.
 ___
 
 ## Step 2: Filename Convention
