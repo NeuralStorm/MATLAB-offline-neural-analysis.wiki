@@ -15,11 +15,11 @@ label_data = intersection(channel map with desired channels in csv, label, recor
 
 ## Example labels.csv:
 
-| sig_channels  |user_channels| label         | label_id|recording_session|date     |recording_notes|
-| :-----------: |:-----:|:-------------:| :------:|:---------------:|:-------:|:-------------:|
-| sig001a       |sig001 | Right         | 1       |1                |YYYYMMDD |Blah           |
-|     &#8942;   |&#8942;|    &#8942;    |  &#8942;|&#8942;          |&#8942;  |&#8942;        |
-| sig064d       |sig064 | Left          |     2   |1                |YYYYMMDD |Blah           |
-| sig001a       |sig001 | Right         | 1       |2                |YYYYMMDD |Blah           |
-|    &#8942;    |&#8942;|    &#8942;    |  &#8942;|&#8942;          |&#8942;  |&#8942;        |
-| sig064d       |sigg064| Left          |     2   |2                |YYYYMMDD |Blah           |
+| sig_channels  |selected_channels|user_channels| label         | label_id|recording_session|date     |recording_notes|
+| :-----------: |:----------------:|:-----:|:-------------:| :------:|:---------------:|:-------:|:-------------:|
+| sig001a       |1|sig001 | Right         | 1       |1                |YYYYMMDD |Blah           |
+|     &#8942;   |&#8942;|&#8942;|    &#8942;    |  &#8942;|&#8942;          |&#8942;  |&#8942;        |
+| sig064d       |0|sig064 | Left          |     2   |1                |YYYYMMDD |Blah           |
+| sig001a       |1|sig001 | Right         | 1       |2                |YYYYMMDD |Blah           |
+|    &#8942;    |&#8942;|&#8942;|    &#8942;    |  &#8942;|&#8942;          |&#8942;  |&#8942;        |
+| sig064d       |1|sigg064| Left          |     2   |2                |YYYYMMDD |Blah           |
