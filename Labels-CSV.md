@@ -1,5 +1,7 @@
-# Labels
-## Naming Convention
+# Purpose
+Apply labels to electrodes to group relevant data during the analysis pipeline.
+
+## Filename Convention
 ABC###_labels.csv where ABC = project id and ### = animal id
 
 ## Summary
@@ -26,6 +28,5 @@ The labels file is first loaded in when a data file is being converted into the 
 |sig001a|1|sig001|Right|1|2|Blah|
 |&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|
 |sig064d|1|sigg064|Left|2|2|Blah|
-
 
 [continuous_main]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Continuous-Main
