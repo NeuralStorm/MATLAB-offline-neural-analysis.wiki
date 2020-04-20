@@ -48,7 +48,7 @@ ex: psth_config.csv
 |trial_lower_bound|Number| Lower estimate of roughly how many trials there should be. Used to verify event channels have proper number of events|format_psth|
 |trial_range|Numerical array|Inclusive range for trials. When empty, takes all trials|format_psth|
 |wanted_events|Array of ints|Controls which events are used. If empty, uses all events.|format_psth|
-|update_psth_windows|Boolean|Controls if response and baseline windows are update|format_psth
+|update_psth_windows|Boolean|Controls if response and baseline windows are update|format_psth|
 ---
 
 ### Receptive Field Analysis
