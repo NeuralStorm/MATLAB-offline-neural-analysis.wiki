@@ -38,7 +38,31 @@ for each region:
             [pre_psth, post_psth] = split_psth
             baseline_psth = pre_psth(pre_start:pre_end)
             response_psth = post_psth(post_start:post_end)
-        %% Gather receptive field metrics
+
+        %% CLUSTER ANALYSIS
+        if cluster_analysis
+            %% Find clusters edges with a difference greater than or equal to bin gap
+            cluster_edges = find(diff(suprathreshold_bins) >= bin_gap)
+            cluster_struct = struct % Create struct to store clusters in
+            max_cluster_rm = 0
+            for cluster in cluster_edges
+                %% Take current defined cluster and check if it has enough bins
+                is_consecutive = consecutive_check(cluster_bins, min_consec_bins)
+                if ~is_consecutive
+                    continue %% Skip to next cluster since this cluster is too small
+                cluster_struct.cluster_num.cluster = cluster
+                %% The receptive field measures are also found for clusters and stored in the cluster struct
+                cluster_rm = sum(cluster_response)
+                if cluster_rm > max_cluster_rm
+                    cluster_struct.primary_cluster = cluster
+            cluster_struct.first_cluster = cluster_struct.cluster_1
+            cluster_struct.last_cluster = cluster_struct.cluster_n
+            %% Finished cluster analysis
+            %% first cluster = first valid cluster, last cluster = last valid cluster
+            %% primary cluster = cluster with max response magnitude between first and last bin latency for cluster
+            %% END OF CLUSTER ANALYSIS
+        
+        %% Gather receptive field metrics for non clusters
         avg_bfr = mean(baseline_psth)
         bfr_std = std(baseline_psth)
         fl = suprathreshold_bins(1) * bin_size
