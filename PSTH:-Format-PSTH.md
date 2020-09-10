@@ -22,20 +22,20 @@ The pseudo code above shows how the code goes through and bins the data. In matl
 * event_ts: total trials X 2 double organized in chronological order of events
   * Column 1: event label (int)
   * Column 2: event timestamp
-* labeled_neurons: Struct with fields for each region in the dataset. The units are organized by regions and the raw information for the region units is stored in a cell array for each region.   
+* labeled_data: Struct with fields for each region in the dataset. The units are organized by regions and the raw information for the region units is stored in a cell array for each region.   
 
 ## Example Struct
-### labeled_neurons =   
+### labeled_data =   
 1x1 struct with (# of region) fields:  
   * left: (# of units) x 6 cell array  
   * right: (# of units) x 6 cell array  
-### labeled_neurons.right =
+### labeled_data.right =
 |Unit Name|Region Name| Region Value|Unit Timestamps|Recording Date|Notes|
 |:-------:|:---------:|:-----------:|:-------------:|:------------:|:---:|
 |sig001a|right|1|# timestamps x 1 double array|112015|Good SNR|
 |&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|&#8942;|
 |sig015a|right|1|# timestamps x 1 double array|112015|Bad SNR|
-### labeled_neurons.left =
+### labeled_data.left =
 |Unit Name|Region Name| Region Value|Unit Timestamps|Recording Date|Notes|
 |:-------:|:---------:|:-----------:|:-------------:|:------------:|:---:|
 |sig016a|left|2|# timestamps x 1 double array|112015|Good SNR|
