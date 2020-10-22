@@ -1,10 +1,10 @@
 # Purpose
-This analysis pipeline was created to process and analyze continuous neural data. Current functions include: 
+This analysis pipeline was created to process and analyze continuous neural data. Current abilities of this pipeline include: 
 * Filter continuous data
 * Generate / plot sensory evoked potentials (SEPs)
 * Auto-Analysis of SEPs 
-* Manual Analysis of SEPs
+* Manual Analysis of SEPs via graphic user interface (sep_gui)
 * Spike extraction from continuous data
 
-At this point in the codebase pipeline, certain assumptions are made: 
-* Parsed continuous data is stored in the project / raw directory
+# Requirements 
+* Parsed continuous data is stored in the [project / parsed_continuous](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout) directory. See [Parser Main](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Main) for details. 
