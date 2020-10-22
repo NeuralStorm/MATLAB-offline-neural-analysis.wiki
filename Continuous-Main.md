@@ -8,3 +8,4 @@ This analysis pipeline was created to process and analyze continuous neural data
 
 # Requirements 
 * Parsed continuous data is stored in the [project / parsed_continuous](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout) directory. See [Parser Main](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Main) for details. 
+* A Labels file for each animal is stored in the [project](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout) directory. See [Labels CSV](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Labels-CSV) for details. 
