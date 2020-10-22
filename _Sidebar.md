@@ -35,7 +35,7 @@ Spike Analysis
 </p></details>
 Continuous Analysis
 <details>
-  <summary>Continuous</summary><p>
+  <summary><b><u>Continuous<b><u></summary><p>
 
   * [Continuous Config][continuous_config]
 
