@@ -40,4 +40,14 @@ ex: continuous_config.csv
 |early_response_start|double|Start time of response window 1 (post-stim)| | 
 |early_response_start|double|End time of response window 1 (post-stim)| | 
 |late_response_start|double|Start time of response window 2 (post-stim)| | 
-|later_response_end|double|End time of response window 2 (post-stim)| | 
+|late_response_end|double|End time of response window 2 (post-stim)| | 
+|make_sep_graphs|boolean|Controls if SEP figures are generated| | 
+|sub_rows|int|Defines the number of rows displayed in the subplot of SEPs| | 
+|sub_cols|int|Defines the number of columns displayed in the subplot of SEPs| | 
+|visible_plot|boolean|Controls if the plots are displayed during plot generation and saving| | 
+|square_pulse|boolean| | |
+|wanted_events|int| | |
+|spike_extract_spikes|boolean|Controls if spikes are to be extracted from the continuous data| |
+|spike_thresh|double|Number of standard deviations added to the average background to generate the threshold used for spike detection| | 
+|spike_baseline_start|double|Start time of the background window used to generate an average background threshold for spike detection (pre-stim)| | 
+|spike_baseline_end|double|End time of the background window used to generate an average background threshold for spike detection (pre-stim)| |
