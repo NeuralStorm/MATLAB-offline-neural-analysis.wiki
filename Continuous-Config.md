@@ -25,3 +25,19 @@ ex: continuous_config.csv
 |use_raw|boolean|Controls if filtered or raw data is used for analysis|filter_continuous onward|
 |notch_filt|boolean|Controls if notch filter is used when filtering|filter_continuous|
 |notch_freq|int|Frequency for notch filter|filter_continous|
+|notch_bandwidth|int|Bandwidth for notch filter|filter_continuous|
+|filt_type|String|Filter type: 'bandpass', 'high', 'low'| |
+|filt_order|int|Filter order| |
+|filt_freq|int|Frequency parameters for filter: one int for high / low, two ints for band| |
+|create_sep|boolean|Controls if an SEP is created from the continuous data| |
+|trial_range|int| | | 
+|window_start|double|Defines the beginning of the SEP window pre-stimulus| | 
+|window_end|double|Defines the end of the SEP window post-stimulus| | 
+|sep_analysis|boolean|Controls if auto-analysis is performed on each SEP| |
+|baseline_start|double|Defines the beginning of the time window from which baseline measures are taken (pre-stim)| | 
+|baseline_end|double|Defines the end of the time window from which baseline measures are taken (pre-stim)| |
+|threshold_scalar|double|Number of standard deviations added to the background average to generate a threshold| | 
+|early_response_start|double|Start time of response window 1 (post-stim)| | 
+|early_response_start|double|End time of response window 1 (post-stim)| | 
+|late_response_start|double|Start time of response window 2 (post-stim)| | 
+|later_response_end|double|End time of response window 2 (post-stim)| | 
