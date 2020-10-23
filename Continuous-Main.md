@@ -14,3 +14,6 @@ This analysis pipeline was created to process and analyze continuous neural data
 # Run
 * Launch continuous_main.m in Matlab
 * Select the [project](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout) directory 
+
+#Analyses Flowchat
+![Continuous Data Flowchart](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/blob/master/images/continuous_main_flowchart.png)
