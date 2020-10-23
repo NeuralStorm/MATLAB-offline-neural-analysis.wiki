@@ -9,6 +9,7 @@
 
   * [Parser Main][parser_main]  
     * [Plexon Spike Function][plx_parser]
+    * [Intan Continuous Function][intan_parser]
   * [Parser Config][parser_config]
   * [Parser Labels][parser_labels]
 
@@ -52,6 +53,7 @@ Continuous Analysis
 [parser_config]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Config
 [parser_labels]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Labels-CSV
 [plx_parser]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Plexon-Spike-Parser
+[intan_parser]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Intan-Continuous-Function
 [psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-Main
 [psth_config]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-config
 [format_psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-Format-PSTH
