@@ -8,9 +8,9 @@
   <summary><b><u>Parsing</u></b></summary><p>
 
   * [Parser Main][parser_main]  
+    * [Plexon Spike Function][plx_parser]
   * [Parser Config][parser_config]
   * [Parser Labels][parser_labels]
-  * [Plexon Spike Parser][plx_parser]
 
 </p></details>  
 Spike Analysis  
