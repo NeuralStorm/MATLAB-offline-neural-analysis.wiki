@@ -1,10 +1,8 @@
 # Purpose
-The master function that takes in different types of files and outputs them into a .mat with the corresponding data structures needed for further analysis. The two main analysis pipelines are listed below:  
-1. Spike Data  
-  a. [PSTH Main][psth_main]  
-  b. MNTS Main
-2. Continuous Data  
-  a. SEP Main  
+The purpose of the codebase parser is to read in neural data recorded from various recording systems, and save that data in MATLAB format (.mat file) structured in a way that can be utilized in the rest of the codebase. This initial parsing step is required for all recordings to use the rest of the codebase. Currently, the parser supports the following file types: 
+  * Spike Time Data from **Plexon .plx and .pl2 files** (continuous data in this format to be added in a future version)
+  * Continuous Data from **Intan .rhd and .rhs files**
+
 ---
 # Algorithm
 The parser main goes through directories according to the [layout described here][file_structure].
