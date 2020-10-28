@@ -1,7 +1,7 @@
 # Purpose
 The config file sets the parameters that are read in the continuous_main function and controls the analysis pipeline. It is stored as a CSV file, and is required by the program. Each row is for a given directory ( animal / subject) while the columns contain the values. The first row contains all of the variable names (aka the csv headers).
 
-The config file needs to be present in the experiment directory along with the labels file. The configuration file is loaded and stored in a table using the import_config function.
+The config CSV file must to be present in the experiment directory along with the labels file. 
 
 Below you will find a table of the variables, the expected types, a brief description, and where the variables are used. More information can be found within each function's wiki. An example CSV is posted below the table.
 
