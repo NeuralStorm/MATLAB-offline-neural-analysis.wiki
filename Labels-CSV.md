@@ -8,7 +8,7 @@ ABC###_labels.csv where ABC = project id and ### = animal id
 Electrodes may be planted in different locations or layers in the brain and labels provides a way to organize the groups of electrodes. There needs to be a label file for each animal directory located in the project root directory.  
 
 The labels file must include the 7 following columns:
-1. sig_channels: Name of the signal channels in the recording file. This column must contain the complete list of channels for a given recording session
+1. sig_channels: Name of the signal channels in the recording file. The file must contain the <u>**complete list of channels for a given recording session**</u>
 2. selected_channels: Boolean column that controls which channels are used to create data structures and analysis.
 3. user_channels: Arbitrary way to sort channels defined by user. This order can be used to control plotting of SEPs in the [continuous pipeline][continuous_main].
 4. label: Assigned label for each channel. This label is used to group together relevant electrodes throughout the analysis pipeline.
