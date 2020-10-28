@@ -22,9 +22,9 @@ This page should only be used as a reference for what the rh_parser extracts fro
 Nx2 cell array where N is the number of analog channels in the file. The first column should be a string with each analog channel name. The second column should contain the analog channel data (1 x M array, where M is the number of samples). 
 |channel name|channel data|
 | --- | ----------- |
-|'ANALOG-OUT-1'|1x417714784|
+|'ANALOG-OUT-1'|1xM|
 |...|...|
-|'ANALOG-OUT-N'|1x417714784|
+|'ANALOG-OUT-N'|1xM|
 
 **board_dig_in_data**
 
@@ -36,9 +36,9 @@ A 1x1 structure with N fields, where N corresponds to the number of events in th
 
 |event name (Field)|event timestamps (Value)|
 | --- | ----------- |
-|event_1|2x100 double|
+|event_1|AxB double|
 |...|...|
-|event_N|2x100 double|
+|event_N|AxB double|
 
 **filename_meta**
 
@@ -60,8 +60,8 @@ A 1x1 structure with N fields, where N corresponds to the number of regions defi
 
 |region (Field)|labels table (Value)|
 | --- | ----------- |
-|motor_ctx|32x8 table|
-|sensory_ctx|32x8 table|
+|motor_ctx|Mx8 table|
+|sensory_ctx|Mx8 table|
 
 **sample_rate**
 
