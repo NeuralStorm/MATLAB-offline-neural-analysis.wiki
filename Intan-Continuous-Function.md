@@ -4,3 +4,45 @@ The parser_main function calls the appropriate parsing functions according to th
 This page should only be used as a reference for what the rh_parser extracts from rhs or rhd files and what it saves in the parsed mat files. 
 
 # Extracted Data
+## RHD / RHS Files
+| Variable| Description |
+| --- | ----------- |
+|amplifier_channels|Neural Channels metadata (names / ports / order / impedance measurements)|
+|amplifier_data|Neural Channels Data|
+|board_(adc/dac)_channels|Analog Channels metadata|
+|board_(adc/dac)_data|Analog Channels Data|
+|board_dig_in_data|Digital Channels Data|
+|t_amplifier / t|Time array (time stamp for every sample)|
+|sample_rate|Sample Rate|
+
+# Parsed Data
+## MAT Files
+**analog_input_map:**
+
+Nx2 cell array where N is the number of analog channels in the file. The first column should be a string with each analog channel name. The second column should contain the analog channel data (1 x M array, where M is the number of samples). 
+|channel name|channel data|
+| --- | ----------- |
+|'ANALOG-OUT-1'|1x417714784|
+|...|...|
+|'ANALOG-OUT-N'|1x417714784|
+
+**board_dig_in_data**
+
+NxM double array where N is the number of digital channels and M is the number of samples. Digital input channel 1 corresponds to the first row, etc. This variable is not manipulated in any way from the variable extracted from the rhd/rhs file. 
+
+**event_samples**
+
+A 1x1 structure with N fields, where N corresponds to the number of events in the recording. This variable stores the event time stamps (in samples, not time) as a AxB double array, where A is the number of timestamps extracted per event trial, and B is the number of event trials. For example, if events are recorded as square pulses, two timestamps will be extracted per event trial, one for the down-to-up phase, and one for the up-to-down phase. 
+
+|event name (Field)|event timestamps (Value)|
+| --- | ----------- |
+|event_1|2x100 double|
+|...|...|
+|event_N|2x100 double|
+
+
+|event_samples|
+|filename_meta|
+|labeled_data|
+|sample_rate|
+|t_amplifier|
