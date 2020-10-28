@@ -63,6 +63,11 @@ A 1x1 structure with N fields, where N corresponds to the number of regions defi
 |motor_ctx|32x8 table|
 |sensory_ctx|32x8 table|
 
+**sample_rate**
 
-|sample_rate|
-|t_amplifier|
+An integer of the sample rate of the recording. This variable is unmodified from the variable extracted from the rhd/rhs file. 
+
+**t_amplifier**
+
+A 1xN array where N is the number of samples. This variable contains a timestamp (in milliseconds) for every sample in the recording. This variable is unmodified from the variable extracted from the rhd/rhs file. 
+
