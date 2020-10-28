@@ -1,5 +1,5 @@
 # Purpose
-The config file sets the parameters that are read in the continuous_main function and controls the analysis pipeline. Each row is for a given directory while the columns contain the values. The first row contains all of the parameter names (aka the csv headers).
+The config file sets the parameters that are read in the continuous_main function and controls the analysis pipeline. Each row is for a given directory ( animal / subject) while the columns contain the values. The first row contains all of the variable names (aka the csv headers).
 
 The config file needs to be present in the project directory along with the labels file. The configuration file is loaded and stored in a table using the import_config function.
 
