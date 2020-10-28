@@ -54,7 +54,15 @@ A 1x1 structure with 7 fields, including metadata about the recording. This meta
 |session_date|191105|
 |optional_info|'184746'|
 
+**labeled_data**
 
-|labeled_data|
+A 1x1 structure with N fields, where N corresponds to the number of regions defined in the labels file. The values in the structure contain an Mx8 table where M corresponds to the number of channels / neurons within the region. Refer to the [labels page](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Labels-CSV) for details about what is contained within this table. 
+
+|region (Field)|labels table (Value)|
+| --- | ----------- |
+|motor_ctx|32x8 table|
+|sensory_ctx|32x8 table|
+
+
 |sample_rate|
 |t_amplifier|
