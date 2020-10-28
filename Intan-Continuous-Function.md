@@ -15,7 +15,7 @@ This page should only be used as a reference for what the rh_parser extracts fro
 |t_amplifier / t|Time array (time stamp for every sample)|
 |sample_rate|Sample Rate|
 
-# Parsed Data
+# Saved Parsed Data
 ## MAT Files
 **analog_input_map:**
 
