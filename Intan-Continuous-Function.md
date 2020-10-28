@@ -40,9 +40,21 @@ A 1x1 structure with N fields, where N corresponds to the number of events in th
 |...|...|
 |event_N|2x100 double|
 
+**filename_meta**
 
-|event_samples|
-|filename_meta|
+A 1x1 structure with 7 fields, including metadata about the recording. This metadata is extracted from the filename. 
+
+|metadata variable (Field)|data (Value)|
+| --- | ----------- |
+|filename|'CSM010_NoEx_0-L-FL-050-035_097_191105_184746'|
+|animal_id|'CSM010'|
+|experimental_group|'NoEx'|
+|experimental_condition|'0-L-FL-050-035'|
+|session_num|97|
+|session_date|191105|
+|optional_info|'184746'|
+
+
 |labeled_data|
 |sample_rate|
 |t_amplifier|
