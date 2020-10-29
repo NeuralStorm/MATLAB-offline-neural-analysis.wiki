@@ -1,4 +1,5 @@
 * [Home][home]
+* [Tutorial][tutorial]
 * [Required Set Up][set_up]
 * [File Layout][file_layout]
 * [Dependencies][dependencies]
@@ -45,6 +46,7 @@ Continuous Analysis
 
 <!-- variable links -->
 [home]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Home
+[tutorial]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Tutorial
 [set_up]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Required-Set-Up
 [config_gui]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Adding-to-Config-Application
 [dependencies]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Dependencies
