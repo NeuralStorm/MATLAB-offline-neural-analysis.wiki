@@ -11,6 +11,13 @@ for details.
 3. A [parser config file][parser_config]  located in the experiment folder. 
    * Example: parser_config.csv 
 
+# Usage
+In terminal run:
+```m
+parser_main
+```
+This will bring up a user interfrace prompting you to select the project directory with your `raw` directory and your config and label files.
+
 ---
 # Algorithm
 The parser main goes through directories according to the [layout described here][file_structure].
