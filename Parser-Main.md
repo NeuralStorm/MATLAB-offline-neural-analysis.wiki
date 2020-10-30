@@ -1,7 +1,11 @@
 # Purpose
 The purpose of the codebase parser is to read in neural data recorded from various recording systems, and save that data in MATLAB format (.mat file) structured in a way that can be utilized in the rest of the codebase. This initial parsing step is required for all recordings to use the rest of the codebase. Currently, the parser supports the following file types: 
-  * Spike Time Data from **Plexon .plx and .pl2 files** (continuous data in this format to be added in a future version)
-  * Continuous Data from **Intan .rhd and .rhs files**
+
+|File Extension|Company|Data type|
+|:-:|:-:|:-:|
+|.plx/.pl2|Plexon|spike|
+|.rhd/.rhs|Intan|continuous|
+
 ---
 # Required Setup
 1. Raw data files must be located in the proper file tree and have properly formatted filenames. Refer to the [required set up page][required_setup]
