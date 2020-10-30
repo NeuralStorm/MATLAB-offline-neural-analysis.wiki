@@ -1,4 +1,20 @@
-```bash
+# Required base layout
+This is the base layout required to start running the code from the parser main. See the [parser main page](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Main) for a complete lists of current supported parsing formats.
+```
+Project_ABC
+    ├──ABC001_labels.csv
+    ├──ABC###_labels.csv
+    ├──parser_config.csv
+    ├──raw
+    |    ├──ABC001
+    |    |    └──supported raw file format (plx/pl2, rhs/rhd, etc)
+    |    ├──ABC###
+    |    |    └──supported raw file format (plx/pl2, rhs/rhd, etc)
+```
+
+# Verbose Example layout
+This file layout is a verbose example layout after running both parsers and the different analysis pipelines (psth, mnts, and continuous). This is subject to change in future iterations of code.
+```
 Project_ABC_experiment
     ├──ABC001_labels.csv
     ├──ABC###_labels.csv
@@ -8,8 +24,10 @@ Project_ABC_experiment
     ├──continuous_config.csv
     ├──raw
     |    ├──ABC001
+    |    |    ├──*.rhd
     |    |    └──*.plx
     |    ├──ABC###
+    |    |    ├──*.rhs
     |    |    └──*.plx
     ├──parsed_spike
     |    ├──ABC001
