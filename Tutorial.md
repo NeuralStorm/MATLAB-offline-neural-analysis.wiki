@@ -11,16 +11,14 @@ The first step in getting files formatted to run through a given pipeline analys
 * plx/pl2 files with spike data and events
 * rhd/rhs files with continuous data
 
-Running the parser main requires a specific [file structure][file_layout] (see example provided with the codebase) and require two files to be ran:
+Running the parser main requires a specific file structure and some informative csv files about the data.
 
-* [parser_config.csv](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Config)
-* [ex001_labels.csv](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Labels)
+### Required fie layout to run parser:
+All the data is to be organized in one project directory with a raw directory inside of it. Here, the top level project directory is called `Project_ABC`, where "ABC" stands for whatever experimental code the user has assigned. The `raw` directory contains sub-directories for each subject where the raw data files are stored to be parsed. Each subject directory should have a labels file as well and a config file that details the parameters used in the parser main.
 
-Required fie layout to run parser:
-ABC stands for experiment identification code. There is a labels file for each directory that is going to be parsed. The data is organized by subject number and analyzed on a per subject (per directory) basis. The config file has a row for each subject with the parameters to use to parse those files.
-## Before running parser_main
+#### Before running parser_main
 ```
-Project_ABC_experiment
+Project_ABC
     ├──ABC001_labels.csv
     ├──ABC###_labels.csv
     ├──parser_config.csv
@@ -30,9 +28,11 @@ Project_ABC_experiment
     |    ├──ABC###
     |    |    └──*.plx
 ```
-Once the parser_main is done running, it will save the results in a new directory `parsed_spike` or `parsed_continuous` on the same level as raw depending on the type of file you provide.
+
+As the parser main runs, it automatically generates directories to store the data in. For spike data, it creates a `parsed_spike` directory and for continuous data, it creates a `parsed_continuous` directory to store the parsed files in.
+
+#### After running the parser_main for spike data
 ```
-## After
 Project_ABC_experiment
     ├──ABC001_labels.csv
     ├──ABC###_labels.csv
@@ -51,7 +51,14 @@ Project_ABC_experiment
     |    |    └──ABC001_labels_log.csv
     |    └──parser_config_log.csv
 ```
-## Running Parser Main
+
+### Config File
+The config file lives on the top level in the project directory. The config file requires a header row with the parameter names and a row for each directory in the `raw` directory. Please see the [parser config page](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Config) for more details on what is in the config file and what each parameter does.
+
+### Labels File
+The labels file provides information on how the channels map to different brain regions per recording session. The label file must be exhaustive in that the label file must have a row for every channel in a given recording file. Please see the [labels csv page](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Labels) for more details on the headers required in the labels file.
+
+### Running Parser Main
 Before running the parser_main in Matlab, you should add the codebase to your Matlab path so that Matlab can find all the functions in the codebase. [See Matlab's documentation for more details on how to do this.](https://www.mathworks.com/help/matlab/ref/path.html) Assuming the codebase is on Matlab's path there are no other dependencies required to run the parser.
 
 1. Run `parser_main` in Matlab's terminal
