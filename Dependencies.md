@@ -11,6 +11,13 @@ This will permanently keep the dependency on Matlab's path so that you do not ha
 2. Use Matlab's `addpath` function to add the dependency to that instance of Matlab
 
 # Current dependencies
+## Required Matlab Packages
+1. [Parallel Computing Toolbox](https://www.mathworks.com/products/parallel-computing.html)  
+This is used to help speed up slower portions of the code by using parallel processing. Examples of where parallel processing is used are in the psth classifier for bootstrapping, most graphing programs, and filtering.
+2. [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html)  
+This allows for the smooth function to be called as well as other various regression functions to be used.
+3. [Signal Processing Toolbox](https://www.mathworks.com/products/signal.html)  
+This is used for filtering functions such as butterworth.
 ## EEGLab
 In order to run ICA, we use the runica() function provided by EEGlab. You can get EEGlab [here](https://sccn.ucsd.edu/eeglab/index.php).
 
