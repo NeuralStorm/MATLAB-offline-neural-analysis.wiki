@@ -17,3 +17,5 @@ This analysis pipeline was created to process and analyze continuous neural data
 
 # Analyses Flowchat
 ![Continuous Data Flowchart](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/blob/master/images/continuous_main_flowchart.png)
+
+# Analyses Pseudocode
