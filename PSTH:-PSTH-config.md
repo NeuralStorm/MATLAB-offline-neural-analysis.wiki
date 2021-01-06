@@ -11,10 +11,10 @@ In order for the psth_main to find the proper config file, it will look at the p
 ex: psth_config.csv
 
 # Config Example Layout
-|dir_name|include_dir|include_sessions|psth_type|bin_size|window_start|window_end|baseline_start|baseline_end|response_start|response_end|create_psth|trial_lower_bound|trial_range|wanted_events|update_psth_windows|rf_analysis|span|threshold_scalar|consec_bins|sig_check|cell_sig_alpha|unsmoothed_recfield_metrics|cluster_analysis|bin_gap|cluster_flag|make_psth_graphs|make_unit_plot|make_region_subplot|sub_columns|sub_rows|nv_analysis|epsilon|norm_var_scaling|separate_events|info_analysis|psth_classify|bootstrap_classifier|boot_iterations|
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|EXA001|1||psth|0.005|-0.2|0.2|-0.2|0|0|0.2|1|50|||1|TRUE|3|3|3|0|0.05|0|1|3|primary|TRUE|0|TRUE|3|2|TRUE|0.01|0.2|FALSE|TRUE|TRUE|TRUE|100|
-|EXA002|0|2:5|pca|0.005|-0.2|0.2|-0.1|-0.05|0.05|0.2|1|50|||1|TRUE|3|3|1|0|0.05|0|0|3|n/a|TRUE|0|TRUE|3|2|TRUE|0.01|0.2|FALSE|TRUE|TRUE|TRUE|100|
+|dir_name|include_dir|include_sessions|psth_type|bin_size|window_start|window_end|baseline_start|baseline_end|response_start|response_end|create_psth|trial_lower_bound|trial_range|wanted_events|update_psth_windows|rf_analysis|span|threshold_scalar|consec_bins|sig_check|cell_sig_alpha|mixed_smoothing|cluster_analysis|bin_gap|cluster_flag|make_psth_graphs|user_chan_plot_order|make_unit_plot|make_region_subplot|sub_columns|sub_rows|nv_analysis|epsilon|norm_var_scaling|separate_events|info_analysis|psth_classify|bootstrap_classifier|boot_iterations|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|EXA001|1||psth|0.005|-0.2|0.2|-0.2|0|0|0.2|1|50|||1|TRUE|3|3|3|0|0.05|0|1|3|primary|TRUE|0|1|TRUE|3|2|TRUE|0.01|0.2|FALSE|TRUE|TRUE|TRUE|100|
+|EXA002|0|2:5|pca|0.005|-0.2|0.2|-0.1|-0.05|0.05|0.2|1|50|||1|TRUE|3|3|1|0|0.05|0|0|3|n/a|TRUE|0|0|TRUE|3|2|TRUE|0.01|0.2|FALSE|TRUE|TRUE|TRUE|100|
 
 # Config CSV description
 ---
@@ -59,7 +59,7 @@ ex: psth_config.csv
 |consec_bins|Int|# consecutive bins needed above threshold for significance|rf_analysis|
 |sig_check|Int|Control statistical check for significant response. 0 = no test, 1 = paired t test, 2 = paired ks test|rf_analysis|
 |cell_sig_alpha|Float|Sets alpha for statistical test used in sig check|rf_analysis|
-|unsmoothed_recfield_metrics|Unsmooths psth before find receptive field metrics|rf_analysis|
+|mixed_smoothing|smoothed: FBL, LBL, unsmoothed: response magnitude, peak magnitude|rf_analysis|
 |cluster_analysis|Boolean|Controls if clusters are found and their corresponding metrics|rf_analysis, graph_psth|
 |bin_gap|Int|Controls how many bins must be below threshold before designated as new cluster|rf_analysis|
 ---
@@ -72,6 +72,7 @@ Once you have chosen the PSTH format or the MNTS format followed by PCA or ICA, 
 ### PSTH Graphing
 |Variable Name|Type| Description |Variable use|
 |:-----------:|:--:| :----------:|:----------:|
+|user_chan_plot_order|Boolean|Allows user to control channel plot order in region subplot by using numerical order defined in the labels file in the user channel column|psth graph|
 |make_region_subplot|Boolean|Plot all units on single .fig|psth graph|
 |make_unit_plot|Boolean|Controls if individual unit files are saved in graph directory|psth graph|
 |sub_columns|Int|# columns shown in subplot figure per scroll|psth graph|
