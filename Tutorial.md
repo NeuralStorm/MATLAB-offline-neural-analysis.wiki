@@ -59,7 +59,7 @@ The config file lives on the top level in the project directory. The config file
 The labels file provides information on how the channels map to different brain regions per recording session. The label file must be exhaustive in that the label file must have a row for every channel in a given recording file. Please see the [labels csv page](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Labels) for more details on the headers required in the labels file.
 
 ### Running Parser Main
-Before running the parser_main in Matlab, you should add the codebase to your Matlab path so that Matlab can find all the functions in the codebase. [See Matlab's documentation for more details on how to do this.](https://www.mathworks.com/help/matlab/ref/path.html) Assuming the codebase is on Matlab's path there are no other dependencies required to run the parser.
+Before running the parser_main in Matlab, you should add the codebase to your Matlab path so that Matlab can find all of the functions in the codebase. For more information on how to add the codebase, see the documentation on the [Dependencies Wiki](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Dependencies) or see the documentation from [Matlab.](https://www.mathworks.com/help/matlab/ref/path.html) Assuming the codebase is on Matlab's path there are no other dependencies required to run the parser.
 
 1. Run `parser_main` in Matlab's terminal
 2. Select the project directory where your data is stored.
