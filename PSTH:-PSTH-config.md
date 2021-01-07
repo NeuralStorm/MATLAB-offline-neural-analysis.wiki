@@ -6,7 +6,7 @@ The config file needs to be present in the project directory along with the labe
 Below you will find a table of the variables, the expected types, a brief description, and where the variables are used. More information can be found within each function's wiki. An example CSV is posted below the table.
 
 # Filename convention
-In order for the psth_main to find the proper config file, it will look at the project directory files for a psth_config.csv file. If there are more than one psth_config.csv files, it will through an error since it cannot choose which file is the correct file to use.
+In order for the psth_main to find the proper config file, it will look at the project directory files for a psth_config.csv file. If there are more than one psth_config.csv files, it will display an error since it cannot choose which file is the correct file to use.
 
 ex: psth_config.csv
 
