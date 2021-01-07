@@ -2,8 +2,10 @@
 ## GUI Set up
 This will permanently keep the dependency on Matlab's path so that you do not have to add it every time you start Matlab.
 1. Download the given dependency onto your computer.
+   - For example, to download the Matlab-offline-neural-analysis codebase, navigate to the [repository](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis), select the green download 'Code' button, select "Download ZIP", and then Extract All files once the download is complete.
 2. Open Matlab and go to the home tab.
 3. Find the "Set Path" button under home and add the directory with the dependency to Matlab's path.
+   - For example, to add the Matlab-offline-neural-analysis codebase, select "Set Path", then "Add with Subfolders", and select the location where you saved the extracted files.
 4. Click save
 
 ## Terminal Set up
