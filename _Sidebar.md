@@ -1,6 +1,6 @@
 * [Home][home]
-* [Tutorial][tutorial]
 * [Required Set Up][set_up]
+* [Tutorial][tutorial]
 * [File Layout][file_layout]
 * [Dependencies][dependencies]
 * [References][references]
