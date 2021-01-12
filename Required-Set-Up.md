@@ -4,7 +4,7 @@
 3. Create label and config csv
 4. Create parser to extract out event and neural timestamps if your raw files are not compatible with available parsers [See parser wiki for more details](https://github.com/Neurorobtics/Tilt-Project/wiki/Parser)
 5. Make sure all dependencies are on Matlab's path
-6. Run corresponding main function (If you wrote your own poarser, don't forget to change the parser call to your function name)
+6. Run corresponding main function (If you wrote your own parser, don't forget to change the parser call to your function name)
 
 ____
 ## Step 1: Organizing data
