@@ -50,4 +50,5 @@ Please see the [dependency page](https://github.com/Neurorobtics/Tilt-Project/wi
 
 ## Step 6: Main functions
 See the corresponding main page for the desired analysis.
-TODO: Create and link main pages
+- [PSTH Main](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-Main)
+- [MNTS Main](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/MNTS:-MNTS-Main)
