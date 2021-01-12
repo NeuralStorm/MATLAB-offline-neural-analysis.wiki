@@ -43,7 +43,7 @@ Since there are multiple forms of analysis that can be ran, the user must have t
 - Kalman config (currently in development) (StudyAnimalId_kalman_config.csv)
 
 ### Labels
-The labels file is used to select which neurons are used in the analysis. Similar to the config csv, a labels csv needs to be present in every animal directory. See the [Labels CSV page](https://github.com/Neurorobtics/Tilt-Project/wiki/Labels-CSV) for more details.
+The labels file is used to select which neurons are used in the analysis. Similar to the config csv, a labels csv needs to be present in every animal directory. See the [Labels CSV Wiki](https://github.com/Neurorobtics/Tilt-Project/wiki/Labels-CSV) for more details.
 
 ## Step 5: Parsing raw data
 Create parser to extract out event and neural timestamps if your raw files are not compatible with available parsers. Please see the [Parser Wiki](https://github.com/Neurorobtics/Tilt-Project/wiki/Parser) for more details.
