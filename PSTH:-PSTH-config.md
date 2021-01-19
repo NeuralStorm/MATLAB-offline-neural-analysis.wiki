@@ -33,13 +33,13 @@ ex: psth_config.csv
 |baseline_end|Float or int|End of baseline window used for analysis (must put negative sign if before event)|format psth, receptive field, normalized variance|
 |response_start|Float or int|Start of response window used for analysis|format psth, receptive field, psth classifier|
 |response_end|Float or int|End of response window used for analysis|format psth, receptive field, psth classifier|
-|create_psth|Boolean|Create PSTH format from parsed data|format psth|
-|update_psth_windows|Boolean|Changes baseline and response windows|format psth|
-|rf_analysis|Boolean|Run receptive field analysis on PSTH|receptive field, graph psth|
-|make_psth_graphs|Boolean|Create PSTH graphs|graph psth|
-|nv_analysis|Boolean|Run normalized variance analysis|normalized variance|
-|info_analysis|Boolean|Run mutual info analysis|mutual info|
-|psth_classify|Boolean|Run psth classification|PSTH classifier|
+|<s>create_psth</s>|Boolean|Create PSTH format from parsed data|format psth|
+|<s>update_psth_windows</s>|Boolean|Changes baseline and response windows|format psth|
+|<s>rf_analysis</s>|Boolean|Run receptive field analysis on PSTH|receptive field, graph psth|
+|<s>make_psth_graphs</s>|Boolean|Create PSTH graphs|graph psth|
+|<s>nv_analysis</s>|Boolean|Run normalized variance analysis|normalized variance|
+|<s>info_analysis</s>|Boolean|Run mutual info analysis|mutual info|
+|<s>psth_classify</s>|Boolean|Run psth classification|PSTH classifier|
 ---
 ## PSTH
 ### format_psth
@@ -54,12 +54,12 @@ ex: psth_config.csv
 ### Receptive Field Analysis
 |Variable Name|Type| Description |Variable use|
 |:-----------:|:--:| :----------:|:----------:|
-|span|Int|Odd, nonzero int. span < 3 = no smoothing, span > 3 = smoothing with moving average filter. If even, span = # - 1|rf_analysis|
+|smoothing (currently `span`)|Int|Odd, nonzero int. span < 3 = no smoothing, span > 3 = smoothing with moving average filter. If even, span = # - 1 (see `span` parameter of matlab `smooth` function)|rf_analysis|
 |threshold_scalar|Float or int|Scales background firing rate standard deviation for threshold|rf_analysis|
 |consec_bins|Int|# consecutive bins needed above threshold for significance|rf_analysis|
 |sig_check|Int|Control statistical check for significant response. 0 = no test, 1 = paired t test, 2 = paired ks test|rf_analysis|
 |cell_sig_alpha|Float|Sets alpha for statistical test used in sig check|rf_analysis|
-|mixed_smoothing|smoothed: FBL, LBL, unsmoothed: response magnitude, peak magnitude|rf_analysis|
+|mixed_smoothing|Int|smoothed: FBL, LBL, unsmoothed: response magnitude, peak magnitude. 0 = unsmoothed, 1 = smoothed |rf_analysis|
 |cluster_analysis|Boolean|Controls if clusters are found and their corresponding metrics|rf_analysis, graph_psth|
 |bin_gap|Int|Controls how many bins must be below threshold before designated as new cluster|rf_analysis|
 ---
