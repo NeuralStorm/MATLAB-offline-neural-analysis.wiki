@@ -17,6 +17,8 @@ Note: This will permanently keep the dependency on Matlab's path so that you do 
 ***
 
 # Required Dependencies
+The following dependencies must be added prior to offline neural analysis.
+
 ## Matlab Toolboxes
 1. [Parallel Computing Toolbox](https://www.mathworks.com/products/parallel-computing.html)  
 This is used to help speed up slower portions of the code by using parallel processing. Examples of where parallel processing is used are in the psth classifier for bootstrapping, most graphing programs, and filtering.
