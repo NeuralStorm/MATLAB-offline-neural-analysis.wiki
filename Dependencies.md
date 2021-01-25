@@ -14,22 +14,24 @@ Note: This will permanently keep the dependency on Matlab's path so that you do 
 1. Download the given dependency onto your computer.
 2. Use Matlab's `addpath` function to add the dependency to that instance of Matlab
 
+***
+
 # Required Dependencies
-## Required Matlab Packages
+## Matlab Toolboxes
 1. [Parallel Computing Toolbox](https://www.mathworks.com/products/parallel-computing.html)  
 This is used to help speed up slower portions of the code by using parallel processing. Examples of where parallel processing is used are in the psth classifier for bootstrapping, most graphing programs, and filtering.
 2. [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html)  
 This allows for the smooth function to be called as well as other various regression functions to be used.
 3. [Signal Processing Toolbox](https://www.mathworks.com/products/signal.html)  
 This is used for filtering functions such as butterworth.
-## EEGLab
-In order to run ICA, we use the runica() function provided by [EEGlab.](https://www.mathworks.com/matlabcentral/fileexchange/56415-eeglab?s_tid=srchtitle) 
 
-## Scrollsubplot
-The scrollsubplot is required to make the region plots that contain all the channels' psth in a single .fig file. You can either: 1) Always keep make_subplot as false or 2) Download and add [scrollsubplot.m](https://www.mathworks.com/matlabcentral/fileexchange/7730-scrollsubplot) to Matlab's  path.
+## Community Toolboxes
+1. [EEGLab](https://www.mathworks.com/matlabcentral/fileexchange/56415-eeglab?s_tid=srchtitle) <Br>
+The runica() function provided by EEG lab is used to run ICA. 
 
-~~## Matlab Offline Files SDK
-Used to parse spike times and wave forms out of plexon file formats in the parser_main. Already included in the codebase, but this dependency can also be found [here](https://plexon.com/software-downloads/#software-downloads-SDKs) under OmniPlex and Map offline.~~
+2. [Scrollsubplot](https://www.mathworks.com/matlabcentral/fileexchange/7730-scrollsubplot) <Br>
+The scrollsubplot is required to make the region plots that contain all the channels' psth in a single .fig file. You can either: 1) Always keep make_subplot as false or 2) Download and add  to Matlab's  path.
+
 ***
 
 ***
