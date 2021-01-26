@@ -1,25 +1,21 @@
 # Purpose
-The config file sets the parameters that are read in the psth_main function and controls the analysis pipeline. Each row is for a given directory while the columns contain the values. The first row contains all of the parameter names (aka the csv headers).
+The config file establishes the parameters that are read in the psth_main function and it controls the analysis pipeline. It is loaded and stored in a table using the import_config function.
 
-The config file needs to be present in the project directory along with the labels file. The configuration file is loaded and stored in a table using the import_config function.
+As displayed in the example below, the first row of the config file contains all of the parameter names (aka the csv headers) and the remaining rows represent the directories. 
 
-Below you will find a table of the variables, the expected types, a brief description, and where the variables are used. More information can be found within each function's wiki. An example CSV is posted below the table.
-
-# Filename convention
-In order for the psth_main to find the proper config file, it will look at the project directory files for a psth_config.csv file. If there are more than one psth_config.csv files, it will display an error since it cannot choose which file is the correct file to use.
-
-ex: psth_config.csv
-
-# Config Example Layout
 |dir_name|include_dir|include_sessions|psth_type|bin_size|window_start|window_end|baseline_start|baseline_end|response_start|response_end|create_psth|trial_lower_bound|trial_range|wanted_events|update_psth_windows|rf_analysis|span|threshold_scalar|consec_bins|sig_check|cell_sig_alpha|mixed_smoothing|cluster_analysis|bin_gap|cluster_flag|make_psth_graphs|user_chan_plot_order|make_unit_plot|make_region_subplot|sub_columns|sub_rows|nv_analysis|epsilon|norm_var_scaling|separate_events|info_analysis|psth_classify|bootstrap_classifier|boot_iterations|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |EXA001|1||psth|0.005|-0.2|0.2|-0.2|0|0|0.2|1|50|||1|TRUE|3|3|3|0|0.05|0|1|3|primary|TRUE|0|1|TRUE|3|2|TRUE|0.01|0.2|FALSE|TRUE|TRUE|TRUE|100|
 |EXA002|0|2:5|pca|0.005|-0.2|0.2|-0.1|-0.05|0.05|0.2|1|50|||1|TRUE|3|3|1|0|0.05|0|0|3|n/a|TRUE|0|0|TRUE|3|2|TRUE|0.01|0.2|FALSE|TRUE|TRUE|TRUE|100|
 
+
+**Note:** The psth_main function looks for the psth_config.csv file in the project directory. If there are more than one psth_config.csv files, it will display an error because it cannot choose which file is the correct file to use.
+
 # Config CSV description
----
+Below you will find a table of the variables, the expected types, a brief description, and where the variables are used. More information can be found within each function's wiki. 
+
 ## Global Parameters
-|dir_name|include_dir|include_sessions|psth_type|bin_size|window_start|window_end|baseline_start|baseline_end
+
 |Variable Name|Type| Description |Variable use|
 |:-----------:|:--:| :----------:|:----------:|
 |dir_name|String|Name of directory for parameters|Entire pipeline|
