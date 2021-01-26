@@ -20,11 +20,11 @@ Below you will find a table of the variables, the expected types, a brief descri
 |:-----------:|:--:| :----------:|:----------:|
 |dir_name|String|Name of directory for parameters|Entire pipeline|
 |include_dir|Boolean|Controls if dir is analyzed|Entire pipeline|
-|include_sessions|Numeric array|Controls which recording sessions are analyzed. If empty, it takes all files|Entire pipeline|
+|include_sessions|Numeric array|Controls which recording sessions are analyzed. If empty, it takes all files.|Entire pipeline|
 |psth_type|String|PSTH: uses PSTH files, PCA: Uses PCA PSTH files, ICA: Uses ICA PSTH files|Entire pipeline|
 |bin_size|Float or int|Bin size to make histogram|Entire pipeline|
-|window_start|Float or int|Time window before event onset. Must be negative|Entire pipeline|
-|window_end|Float or int|Time window after event onset Must be positive|Entire pipeline|
+|window_start|Float or int|Time window before event onset (must be negative)|Entire pipeline|
+|window_end|Float or int|Time window after event onset (must be positive)|Entire pipeline|
 |baseline_start|Float or int|Start of baseline window used for analysis (must put negative sign if before event)|format psth, receptive field, normalized variance|
 |baseline_end|Float or int|End of baseline window used for analysis (must put negative sign if before event)|format psth, receptive field, normalized variance|
 |response_start|Float or int|Start of response window used for analysis|format psth, receptive field, psth classifier|
@@ -44,7 +44,7 @@ Below you will find a table of the variables, the expected types, a brief descri
 |trial_lower_bound|Number| Lower estimate of roughly how many trials there should be. Used to verify event channels have proper number of events|format_psth|
 |trial_range|Numerical array|Inclusive range for trials. When empty, takes all trials|format_psth|
 |wanted_events|Array of ints|Controls which events are used. If empty, uses all events.|format_psth|
-|update_psth_windows|Boolean|Controls if response and baseline windows are update|format_psth|
+|update_psth_windows|Boolean|Controls if response and baseline windows are updated|format_psth|
 ---
 
 ### Receptive Field Analysis
