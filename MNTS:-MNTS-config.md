@@ -33,7 +33,7 @@ ex: `mnts_config.csv`
 |response_end|Float or int|End of response window used for analysis|format psth, receptive field, psth classifier|
 |create_mnts|Boolean|Create MNTS format from parsed data|format mnts|
 |pc_analysis|Boolean|Run PCA on MNTS|calc pc|
-|pc_analysis|Boolean|Run ICA on MNTS|calc ic|
+|ic_analysis|Boolean|Run ICA on MNTS|calc ic|
 |convert_mnts_psth|Boolean|Convert MNTS after pca/ica to PSTH format|Allows for PSTH analysis|
 ---
 ## MNTS functions
