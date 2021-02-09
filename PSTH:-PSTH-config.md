@@ -1,7 +1,7 @@
 # Purpose
 The config file establishes the parameters that are read in the psth_main function and it controls the analysis pipeline. It is loaded and stored in a table using the import_config function.
 
-As displayed in the example below, the first row of the config file contains all of the parameter names (aka the csv headers) and the remaining rows represent the directories. 
+As displayed in the example below, the first row of the config file contains all of the parameter names (aka the csv headers) and the subsequent rows represent the directories. 
 
 |dir_name|include_dir|include_sessions|psth_type|bin_size|window_start|window_end|baseline_start|baseline_end|response_start|response_end|create_psth|trial_lower_bound|trial_range|wanted_events|update_psth_windows|rf_analysis|span|threshold_scalar|consec_bins|sig_check|cell_sig_alpha|mixed_smoothing|cluster_analysis|bin_gap|cluster_flag|make_psth_graphs|user_chan_plot_order|make_unit_plot|make_region_subplot|sub_columns|sub_rows|nv_analysis|epsilon|norm_var_scaling|separate_events|info_analysis|psth_classify|bootstrap_classifier|boot_iterations|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
