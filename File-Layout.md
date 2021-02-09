@@ -12,7 +12,7 @@ Project_ABC
     |    |    └──supported raw file format (plx/pl2, rhs/rhd, etc)
 ```
 
-# Verbose Example layout
+# Example Output Layout
 This file layout is a verbose example layout after running both parsers and the different analysis pipelines (psth, mnts, and continuous). This is subject to change in future iterations of code.
 ```
 Project_ABC_experiment
