@@ -1,20 +1,14 @@
 # Purpose
-The config file sets the parameters that are read in the `mnts_main` function and controls the analysis pipeline. Each row is for a given directory while the columns contain the values. The first row contains all of the parameter names (aka the csv headers).
+The config file sets the parameters that are read in the `mnts_main` function and it controls the analysis pipeline. It is loaded and stored in a table using the import_config function.
 
-The config file needs to be present in the project directory along with the labels file. The configuration file is loaded and stored in a table using the import_config function.
-
-Below you will find a table of the variables, the expected types, a brief description, and where the variables are used. More information can be found within each function's wiki. An example CSV is posted below the table.
-
-# Filename convention
-In order for the `mnts_main` to find the proper config file, it will look at the project directory files for a `mnts_config.csv` file. If there are more than one `mnts_config.csv` files, it will through an error since it cannot choose which file is the correct file to use.
-
-ex: `mnts_config.csv`
+As displayed in the example below, the first row of the config file contains all of the parameter names (aka the csv headers) and the subsequent rows represent the directories.
 
 # Config Example Layout
 |dir_name|include_dir|include_sessions|bin_size|window_start|window_end|baseline_start|baseline_end|response_start|response_end|create_mnts|trial_lower_bound|trial_range|wanted_events|pc_analysis|feature_filter|feature_value|ic_analysis|ic_pc|extended|sphering|anneal|anneal_deg|stop|max_steps|bias|momentum|rnd_reset|verbose|convert_mnts_psth|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |EXA001|1||0.005|-0.2|0.2|-0.2|0|0|0.2|1|50|||1|all||1|0|0|on|0.9|70|0.0000001|512|on|0|FALSE|off|1|
 
+**Note:** The mnts_main function looks for the mnts_config.csv file in the project directory. If there are more than one mnts_config.csv files, it will display an error because it cannot choose which file is the correct file to use.
 
 # Config CSV description
 ---
