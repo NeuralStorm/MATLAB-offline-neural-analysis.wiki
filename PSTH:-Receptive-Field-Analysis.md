@@ -1,5 +1,5 @@
 # Purpose
-To determine if a response is significant or not and if the response is significant, to give the first, last, and peak latencies, response magnitude, peak magnitude, and other measures of interest about the response.
+(1) To determine if a response is significant and (2) If the response is significant, identify the first, last, and peak latencies, the response magnitude, peak magnitude, and other measures of interest about the response.
 
 ![Receptive Field Visualization](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/blob/master/images/psth_visualization.png)
 
