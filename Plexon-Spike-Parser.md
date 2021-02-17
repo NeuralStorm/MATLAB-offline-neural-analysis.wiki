@@ -1,9 +1,9 @@
 # General Purpose
 The main goal of the parsing function is to create an easy access point with few requirements so that users have to do minimal formatting and have easy access to a variety of analysis for their data. As such, the purpose of the parser is to extract raw event and neural timestamps from a plexon file and to format the data into the expected format described below for analysis.  
 
-Events are defined as points of interests in the recordings. These timestamps will be used to create the peri-stimulus time histograms (PSTHs) or the multi-neuron time series (MNTSs) for future steps of analysis.
+Events are defined as points of interest in the recordings. These timestamps will be used to create the peri-stimulus time histograms (PSTHs) or the multi-neuron time series (MNTSs) for future steps of analysis.
 
-Channels are defines as the sorted neurons from the recording and their corresponding spike timestamps which will be used when creating the PSTHs or the MNTSs for future analysis.
+Channels are defined as the sorted neurons from the recording and their corresponding spike timestamps which will be used when creating the PSTHs or the MNTSs for future analysis.
 
 ## Creating a parser
 Data comes in all shape and sizes and maybe your data cannot be ran through the defined parser. Here are the steps you will need to create your own parser.
