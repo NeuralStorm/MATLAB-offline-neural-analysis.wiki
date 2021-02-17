@@ -113,5 +113,5 @@ Find the timing and count entropies for events as well as the mutual information
   - True: Finds mutual info analysis
   - False: Skips mutual info analysis
 
-# Output parameters
+# Output Parameters
 This function does not explicitly output anything, but the functions that you call will have various outputs and saved files. Please see the representative documentation for each function call.
