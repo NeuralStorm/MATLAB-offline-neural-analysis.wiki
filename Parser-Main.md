@@ -1,5 +1,5 @@
 # Purpose
-The purpose of the codebase parser is to read in neural data recorded from various recording systems, and save that data in MATLAB format (.mat file) structured in a way that can be utilized in the rest of the codebase. This initial parsing step is required for all recordings to use the rest of the codebase. Currently, the parser supports the following file types: 
+The purpose of the codebase parser is to read in neural data recorded from various recording systems and save that data in MATLAB format (.mat file) that is structured in a way that can be utilized in the rest of the codebase. This initial parsing step is required for all recordings to use the rest of the codebase. Currently, the parser supports the following file types: 
 
 |File Extension|Company|Data type|
 |:-:|:-:|:-:|
@@ -8,7 +8,7 @@ The purpose of the codebase parser is to read in neural data recorded from vario
 
 ---
 # Required Setup
-1. Raw data files must be located in the proper file tree and have properly formatted filenames. Refer to the [required set up page][required_setup]
+1. Raw data files must be located in the proper file tree and have properly formatted filenames. Refer to [Required Set Up][required_setup]
 for details.
 2. [Labels files][labels] for each subject located in the experiment folder, including all channels or neurons wanted in the analysis. 
    * Example: ABC###_labels.csv  (ABC = project id, ### = animal id)
@@ -49,8 +49,8 @@ end
 ---
 # Outputs
 The output changes slightly depending on the data type (spike vs. continuous).  
-1. See [spike parser][spike_parser] for more details on the output for spike analysis.  
-2. See [continuous parser][continuous_parser] for more details on the output for continuous analysis.  
+1. See [Spike Parser][spike_parser] for more details on the output for spike analysis.  
+2. See [Continuous Parser][continuous_parser] for more details on the output for continuous analysis.  
 
 
 [psth_main]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-Main
