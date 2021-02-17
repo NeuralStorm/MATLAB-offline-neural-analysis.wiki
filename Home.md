@@ -14,13 +14,13 @@ Please see the [references page](https://github.com/Neurorobtics/Tilt-Project/wi
 ##  psth_main (PSTH - Peri-stimulus Time Histogram)
 The receptive field analysis pipeline uses psth_main to control data analysis routines that assess the 'receptive field' (or tuning curve) of single cells. This includes assessing the neural variance, calculating the mutual information between these cells, and calculating information using the PSTH based method. Here is a broad overview of what the PSTH main can do. Please see the [PSTH main page](https://github.com/Neurorobtics/Tilt-Project/wiki/PSTH:-PSTH-Main) for more details.
 
-1. parse_files: extract data from your raw data files (e.g. plx/pl2 files) and create a .mat file for the data
-2. label_channel: add metadata to your newly created .mat data files
+1. parse_files: extract data from the raw data files (e.g. plx/pl2 files) and create a .mat file for the data
+2. label_channel: add metadata to the newly created .mat data files
 3. create_psth: format the data in the PSTH format for further analysis
-3. rf_analysis: identify neurons with a significant responses to an event and finds attributes of that response 
+3. rf_analysis: identify neurons with a significant response to an event and find attributes of that response 
 4. make_psth_graphs: make graphs of the single neurons PSTHs for sanity checks
 5. nv_analysis: calculate the normalized variance of the firing rate in a window across trials during a single session
-6. psth_classifier: classify trial by creating PSTH templates from trial averages using leave one out and calcuilates synergy and redundancy (e.g.)
+6. psth_classifier: classify trials (by creating PSTH templates from trial averages using leave one out) and calculates synergy and redundancy (e.g.)
   a. bootstrapper_psth: shuffle trial labels to find random information in classifier  
  7. mutual_analysis: Spike and timing entropy, mutual information, and synergy redundancy
 
@@ -34,7 +34,7 @@ Once the component analysis is complete, the data is reformatted into the PSTH f
 1. Receptive Field: Checks for significant response and finds attributes of response if significant
 2. PSTH grapher: Graphs PSTHs for sanity checks
 3. Normalized Variance: Looks at how variance of background firing rate changes across sessions
-4. PSTH Classifier: Classifies trial by creating PSTH templates from trials using leave one out  
+4. PSTH Classifier: Classifies trials by creating PSTH templates from trials using leave one out  
   a. PSTH bootstrapper: Shuffles trial labels to find random info in classifier  
   b. Synergy redundancy: Difference between population and sum of positive mutual info from components of population
 5. Information analysis: Spike and timing entropy, mutual information, and synergy redundancy
