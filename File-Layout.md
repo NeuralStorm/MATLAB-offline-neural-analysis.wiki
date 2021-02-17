@@ -1,4 +1,4 @@
-# Required base layout
+# Required Base Layout
 This is the base layout required to start running the code from the parser main. See the [parser main page](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/Parser-Main) for a complete lists of current supported parsing formats.
 ```
 Project_ABC
