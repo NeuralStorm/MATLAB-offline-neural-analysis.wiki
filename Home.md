@@ -12,7 +12,7 @@ Please see the [references page](https://github.com/Neurorobtics/Tilt-Project/wi
 ![Analysis Pipeline](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/blob/master/images/analysis_flowchart.png)
 
 ##  psth_main (PSTH - Peri-stimulus Time Histogram)
-The receptive field analysis pipeline uses psth_main to control data analysis routines that essential assess the 'receptive field' (or tuning curve) of single cells including the neural variance, allows one to calculate the mutual information between these cells and the information calculated using the PSTH based method  Here is a broad overview of what the PSTH main can do. Please see the [PSTH main page](https://github.com/Neurorobtics/Tilt-Project/wiki/PSTH:-PSTH-Main) for more details.
+The receptive field analysis pipeline uses psth_main to control data analysis routines that essentially assess the 'receptive field' (or tuning curve) of single cells including the neural variance, allows one to calculate the mutual information between these cells and the information calculated using the PSTH based method  Here is a broad overview of what the PSTH main can do. Please see the [PSTH main page](https://github.com/Neurorobtics/Tilt-Project/wiki/PSTH:-PSTH-Main) for more details.
 
 1. parse_files: extract data from your raw data files (e.g. plx/pl2 files) and create a .mat file for the data
 2. label_channel: add metadata to your newly created .mat data files
