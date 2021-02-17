@@ -12,14 +12,14 @@ Ensure all required dependencies are on Matlab's path. Please see the [Dependenc
 
 ## Step 2: Organizing data
 
-In order to run any of the code, the files must be organized in a certain way since the program makes certain assumption about file structure as it processes the data. The code is meant to run batch analysis on multiple animals so it expects a main directory with several sub-directories. Please see the [File Layout Wiki](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout) for more details.
+In order to run any of the code, the files must be organized in a certain way because the program makes certain assumption about file structure as it processes the data. The code is meant to run batch analysis on multiple animals so it expects a main directory with several sub-directories. Please see the [File Layout Wiki](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/File-Layout) for more details.
 ___
 
-After the files are finished being parsed, a new directory will appear. Depending on what functions are run in the main, it will alter add directories or append the information onto the files. This is what the overall structure will look like after running multiple functions.
+After the files are finished being parsed, a new directory will appear. Depending on what functions are run in the main, it will add directories or append the information onto the files. This is what the overall structure will look like after running multiple functions.
 ___
 
 ## Step 3: Filename convention
-All files that are being ran through the code base have an assumed filename convention. Currently that convention looks a little like this:
+All files that are being ran through the codebase have an assumed filename convention. Currently that convention looks like this:
 
 EXA = Study ID; 001 = Animal ID; ExperimentalGroup = control, sham, etc; ExperimentalCondition = OpenLoop, Opt, etc.; # = recording session; YYYYMMDD = date; option = additional desired info; ext = file extension
 
@@ -35,7 +35,7 @@ ____
 There are two expected .csv files required to run `main.m`: (1) a config file and (2) a label file.
 ### Config
 The config file specifies the parameters used throughout your analysis and controls how the analysis is ran. A config file needs to present in every animal directory with the variables listed below and their value. See the [Config CSV wiki](https://github.com/Neurorobtics/Tilt-Project/wiki/Config-CSV#config) for more information.  
-Since there are multiple forms of analysis that can be ran, the user must have the corresponding config. Possible config options are the following:
+Because there are multiple forms of analysis that can be ran, the user must have the corresponding config. Possible config options are the following:
 
 - [PSTH config](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-config#config) (StudyAnimalId_psth_config.csv) 
 - MNTS config (StudyAnimalId_mnts_config.csv)
