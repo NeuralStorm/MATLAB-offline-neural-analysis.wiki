@@ -138,11 +138,11 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |optional_info|optional information is extracted from the filename|
 |date|date information is extracted from the filename|
 |record_session|recording session information is extracted from the filename|
-|baseline_start|
-|baseline_end|
+|baseline_start|the timepoint (relative to the event start) that is used as the start of the baseline window|
+|baseline_end|the timepoint (relative to the event start) that is used as the end of the baseline window|
 |window_end|
-|response_start|
-|response_end|
+|response_start|the timepoint (relative to the event start) that is used as the start of the response window|
+|response_end|the timepoint (relative to the event start) that is used as the end of the response window|
 |bin_size|the bin size that was input|
 |sig_alpha|alpha value used for significance testing that was input|
 |mixed_smoothing|
