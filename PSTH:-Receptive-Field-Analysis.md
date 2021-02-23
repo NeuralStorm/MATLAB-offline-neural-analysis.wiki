@@ -157,8 +157,8 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |user_channels|
 |event|
 |significant|
-|background_rate|
-|background_std|
+|background_rate|the mean of the firing rate from the psth across the baseline window
+|background_std|the standard deviation of the firing rate from the psth across the baseline window
 |avg_response|
 |response_window_rm|
 |threshold|
@@ -169,7 +169,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |peak_response|
 |corrected_peak|
 |response_magnitude|the total firing rate across the response window|
-|corrected_response_magnitude|the baseline firing rate substracted from response_magnitude)
+|corrected_response_magnitude|background_rate substracted from response_magnitude)
 |total_sig_events|
 |principal_event|
 |norm_response_magnitude|
@@ -182,7 +182,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |first_cluster_peak_response|
 |first_cluster_corrected_peak|
 |first_cluster_response_magnitude|the response_magnitude from the first significant cluster of responses in the receptive field|
-|first_cluster_corrected_response_magnitude|the baseline firing rate subtracted from the first_cluster_response_magnitude
+|first_cluster_corrected_response_magnitude|the background_rate subtracted from the first_cluster_response_magnitude
 |first_cluster_norm_response_magnitude|
 |primary_cluster_first_latency|the first latency from the cluster that has the highest response magnitude|
 |primary_cluster_last_latency|the last latency from the cluster that has the highest response magnitude|
@@ -191,7 +191,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |primary_cluster_peak_response|
 |primary_cluster_corrected_peak|
 |primary_cluster_response_magnitude|the response_magnitude from the cluster that has the highest response magnitude|
-|primary_cluster_corrected_response_magnitude|the baseline firing rate subtracted from the primary_cluster_response_magnitude
+|primary_cluster_corrected_response_magnitude|background_rate subtracted from the primary_cluster_response_magnitude
 |primary_cluster_norm_response_magnitude|
 |last_cluster_first_latency|the first latency from the last significant cluster of responses in the receptive field|
 |last_cluster_last_latency|the last latency from the last significant cluster of responses in the receptive field|
@@ -199,8 +199,8 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |last_cluster_peak_latency|the peak latency from the last significant cluster of responses in the receptive field|
 |last_cluster_peak_response|
 |last_cluster_corrected_peak|
-|last_cluster_response_magnitude|
-|last_cluster_corrected_response_magnitude|
+|last_cluster_response_magnitude|the response_magnitude from the last significant cluster of responses in the receptive field|
+|last_cluster_corrected_response_magnitude|background_rate subtracted from the last_cluster_response_magnitude
 |last_cluster_norm_response_magnitude|
 
 ---
