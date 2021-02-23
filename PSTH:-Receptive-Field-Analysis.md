@@ -145,8 +145,8 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |response_end|the timepoint (relative to the event start) that was designated as the end of the response window in the psth_config file|
 |bin_size|the bin size that was designated in the psth_config file|
 |sig_alpha|alpha value used for significance testing that was input|
-|mixed_smoothing|designated in the psth_config file, unsmoothed if value = 0; smoothed if value = 1
-|sig_check|designated in the psth_config file, no statistical testing if value = 0; paired t-test if value = 1, ks test on baseline and response windows if value = 2|
+|mixed_smoothing|designated in the psth_config file, unsmoothed if value = 0, smoothed if value = 1
+|sig_check|designated in the psth_config file, no statistical testing if value = 0, paired t-test if value = 1, ks test on baseline and response windows if value = 2|
 |consec_bins|designated in the psth_config file, the number of consecutive bins required above threshold for significance|
 |span|designated in the psth_config file, ... |
 |threshold_scalar|designated in the psth_config file, the number of standard deviations used to determine the threshold|
@@ -156,14 +156,14 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |sig_channels|designated in the labels file,the name of the channel|
 |user_channels|
 |event|
-|significant|
-|background_rate|the mean firing rate of the psth across the baseline window
-|background_std|the standard deviation of the firing rate of the psth across the baseline window
+|significant|if the response is significant, the value = 1. If not, the value = 0.|
+|background_rate|the mean firing rate of the psth across the baseline window|
+|background_std|the standard deviation of the firing rate of the psth across the baseline window|
 |avg_response|mean firing rate of the psth across the response window|
 |response_window_rm|
 |threshold|
-|first_latency|if the response is significant, the timepoint of the first bin of the response window|
-|last_latency|if the response is significant, the timepoint of the last bin of the response window|
+|first_latency|if significant = 1, the timepoint of the first bin of the response window|
+|last_latency|if significant = 1, the timepoint of the last bin of the response window|
 |duration|last_latency subtracted from first_latency 
 |peak_latency|
 |peak_response|the bin with the maximum firing rate
