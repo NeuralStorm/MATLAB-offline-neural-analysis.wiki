@@ -129,25 +129,25 @@ analysis_column_names = {'region', 'channel', 'event', 'significant', ...
 ## CSV File
 When the receptive field analysis is ran from the batch_rec_field function, a CSV file will be created and appended to with the information of all animals in the dataset ran by the batch analysis. 
 
-|Variable Name|Type| Description | 
-|:-----------:|:--:|:----------:|
-|filename|string|
-|animal_id|string|the animal's id which is taken from the filename|
-|exp_group|string |the experimental group which is taken from the filename|
-|exp_condition|
-|optional_info|
-|date|
-|record_session|
+|Variable Name| Description | 
+|:-----------:|:----------:|
+|filename|the filename of the recording|
+|animal_id|animal id information is extracted from the filename|
+|exp_group|experimental group information is extracted from the filename|
+|exp_condition|experimental condition information is extracted  from the filename|
+|optional_info|optional information is extracted from the filename|
+|date|date information is extracted from the filename|
+|record_session|recording session information is extracted from the filename|
 |baseline_start|
 |baseline_end|
 |window_end|
 |response_start|
 |response_end|
-|bin_size|
-|sig_alpha|
+|bin_size|the bin size that was input|
+|sig_alpha|alpha value used for significance testing
 |mixed_smoothing|
-|sig_check|
-|consec_bins|
+|sig_check|No statistical testing if value = 0; paired t-test if value = 1, ks test on baseline and response windows if value = 2|
+|consec_bins|the # of consecutive bins required above threshold that was input|
 |span|
 |threshold_scalar|
 |cluster_analysis|
