@@ -152,18 +152,18 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |threshold_scalar|designated in the psth_config file, the number of standard deviations used to determine the threshold|
 |cluster_analysis|cluster analysis is performed if value = 1 and is not if value = 0|
 |bin_gap|designated in the psth_config file, the number of bins that must be below threshold before designated as a new cluster|
-|region|
-|sig_channels|
+|region|designated in the labels file, the cortical layer of the channel|
+|sig_channels|designated in the labels file,the name of the channel|
 |user_channels|
 |event|
 |significant|
 |background_rate|the mean firing rate of the psth across the baseline window
 |background_std|the standard deviation of the firing rate of the psth across the baseline window
-|avg_response|
+|avg_response|mean firing rate of the psth across the response window|
 |response_window_rm|
 |threshold|
-|first_latency|
-|last_latency|
+|first_latency|if the response is significant, the timepoint of the first bin of the response window|
+|last_latency|if the response is significant, the timepoint of the last bin of the response window|
 |duration|last_latency subtracted from first_latency 
 |peak_latency|
 |peak_response|the bin with the maximum firing rate
