@@ -144,11 +144,11 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |response_start|the timepoint (relative to the event start) that was  designated as the start of the response window in the psth_config file|
 |response_end|the timepoint (relative to the event start) that was designated as the end of the response window in the psth_config file|
 |bin_size|the bin size that was designated in the psth_config file|
-|sig_alpha|alpha value used for significance testing that was input|
+|sig_alpha|the alpha value for statistical significance testing that was designated in the psth_config file|
 |mixed_smoothing|designated in the psth_config file, unsmoothed if value = 0, smoothed if value = 1
 |sig_check|designated in the psth_config file, no statistical testing if value = 0, paired t-test if value = 1, ks test on baseline and response windows if value = 2|
 |consec_bins|designated in the psth_config file, the number of consecutive bins required above threshold for significance|
-|span|designated in the psth_config file, ... |
+|span|designated in the psth_config file, the number of data points for calculating the smoothed value|
 |threshold_scalar|designated in the psth_config file, the number of standard deviations used to determine the threshold|
 |cluster_analysis|cluster analysis is performed if value = 1 and is not if value = 0|
 |bin_gap|designated in the psth_config file, the number of bins that must be below threshold before designated as a new cluster|
@@ -156,7 +156,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |sig_channels|designated in the labels file,the name of the channel|
 |user_channels|
 |event|
-|significant|if the response is significant, the value = 1. If not, the value = 0.|
+|significant|if the response is significant, the value = 1. If it is not significant, the value = 0.|
 |background_rate|the mean firing rate of the psth across the baseline window|
 |background_std|the standard deviation of the firing rate of the psth across the baseline window|
 |avg_response|mean firing rate of the psth across the response window|
