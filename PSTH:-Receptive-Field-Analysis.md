@@ -127,8 +127,84 @@ analysis_column_names = {'region', 'channel', 'event', 'significant', ...
 
 # Output
 ## CSV File
-When the receptive field analysis is ran from the batch_rec_field function, a CSV file will be created and appended to with the information of all animals in the dataset ran by the batch analysis. The column headers are:   
-```
-animal, group, date, record_session, pre_time, post_time, bin_size, sig_check, sig_bins, span, threshold_scale, region, channel, event, significant, background_rate, background_std, threshold, first_latency, last_latency, duration, peak_latency, peak_response, corrected_peak, response_magnitude, corrected_response_magnitude, total_sig_events, principal_event, norm_magnitude, notes
-```
+When the receptive field analysis is ran from the batch_rec_field function, a CSV file will be created and appended to with the information of all animals in the dataset ran by the batch analysis. 
+
+|Variable Name|Type| Description | 
+|:-----------:|:--:|:----------:|
+|filename|string|
+|animal_id|string|the animal's id which is taken from the filename|
+|exp_group|string |the experimental group which is taken from the filename|
+|exp_condition|
+|optional_info|
+|date|
+|record_session|
+|baseline_start|
+|baseline_end|
+|window_end|
+|response_start|
+|response_end|
+|bin_size|
+|sig_alpha|
+|mixed_smoothing|
+|sig_check|
+|consec_bins|
+|span|
+|threshold_scalar|
+|cluster_analysis|
+|bin_gap|
+|region|
+|sig_channels|
+|user_channels|
+|event|
+|significant|
+|background_rate|
+|background_std|
+|avg_response|
+|response_window_rm|
+|threshold|
+|first_latency|
+|last_latency|
+|duration|
+|peak_latency|
+|peak_response|
+|corrected_peak|
+|response_magnitude|
+|corrected_response_magnitude|
+|total_sig_events|
+|principal_event|
+|norm_response_magnitude|
+|recording_notes|
+|tot_clusters|
+|first_cluster_first_latency|
+|first_cluster_last_latency|
+|first_cluster_duration|
+|first_cluster_peak_latency|
+|first_cluster_peak_response|
+|first_cluster_corrected_peak|
+|first_cluster_response_magnitude|
+|first_cluster_corrected_response_magnitude|
+|first_cluster_norm_response_magnitude|
+|primary_cluster_first_latency|
+|primary_cluster_last_latency|
+|primary_cluster_duration|
+|primary_cluster_peak_latency|
+|primary_cluster_peak_response|
+|primary_cluster_corrected_peak|
+|primary_cluster_response_magnitude|
+|primary_cluster_corrected_response_magnitude|
+|primary_cluster_norm_response_magnitude|
+|last_cluster_first_latency|
+|last_cluster_last_latency|
+|last_cluster_duration|
+|last_cluster_peak_latency|
+|last_cluster_peak_response|
+|last_cluster_corrected_peak|
+|last_cluster_response_magnitude|
+|last_cluster_corrected_response_magnitude|
+|last_cluster_norm_response_magnitude|
+
+---
+
+
+
 ## Matfile Output
