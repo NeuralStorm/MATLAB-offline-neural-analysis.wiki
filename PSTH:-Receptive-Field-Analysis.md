@@ -138,20 +138,20 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |optional_info|optional information is extracted from the filename|
 |date|date information is extracted from the filename|
 |record_session|recording session information is extracted from the filename|
-|baseline_start|the timepoint (relative to the event start) that is used as the start of the baseline window|
-|baseline_end|the timepoint (relative to the event start) that is used as the end of the baseline window|
-|window_end|
-|response_start|the timepoint (relative to the event start) that is used as the start of the response window|
-|response_end|the timepoint (relative to the event start) that is used as the end of the response window|
-|bin_size|the bin size that was input|
+|baseline_start|the timepoint (relative to the event start) that was designated as the start of the baseline window in the psth_config file|
+|baseline_end|the timepoint (relative to the event start) that was designated as the end of the baseline window in the psth_config file|
+|window_end|the time window after event onset that was designated in the psth_config file|
+|response_start|the timepoint (relative to the event start) that was  designated as the start of the response window in the psth_config file|
+|response_end|the timepoint (relative to the event start) that was designated as the end of the response window in the psth_config file|
+|bin_size|the bin size that was designated in the psth_config file|
 |sig_alpha|alpha value used for significance testing that was input|
-|mixed_smoothing|
-|sig_check|no statistical testing if value = 0; paired t-test if value = 1, ks test on baseline and response windows if value = 2|
-|consec_bins|the # of consecutive bins required above threshold that was input|
-|span|
-|threshold_scalar|
-|cluster_analysis|cluster analysis is performed if value = 1 and is not if value = 0
-|bin_gap|
+|mixed_smoothing|designated in the psth_config file, unsmoothed if value = 0; smoothed if value = 1
+|sig_check|designated in the psth_config file, no statistical testing if value = 0; paired t-test if value = 1, ks test on baseline and response windows if value = 2|
+|consec_bins|designated in the psth_config file, the number of consecutive bins required above threshold for significance|
+|span|designated in the psth_config file, ... |
+|threshold_scalar|designated in the psth_config file, the number of standard deviations used to determine the threshold|
+|cluster_analysis|cluster analysis is performed if value = 1 and is not if value = 0|
+|bin_gap|designated in the psth_config file, the number of bins that must be below threshold before designated as a new cluster|
 |region|
 |sig_channels|
 |user_channels|
