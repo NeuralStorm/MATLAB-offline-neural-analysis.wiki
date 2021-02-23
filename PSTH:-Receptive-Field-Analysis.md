@@ -146,28 +146,28 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |bin_size|the bin size that was input|
 |sig_alpha|alpha value used for significance testing that was input|
 |mixed_smoothing|
-|sig_check|No statistical testing if value = 0; paired t-test if value = 1, ks test on baseline and response windows if value = 2|
+|sig_check|no statistical testing if value = 0; paired t-test if value = 1, ks test on baseline and response windows if value = 2|
 |consec_bins|the # of consecutive bins required above threshold that was input|
 |span|
 |threshold_scalar|
-|cluster_analysis|
+|cluster_analysis|cluster analysis is performed if value = 1 and is not if value = 0
 |bin_gap|
 |region|
 |sig_channels|
 |user_channels|
 |event|
 |significant|
-|background_rate|the mean of the firing rate from the psth across the baseline window
-|background_std|the standard deviation of the firing rate from the psth across the baseline window
+|background_rate|the mean firing rate of the psth across the baseline window
+|background_std|the standard deviation of the firing rate of the psth across the baseline window
 |avg_response|
 |response_window_rm|
 |threshold|
 |first_latency|
 |last_latency|
-|duration|
+|duration|last_latency subtracted from first_latency 
 |peak_latency|
-|peak_response|
-|corrected_peak|
+|peak_response|the bin with the maximum firing rate
+|corrected_peak| the background_rate subtracted from the peak_response
 |response_magnitude|the total firing rate across the response window|
 |corrected_response_magnitude|background_rate substracted from response_magnitude)
 |total_sig_events|
@@ -175,32 +175,32 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |norm_response_magnitude|
 |recording_notes|
 |tot_clusters|
-|first_cluster_first_latency|the first latency from the first significant cluster of responses in the receptive field|
-|first_cluster_last_latency|the last latency from the first significant cluster of responses in the receptive field|
-|first_cluster_duration|
-|first_cluster_peak_latency|the peak latency from the first significant cluster of responses in the receptive field|
-|first_cluster_peak_response|
-|first_cluster_corrected_peak|
-|first_cluster_response_magnitude|the response_magnitude from the first significant cluster of responses in the receptive field|
-|first_cluster_corrected_response_magnitude|the background_rate subtracted from the first_cluster_response_magnitude
+|first_cluster_first_latency|the first_latency of the first significant cluster of responses in the receptive field|
+|first_cluster_last_latency|the last_latency of the first significant cluster of responses in the receptive field|
+|first_cluster_duration|the duration of the first significant cluster of responses in the receptive field|
+|first_cluster_peak_latency|the peak_latency of the first significant cluster of responses in the receptive field|
+|first_cluster_peak_response|the peak_response of the first significant cluster of responses in the receptive field|
+|first_cluster_corrected_peak|the corrected_peak of the first significant cluster of responses in the receptive field|
+|first_cluster_response_magnitude|the response_magnitude of the first significant cluster of responses in the receptive field|
+|first_cluster_corrected_response_magnitude|the corrected_response_magnitude of the first significant cluster of responses in the receptive field|
 |first_cluster_norm_response_magnitude|
-|primary_cluster_first_latency|the first latency from the cluster that has the highest response magnitude|
-|primary_cluster_last_latency|the last latency from the cluster that has the highest response magnitude|
-|primary_cluster_duration|
-|primary_cluster_peak_latency|the peak latency from the cluster that has the highest response magnitude|
-|primary_cluster_peak_response|
-|primary_cluster_corrected_peak|
-|primary_cluster_response_magnitude|the response_magnitude from the cluster that has the highest response magnitude|
-|primary_cluster_corrected_response_magnitude|background_rate subtracted from the primary_cluster_response_magnitude
+|primary_cluster_first_latency|the first_latency of the cluster that has the highest response magnitude|
+|primary_cluster_last_latency|the last_latency of the cluster that has the maximum response magnitude|
+|primary_cluster_duration|the duration of the cluster that has the maximum response magnitude|
+|primary_cluster_peak_latency|the peak_latency of the cluster that has the maximum response magnitude|
+|primary_cluster_peak_response|the peak_response of the cluster that has the maximum response magnitude|
+|primary_cluster_corrected_peak|the corrected_peak of the cluster that has the maximum response magnitude|
+|primary_cluster_response_magnitude|the response_magnitude of the cluster that has the maximum response magnitude|
+|primary_cluster_corrected_response_magnitude|the corrected_response_magnitude of the cluster that has the maximum response magnitude|
 |primary_cluster_norm_response_magnitude|
-|last_cluster_first_latency|the first latency from the last significant cluster of responses in the receptive field|
-|last_cluster_last_latency|the last latency from the last significant cluster of responses in the receptive field|
-|last_cluster_duration|
-|last_cluster_peak_latency|the peak latency from the last significant cluster of responses in the receptive field|
-|last_cluster_peak_response|
-|last_cluster_corrected_peak|
-|last_cluster_response_magnitude|the response_magnitude from the last significant cluster of responses in the receptive field|
-|last_cluster_corrected_response_magnitude|background_rate subtracted from the last_cluster_response_magnitude
+|last_cluster_first_latency|the first_latency of the last significant cluster of responses in the receptive field|
+|last_cluster_last_latency|the last_latency of the last significant cluster of responses in the receptive field|
+|last_cluster_duration|the duration of the last significant cluster of responses in the receptive field|
+|last_cluster_peak_latency|the peak_latency of the last significant cluster of responses in the receptive field|
+|last_cluster_peak_response|the peak_response of the last significant cluster of responses in the receptive field|
+|last_cluster_corrected_peak|the corrected_peak of the last significant cluster of responses in the receptive field|
+|last_cluster_response_magnitude|the response_magnitude of the last significant cluster of responses in the receptive field|
+|last_cluster_corrected_response_magnitude|the corrected_response_magnitude of the last significant cluster of responses in the receptive field|
 |last_cluster_norm_response_magnitude|
 
 ---
