@@ -155,26 +155,26 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |region|designated in the labels file, the cortical layer of the channel|
 |sig_channels|designated in the labels file, the name of the signal channel in the recording file|
 |user_channels|designated in the labels file, an arbitrary name of the signal channel created by the experimenter that can be manipulated to sort channels|
-|event|
+|event|event information is extracted from the recording file|
 |significant|if the response is significant, the value = 1. If it is not significant, the value = 0.|
 |background_rate|the mean firing rate of the psth across the baseline window|
 |background_std|the standard deviation of the firing rate of the psth across the baseline window|
 |avg_response|mean firing rate of the psth across the response window|
-|response_window_rm|
+|response_window_rm|`response_magnitude` of all bins, regardless of significance|
 |threshold|background_rate multiplied by the number of standard deviations designated by `threshold_scalar` in the psth_config file
 |first_latency|if significant = 1, the timepoint of the first bin of the response window|
 |last_latency|if significant = 1, the timepoint of the last bin of the response window|
 |duration|`last_latency` subtracted from `first_latency|`
 |peak_latency|the bin with the maximum firing rate|
-|peak_response|the maximum firing rate|
+|peak_response|the bin that has the maximum firing rate|
 |corrected_peak|`background_rate` subtracted from `peak_response`|
 |response_magnitude|the total firing rate across the response window|
 |corrected_response_magnitude|`background_rate` subtracted from `response_magnitude`|
 |total_sig_events|the total number of significant events|
 |principal_event|the significant event that has the maximum magnitude|
-|norm_response_magnitude|
+|norm_response_magnitude|`response_magnitude` normalized to the `principal_event`| 
 |recording_notes|notes on channels that are extracted from the labels file|
-|tot_clusters||the total number of clusters|
+|tot_clusters||the total number of significant clusters|
 |first_cluster_first_latency|`first_latency` of the first significant cluster of responses in the receptive field|
 |first_cluster_last_latency|`last_latency` of the first significant cluster of responses in the receptive field|
 |first_cluster_duration|`duration` of the first significant cluster of responses in the receptive field|
