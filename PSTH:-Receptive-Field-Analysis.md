@@ -1,5 +1,5 @@
 # Purpose
-(1) To determine if a response is significant and (2) If the response is significant, identify the first, last, and peak latencies, the response magnitude, peak magnitude, and other measures of interest about the response.
+The purpose of the PSTH Receptive Field Analysis is (1) To determine if a response is significant, and (2) If the response is significant, identify the first, last, and peak latencies, the response magnitude, peak magnitude, and other measures of interest about the response.
 
 ![Receptive Field Visualization](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/blob/master/images/psth_visualization.png)
 
@@ -138,22 +138,22 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |optional_info|optional information is extracted from the filename|
 |date|date is extracted from the filename|
 |record_session|recording session is extracted from the filename|
-|baseline_start|the timepoint (relative to the event start) that was designated as the start of the baseline window in the psth_config file|
-|baseline_end|the timepoint (relative to the event start) that was designated as the end of the baseline window in the psth_config file|
+|baseline_start|the timepoint (relative to event start) that was designated as the start of the baseline window in the psth_config file|
+|baseline_end|the timepoint (relative to event start) that was designated as the end of the baseline window in the psth_config file|
 |window_end|the time window after event onset that was designated in the psth_config file|
-|response_start|the timepoint (relative to the event start) that was  designated as the start of the response window in the psth_config file|
-|response_end|the timepoint (relative to the event start) that was designated as the end of the response window in the psth_config file|
+|response_start|the timepoint (relative to event start) that was  designated as the start of the response window in the psth_config file|
+|response_end|the timepoint (relative to event start) that was designated as the end of the response window in the psth_config file|
 |bin_size|the bin size that was designated in the psth_config file|
 |sig_alpha|the alpha value for statistical significance testing that was designated in the psth_config file|
-|mixed_smoothing|designated in the psth_config file, unsmoothed if value = 0, smoothed if value = 1
+|mixed_smoothing|designated in the psth_config file, unsmoothed PSTH is used for metrics if value = 0, smoothed PSTH is used if value = 1
 |sig_check|designated in the psth_config file, no statistical testing if value = 0, paired t-test if value = 1, ks test on baseline and response windows if value = 2|
 |consec_bins|designated in the psth_config file, the number of consecutive bins required above threshold for significance|
 |span|designated in the psth_config file, the number of bins used to smooth the data using the moving average filter|
 |threshold_scalar|designated in the psth_config file, the number of standard deviations used to determine the threshold|
-|cluster_analysis|cluster analysis is performed if value = 1 and is not if value = 0|
+|cluster_analysis|designated in the psth_config file, cluster analysis is performed if value = 1, cluster analysis is not performed if value = 0|
 |bin_gap|designated in the psth_config file, the number of bins that must be below threshold before designated as a new cluster|
 |region|designated in the labels file, the cortical layer of the channel|
-|sig_channels|designated in the labels file,the name of the channel|
+|sig_channels|designated in the labels file, the name of the channel|
 |user_channels|
 |event|
 |significant|if the response is significant, the value = 1. If it is not significant, the value = 0.|
