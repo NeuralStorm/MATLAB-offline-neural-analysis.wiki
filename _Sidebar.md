@@ -23,6 +23,7 @@ Spike Analysis
   * [PSTH Main][psth]
   * [PSTH Config][psth_config]
   * [PSTH Format][format_psth]
+  * [PSTH Classification Information]
   * [Receptive Field Analysis][rec_field]
 
 </p></details>
@@ -59,6 +60,7 @@ Continuous Analysis
 [psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-Main
 [psth_config]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-config
 [format_psth]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-Format-PSTH
+[PSTH Classification Information]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-PSTH-Classification-Information
 [rec_field]: https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/PSTH:-Receptive-Field-Analysis
 [mnts]:https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/MNTS:-MNTS-Main
 [mnts_config]:https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/wiki/MNTS:-MNTS-config
