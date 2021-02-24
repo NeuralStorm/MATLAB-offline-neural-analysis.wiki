@@ -50,7 +50,7 @@ Below you will find a table of the variables, the expected types, a brief descri
 ### Receptive Field Analysis
 |Variable Name|Type| Description |Variable use|
 |:-----------:|:--:| :----------:|:----------:|
-|smoothing (currently `span`)|Int|Odd, nonzero int. span < 3 = no smoothing, span > 3 = smoothing with moving average filter. If even, span = # - 1 (see `span` parameter of matlab `smooth` function)|rf_analysis|
+|smoothing (currently `span`)|Int|The number of data points for calculating the smoothed value. Odd, nonzero int. span < 3 = no smoothing, span > 3 = smoothing with moving average filter. If even number, span = # - 1 (see `span` parameter of matlab `smooth` function)|rf_analysis|
 |threshold_scalar|Float or int|Scales background firing rate standard deviation for threshold|rf_analysis|
 |consec_bins|Int|# consecutive bins needed above threshold for significance|rf_analysis|
 |sig_check|Int|Control statistical check for significant response. 0 = no test, 1 = paired t test, 2 = paired ks test|rf_analysis|
