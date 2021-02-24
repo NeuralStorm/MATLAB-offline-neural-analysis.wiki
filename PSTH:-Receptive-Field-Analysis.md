@@ -161,14 +161,14 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |background_std|the standard deviation of the firing rate of the psth across the baseline window|
 |avg_response|mean firing rate of the psth across the response window|
 |response_window_rm|`response_magnitude` of all bins, regardless of significance|
-|threshold|background_rate multiplied by the number of standard deviations designated by `threshold_scalar` in the psth_config file
-|first_latency|if significant = 1, the timepoint of the first bin of the response window|
-|last_latency|if significant = 1, the timepoint of the last bin of the response window|
+|threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the psth_config file
+|first_latency|if `significant` = 1, the timepoint of the first bin of the response window|
+|last_latency|if `significant` = 1, the timepoint of the last bin of the response window|
 |duration|`last_latency` subtracted from `first_latency|`
 |peak_latency|the bin with the maximum firing rate|
 |peak_response|the bin that has the maximum firing rate|
 |corrected_peak|`background_rate` subtracted from `peak_response`|
-|response_magnitude|the total firing rate across the response window|
+|response_magnitude|the total firing rate of all bins in the response window|
 |corrected_response_magnitude|`background_rate` subtracted from `response_magnitude`|
 |total_sig_events|the total number of significant events|
 |principal_event|the significant event that has the maximum magnitude|
