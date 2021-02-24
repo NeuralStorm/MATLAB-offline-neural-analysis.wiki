@@ -132,12 +132,12 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |Variable Name| Description | 
 |:-----------:|:----------:|
 |filename|the filename of the recording|
-|animal_id|animal id information is extracted from the filename|
-|exp_group|experimental group information is extracted from the filename|
-|exp_condition|experimental condition information is extracted  from the filename|
+|animal_id|animal id is extracted from the filename|
+|exp_group|experimental group is extracted from the filename|
+|exp_condition|experimental condition is extracted  from the filename|
 |optional_info|optional information is extracted from the filename|
-|date|date information is extracted from the filename|
-|record_session|recording session information is extracted from the filename|
+|date|date is extracted from the filename|
+|record_session|recording session is extracted from the filename|
 |baseline_start|the timepoint (relative to the event start) that was designated as the start of the baseline window in the psth_config file|
 |baseline_end|the timepoint (relative to the event start) that was designated as the end of the baseline window in the psth_config file|
 |window_end|the time window after event onset that was designated in the psth_config file|
@@ -148,7 +148,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |mixed_smoothing|designated in the psth_config file, unsmoothed if value = 0, smoothed if value = 1
 |sig_check|designated in the psth_config file, no statistical testing if value = 0, paired t-test if value = 1, ks test on baseline and response windows if value = 2|
 |consec_bins|designated in the psth_config file, the number of consecutive bins required above threshold for significance|
-|span|designated in the psth_config file, the number of data points for calculating the smoothed value|
+|span|designated in the psth_config file, the number of bins used to smooth the data using the moving average filter|
 |threshold_scalar|designated in the psth_config file, the number of standard deviations used to determine the threshold|
 |cluster_analysis|cluster analysis is performed if value = 1 and is not if value = 0|
 |bin_gap|designated in the psth_config file, the number of bins that must be below threshold before designated as a new cluster|
