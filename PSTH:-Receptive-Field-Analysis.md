@@ -126,7 +126,7 @@ analysis_column_names = {'region', 'channel', 'event', 'significant', ...
 ```
 
 # Output
-## CSV File
+## Receptive Field Results CSV File
 When the receptive field analysis is ran from the batch_rec_field function, a CSV file named 'psth_receptive_field_results.csv' will be created and appended to with the information of all animals in the dataset ran by the batch analysis. 
 
 |Variable Name| Description | 
