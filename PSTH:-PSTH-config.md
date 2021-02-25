@@ -50,12 +50,12 @@ Below you will find a table of the variables, the expected types, a brief descri
 ### Receptive Field Analysis
 |Variable Name|Type| Description |Variable use|
 |:-----------:|:--:| :----------:|:----------:|
-|smoothing (currently `span`)|Int|The number of data points for calculating the smoothed value. Odd, nonzero int. span < 3 = no smoothing, span > 3 = smoothing with moving average filter. If even number, span = # - 1 (see `span` parameter of matlab `smooth` function)|rf_analysis|
+|smoothing (currently `span`)|Int|The number of data points(i.e. bins) for calculating the smoothed value. Odd, nonzero int. span < 3 = no smoothing, span > 3 = smoothing with moving average filter. If even number, span = # - 1 (see `span` parameter of matlab `smooth` function)|rf_analysis|
 |threshold_scalar|Float or int|Scales background firing rate standard deviation for threshold|rf_analysis|
 |consec_bins|Int|# consecutive bins needed above threshold for significance|rf_analysis|
 |sig_check|Int|Control statistical check for significant response. 0 = no test, 1 = paired t test, 2 = paired ks test|rf_analysis|
 |cell_sig_alpha|Float|Sets alpha for statistical test used in sig check|rf_analysis|
-|mixed_smoothing|Int|0 = unsmoothed, 1 = smoothed. unsmoothed: response magnitude, peak magnitude; smoothed: FBL, LBL.  |rf_analysis|
+|mixed_smoothing|Int|determines which psth is used to calculate response metrics, where 0 = unsmoothed, 1 = smoothed. unsmoothed: response magnitude, peak magnitude; smoothed calculates first_latency, last_latency.  |rf_analysis|
 |cluster_analysis|Boolean|Controls if clusters are found and their corresponding metrics|rf_analysis, graph_psth|
 |bin_gap|Int|Controls how many bins must be below threshold before designated as new cluster|rf_analysis|
 ---
