@@ -55,7 +55,7 @@ Below you will find a table of the variables, the expected types, a brief descri
 |consec_bins|Int|# consecutive bins needed above threshold for significance|rf_analysis|
 |sig_check|Int|Control statistical check for significant response. 0 = no test, 1 = paired t test, 2 = paired ks test|rf_analysis|
 |cell_sig_alpha|Float|Sets alpha for statistical test used in sig check|rf_analysis|
-|mixed_smoothing|Int|determines which psth is used to calculate response metrics, where 0 = unsmoothed, 1 = smoothed. unsmoothed: response magnitude, peak magnitude; smoothed calculates first_latency, last_latency.  |rf_analysis|
+|mixed_smoothing|Int|determines which psth is used to calculate response metrics, where 0 = unsmoothed only, 1 = smoothed and unsmoothed used. unsmoothed: response magnitude, peak magnitude, peak latency; smoothed calculates first_latency, last_latency, duration.  |rf_analysis|
 |cluster_analysis|Boolean|Controls if clusters are found and their corresponding metrics|rf_analysis, graph_psth|
 |bin_gap|Int|Controls how many bins must be below threshold before designated as new cluster|rf_analysis|
 ---
