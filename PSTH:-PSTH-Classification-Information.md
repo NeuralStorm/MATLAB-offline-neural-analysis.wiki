@@ -8,25 +8,27 @@ This process generates a file named 'psth_unit_classification_info.csv' and 'pst
 |Variable Name| Description | 
 |:-----------:|:----------:|
 |record_session|recording session is extracted from the filename|
-|bin size|the bin size for the PSTH that was designated in the psth_config file|
-|window_start|the time window before event onset that was designated in the psth_config file|
-|baseline_start|the timepoint (relative to event start) that was designated as the start of the baseline window in the psth_config file|
-|baseline_end|the timepoint (relative to event start) that was designated as the end of the baseline window in the psth_config file|
-|window_end|the time window after event onset that was designated in the psth_config file|
-|response_start|the timepoint (relative to event start) that was designated as the start of the response window in the psth_config file|
-|response_end|the timepoint (relative to event start) that was designated as the end of the response window in the psth_config file|
+|bin size|the bin size for the PSTH that was designated in the config file|
+|window_start|the time window before event onset that was designated in the config file|
+|baseline_start|the timepoint (relative to event start) that was designated as the start of the baseline window in the config file|
+|baseline_end|the timepoint that was designated as the end of the baseline window in the config file|
+|window_end|the time window after event onset that was designated in the config file|
+|response_start|the timepoint (relative to event start) that was designated as the start of the response window in the config file|
+|response_end|the timepoint (relative to event start) that was designated as the end of the response window in the config file|
 |bootstrap_classifier|True = uses corrected information found from bootstrapping, False = uses classifier information|
 |boot iterations|the number of bootstrap iterations that are done. If value = 1, then classification only|
-|selected_events|...|
+|selected_events|the events selected for analysis|
 |region|designated in the labels file, the cortical layer of the channel|
 |sig_channels|designated in the labels file, the name of the signal channel in the recording file|
 |user_channels|designated in the labels file, an arbitrary name of the signal channel created by the experimenter that can be manipulated to sort channels|
-|performance|average of the ...|
-|mutual_info|... |
-|boot_info|...|
-|corrected_info|...|
-|synergy_redundancy|...|
-|synergistic|If value = 1, then `synergy_redundancy` > 0. If value = 0, then `synergy_redundancy` is not > 0|
+|performance|the total true predictions from the confusion matrix divided by the total trials|
+|mutual_info|the sum of the individual entropies - the population entropy. 
+Entropy is the average amount of information a variable conveys when considering all possible outcomes.
+Thus, if the value is > 0, then the sum of the individual entropies is > the population entropy, and the individual variables convey more information than the information conveyed by the population variable.|
+|boot_info|average `mutual_info` across all bootstrap iterations|
+|corrected_info|`mutual_info` - `boot_info`|
+|synergy_redundancy|the sum of `mutual_info` for each individual channel - `mutual_info` of the population (all channels defined by the region)|
+|synergistic|If value = 1, then `synergy_redundancy` > 0. If value = 0, then `synergy_redundancy` is < 0|
 
 
 
