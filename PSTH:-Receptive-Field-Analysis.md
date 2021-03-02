@@ -174,7 +174,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |principal_event|the significant event that has the maximum magnitude|
 |norm_response_magnitude|`response_magnitude` normalized to the `principal_event`| 
 |recording_notes|notes on channels that are extracted from the labels file|
-|tot_clusters||the total number of clusters in the response window|
+|tot_clusters|the total number of clusters in the response window|
 |first_cluster_first_latency|`first_latency` of the first significant cluster of responses in the receptive field|
 |first_cluster_last_latency|`last_latency` of the first significant cluster of responses in the receptive field|
 |first_cluster_duration|`duration` of the first significant cluster of responses in the receptive field|
