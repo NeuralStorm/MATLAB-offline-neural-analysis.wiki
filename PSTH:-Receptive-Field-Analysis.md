@@ -145,7 +145,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |response_end|the timepoint (relative to event start) that was designated as the end of the response window in the psth_config file|
 |bin_size|the bin size for the PSTH that was designated in the psth_config file|
 |sig_alpha|the alpha value for statistical significance testing that was designated in the psth_config file|
-|mixed_smoothing|designated in the psth_config file, unsmoothed PSTH is used to calculate response metrics if value = 0, smoothed PSTH is used if value = 1
+|mixed_smoothing|designated in the config file, if value = 0, the psth is defined by `span`. If value = 1, both the unsmoothed and smoothed PSTH are used to calculate response metrics (smoothed psth to calculate latency and duration; unsmoothed psth to calculate response magnitude, peak latency, and peak peak magnitude).
 |sig_check|designated in the psth_config file, no statistical testing is performed if value = 0, paired t-test if value = 1, ks test on baseline and response windows if value = 2|
 |consec_bins|designated in the psth_config file, the number of consecutive bins required above threshold for significance|
 |span|designated in the psth_config file, the number of bins used to smooth the data using the moving average filter|
