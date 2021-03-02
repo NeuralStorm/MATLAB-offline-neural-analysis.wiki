@@ -138,20 +138,20 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |optional_info|optional information is extracted from the filename|
 |date|date is extracted from the filename|
 |record_session|recording session is extracted from the filename|
-|baseline_start|the timepoint (relative to event start) that was designated as the start of the baseline window in the psth_config file|
-|baseline_end|the timepoint (relative to event start) that was designated as the end of the baseline window in the psth_config file|
-|window_end|the time window after event onset that was designated in the psth_config file|
-|response_start|the timepoint (relative to event start) that was  designated as the start of the response window in the psth_config file|
-|response_end|the timepoint (relative to event start) that was designated as the end of the response window in the psth_config file|
-|bin_size|the bin size for the PSTH that was designated in the psth_config file|
-|sig_alpha|the alpha value for statistical significance testing that was designated in the psth_config file|
+|baseline_start|the timepoint (relative to event start) that was designated as the start of the baseline window in the config file|
+|baseline_end|the timepoint (relative to event start) that was designated as the end of the baseline window in the config file|
+|window_end|the time window after event onset that was designated in the config file|
+|response_start|the timepoint (relative to event start) that was  designated as the start of the response window in the config file|
+|response_end|the timepoint (relative to event start) that was designated as the end of the response window in the config file|
+|bin_size|the bin size for the PSTH that was designated in the config file|
+|sig_alpha|the alpha value for statistical significance testing that was designated in the config file|
 |mixed_smoothing|designated in the config file, if value = 0, the psth is smoothed as defined by `span`. If value = 1, both the unsmoothed and smoothed PSTH are used to calculate response metrics (smoothed psth to calculate latency and duration; unsmoothed psth to calculate response magnitude, peak latency, and peak peak magnitude).
-|sig_check|designated in the psth_config file, no statistical testing is performed if value = 0, paired t-test if value = 1, ks test on baseline and response windows if value = 2|
-|consec_bins|designated in the psth_config file, the number of consecutive bins required above threshold for significance|
-|span|designated in the psth_config file, the number of bins used to smooth the data using the moving average filter|
-|threshold_scalar|designated in the psth_config file, the number of standard deviations used to determine `threshold`|
-|cluster_analysis|designated in the psth_config file, cluster analysis is performed if value = 1, cluster analysis is not performed if value = 0|
-|bin_gap|designated in the psth_config file, the number of bins that must be below threshold before designated as a new cluster|
+|sig_check|designated in the config file, no statistical testing is performed if value = 0, paired t-test if value = 1, ks test on baseline and response windows if value = 2|
+|consec_bins|designated in the config file, the number of consecutive bins required above threshold for significance|
+|span|designated in the config file, the number of bins used to smooth the data using the moving average filter|
+|threshold_scalar|designated in the config file, the number of standard deviations used to determine `threshold`|
+|cluster_analysis|designated in the config file, cluster analysis is performed if value = 1, cluster analysis is not performed if value = 0|
+|bin_gap|designated in the config file, the number of bins that must be below threshold before designated as a new cluster|
 |region|designated in the labels file, the cortical layer of the channel|
 |sig_channels|designated in the labels file, the name of the signal channel in the recording file|
 |user_channels|designated in the labels file, an arbitrary name of the signal channel created by the experimenter that can be manipulated to sort channels|
@@ -161,7 +161,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |background_std|the standard deviation of the firing rate of the psth across the baseline window|
 |avg_response|mean firing rate of the psth across the response window|
 |response_window_rm|`response_magnitude` of all bins, regardless of significance|
-|threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the psth_config file
+|threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the config file
 |first_latency|if `significant` = 1, the timepoint of the first bin of the response window|
 |last_latency|if `significant` = 1, the timepoint of the last bin of the response window|
 |duration|`last_latency` subtracted from `first_latency|`
@@ -174,7 +174,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |principal_event|the significant event that has the maximum magnitude|
 |norm_response_magnitude|`response_magnitude` normalized to the `principal_event`| 
 |recording_notes|notes on channels that are extracted from the labels file|
-|tot_clusters||the total number of significant clusters|
+|tot_clusters||the total number of clusters in the response window|
 |first_cluster_first_latency|`first_latency` of the first significant cluster of responses in the receptive field|
 |first_cluster_last_latency|`last_latency` of the first significant cluster of responses in the receptive field|
 |first_cluster_duration|`duration` of the first significant cluster of responses in the receptive field|
