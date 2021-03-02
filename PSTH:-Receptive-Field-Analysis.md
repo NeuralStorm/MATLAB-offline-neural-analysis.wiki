@@ -143,7 +143,7 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |window_end|the time window after event onset that was designated in the psth_config file|
 |response_start|the timepoint (relative to event start) that was  designated as the start of the response window in the psth_config file|
 |response_end|the timepoint (relative to event start) that was designated as the end of the response window in the psth_config file|
-|bin_size|the bin size that was designated in the psth_config file|
+|bin_size|the bin size for the PSTH that was designated in the psth_config file|
 |sig_alpha|the alpha value for statistical significance testing that was designated in the psth_config file|
 |mixed_smoothing|designated in the psth_config file, unsmoothed PSTH is used to calculate response metrics if value = 0, smoothed PSTH is used if value = 1
 |sig_check|designated in the psth_config file, no statistical testing is performed if value = 0, paired t-test if value = 1, ks test on baseline and response windows if value = 2|
