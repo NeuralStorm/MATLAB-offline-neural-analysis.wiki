@@ -22,9 +22,7 @@ This process generates a file named 'psth_unit_classification_info.csv' and 'pst
 |sig_channels|designated in the labels file, the name of the signal channel in the recording file|
 |user_channels|designated in the labels file, an arbitrary name of the signal channel created by the experimenter that can be manipulated to sort channels|
 |performance|the total true predictions from the confusion matrix divided by the total trials|
-|mutual_info|the sum of the individual entropies - the population entropy. 
-Entropy is the average amount of information a variable conveys when considering all possible outcomes.
-Thus, if the value is > 0, then the sum of the individual entropies is > the population entropy, and the individual variables convey more information than the information conveyed by the population variable.|
+|mutual_info|a quantification of the amount of information that can be obtained about one variable by observing another variable. This is calculated as the sum of the individual entropies - the joint entropy. Entropy is the average amount of uncertainty (i.e., information) a variable conveys when considering all possible outcomes (i.e., the variable's probability distribution). Thus, if `mutual_info` > 0, then the summed individual entropies convey more information than the information that is conveyed by the population and the variables have a higher dependence|
 |boot_info|average `mutual_info` across all bootstrap iterations|
 |corrected_info|`mutual_info` - `boot_info`|
 |synergy_redundancy|the sum of `mutual_info` for each individual channel - `mutual_info` of the population (all channels defined by the region)|
