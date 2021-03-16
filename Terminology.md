@@ -5,10 +5,10 @@ In general, we want to describe a selection of data using precise words. While t
 |Word         | Description |Possible Abbreviations|
 |:-----------:|:----------:|:---------------------:|
 |bin| temporal resolution of data |N/A|
-|channel| Typically the physical channel from which data are collected (e.g. sigchannel for neural data or LFP) but can also be a processed signal (e.g. principal component, latent variable etc.|chan|
-|region|Collection of channels that should be grouped together when doing an analysis (ie: LPFC, amygdala, hippocampus)|reg|
+|channel| Typically the physical channel from which data are collected (e.g. sigchannel for neural data or LFP) but can also be a population function (e.g. average firing rate across neurons, principal component, latent variable etc.|chan|
+|region|Collection of channels that should be grouped together when doing an analysis (i.e.: LPFC, amygdala, hippocampus)|reg|
 
 # Other Terminology
 |Word         | Description |Possible Abbreviations|
 |:-----------:|:----------:|:---------------------:|
-|Feature||feat|
+|Feature| abstraction from the raw data that represent some variable of interest (e.g. firing rate of single neuron or power in a particular frequency band) Features can be endless, whatever variables the user creates from their data. Note that features can also be derived from population functions |feat|
