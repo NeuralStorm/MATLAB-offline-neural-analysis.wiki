@@ -24,8 +24,8 @@ Spike Analysis
   * [PSTH Main][psth]
   * [PSTH Config][psth_config]
   * [PSTH Format][format_psth]
-  * [PSTH Classification and Bootstrapping][PSTH_classifier]
   * [Receptive Field Analysis][rec_field]
+  * [PSTH Classification and Bootstrapping][PSTH_classifier]
 
 </p></details>
 
