@@ -22,9 +22,9 @@ Bootstrapped Mutual Information = average bootstrapped mutual information across
 Corrected Info = Mutual Info - Boot Info
 ## Synergy Redundancy
 IF BOOTSTRAPPED:  
-Synergy Redundancy = population corrected information - sum(channel corrected information > 0)  
+Synergy Redundancy = population corrected information - sum(channel corrected information)  
 ELSE:  
-Synergy Redundancy = population mutual information - sum(channel mutual information > 0)  
+Synergy Redundancy = population mutual information - sum(channel mutual information)  
 ## Synergistic
 synergistic (1) if Synergy Redundancy > 0  
 redundant (0) if Synergy Redundancy <= 0  
