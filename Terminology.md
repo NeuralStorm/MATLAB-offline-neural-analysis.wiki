@@ -4,7 +4,7 @@ In general, we want to describe a selection of data using precise words. While t
 # Fixed Terminology
 |Word         | Description |Possible Abbreviations|
 |:-----------:|:----------:|:---------------------:|
-|bin|time (sample, bin, resolution, power value)|N/A|
+|bin| temporal resolution of data |N/A|
 |channel|Typically collection of bins that belongs to a signal channel, principal component, neuron, LFP, etc.|chan|
 |region|Collection of channels that should be grouped together when doing an analysis (ie: LPFC, amygdala, hippocampus)|reg|
 
