@@ -1,7 +1,34 @@
 # Purpose
-PSTH_Main will classify each trial with a leave one out process to create event templates. Then, it will take the Euclidean distance for each bin between the event template and the trial template. The minimum distance found from taking the Euclidean distance from each event template is the classified event. This process can then be bootstrapped to find the random information and correct the information found from the confusion matrix generated from the classification process.
+PSTH classification is done on a leave-one-out basis where a given trial (test trial) from the trial set is exclude during template building (training) where the trials are grouped and averaged by event type. Once the templates are found, the test trial is reintroduced and classified based on the minimum euclidean distance between the event templates. The test trial is then replaced back into the trial set and the next trial is removed to become the new test trial. This process continues until every trial has been used exactly once as a test trial and classified. Classification is ran on two sets of data:  
+1. Population (defined by region)  
+2. Channel (components that make up region)  
 
-# Output
+The classification results are stored in two csv files (one for the population and one for the channel). Since classification is done on both sets of data, we can calculate the synergy redundancy value as well. The entire classification process can also be bootstrapped to find the amount of bias in the random information.
+
+
+# Calculations
+## Confusion Matrix
+Matrix with counts of how each trial was classified.  
+Rows: True events Columns: Predicted events
+## Performance:
+Performance = total correctly classified / total trials
+## Bootstrapped Performance
+Bootstrapped Performance = average bootstrapped performance across boot iterations
+## Mutual Information
+TODO: Insert mutual info equation image
+## Bootstrapped Mutual Information
+Bootstrapped Mutual Information = average bootstrapped mutual information across boot iterations
+## Corrected Mutual Information
+Corrected Info = Mutual Info - Boot Info
+## Synergy Redundancy
+IF BOOTSTRAPPED:  
+Synergy Redundancy = population corrected information - sum(channel corrected information > 0)  
+ELSE:  
+Synergy Redundancy = population mutual information - sum(channel mutual information > 0)  
+## Synergistic
+synergistic (1) if Synergy Redundancy > 0  
+redundant (0) if Synergy Redundancy <= 0  
+# Output (subject to change in the near future)
 ## PSTH Classification Information CSV Files
 This process generates a file named 'psth_unit_classification_info.csv' and 'psth_pop_classification_info.csv'. The variables used in these csv files and their descriptions are listed in the following table.
 
