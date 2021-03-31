@@ -3,127 +3,47 @@ The purpose of the PSTH Receptive Field Analysis is (1) To determine if a respon
 
 ![Receptive Field Visualization](https://github.com/moxon-lab-codebase/MATLAB-offline-neural-analysis/blob/master/images/psth_visualization.png)
 
-# Algorithm
-```m
-for each region:
-  for each event:
-    for each neuron:
-      %% Grab PSTH, smooth, and split into baseline and response
-      psth = psth_struct.(region).(event).(neuron).psth
-      psth = smooth(psth, span) % moving average filter
-      [pre_psth, post_psth] = split_psth
-      baseline_psth = pre_psth(pre_start:pre_end)
-      response_psth = post_psth(post_start:post_end)
+# Significance Determination
+There are several ways to determine if a channel has a significant response to a given event type. Here, we will outline the parameters that can be used to determine if the channel had a significant response.
 
-      %% Determine threshold and find bins above threshold in response
-      threshold = mean(baseline_psth) + (threshold scale * std(baseline_psth))
-      suprathreshold_bins = find(response_psth > threshold)
+* How should significance be determined with `mixed_smoothing`?
+  * `mixed_smoothing` finds fbl, lbl, and duration on smoothed psth
+  * `mixed_smoothing` finds rm and peak on unsmoothed psth
+  * since smoothed is used to determine window to look it seems like `mixed_smoothing` should use smooth psth to determine significance?
 
-      %% Check if suprathreshold bins >= # consecutive bins
-      is_consecutive = consecutive_check(suprathreshold_bins, min_consec_bins)
+1. Channel psth is smoothed with a moving average filter
+  * user can set `span` to control smoothing
+  * if span < 3, no smoothing happens
+  * if span is even, matlab will do span - 1 to make it odd
+2. Determine threshold
+  * threshold = background firing rate + (threshold_scalar * std(background firing rate))
+  * user can set `threshold_scalar` to any scalar value
+3. Check to see if enough consecutive bins are above threshold
+  * user can set `consec_bins` to an int value of number of consecutive bins they want
+4. Statistical testing (if selected)
+  * check to see if baseline psth is statistically different from response psth
+  * user can set `sig_check`
+    * 0 = none, 1 = two sample t test, 2 = two sample ks test
 
-      %% Statistical testing
-      if is_consecutive
-        %% 0 = no stats check, 1 = paired t test, 2 = ks test on baseline and response
-        if sig_check == 0
-            is_sig = true
-        elseif sig_check == 1
-            [is_sig, p_val] = ttest2(baseline_psth, response_psth)
-        elseif sig_check == 2
-            [is_sig, p_val] = kstest2(baseline_psth, response_psth)
-
-      %% IF neuron's response is significant, find receptive field metrics
-      if is_sig
-        if unsmoothed_recfield_metrics
-            %% Grab and split unsmoothed PSTH for measures
-            psth = psth_struct.(region).(event).(neuron).psth
-            [pre_psth, post_psth] = split_psth
-            baseline_psth = pre_psth(pre_start:pre_end)
-            response_psth = post_psth(post_start:post_end)
-
-        %% CLUSTER ANALYSIS
-        if cluster_analysis
-            %% Find clusters edges with a difference greater than or equal to bin gap
-            cluster_edges = find(diff(suprathreshold_bins) >= bin_gap)
-            cluster_struct = struct % Create struct to store clusters in
-            max_cluster_rm = 0
-            for cluster in cluster_edges
-                %% Take current defined cluster and check if it has enough bins
-                is_consecutive = consecutive_check(cluster_bins, min_consec_bins)
-                if ~is_consecutive
-                    continue %% Skip to next cluster since this cluster is too small
-                cluster_struct.cluster_num.cluster = cluster
-                %% The receptive field measures are also found for clusters and stored in the cluster struct
-                cluster_rm = sum(cluster_response)
-                if cluster_rm > max_cluster_rm
-                    cluster_struct.primary_cluster = cluster
-            cluster_struct.first_cluster = cluster_struct.cluster_1
-            cluster_struct.last_cluster = cluster_struct.cluster_n
-            %% Finished cluster analysis
-            %% first cluster = first valid cluster, last cluster = last valid cluster
-            %% primary cluster = cluster with max response magnitude between first and last bin latency for cluster
-            %% END OF CLUSTER ANALYSIS
-        
-        %% Gather receptive field metrics for non clusters
-        avg_bfr = mean(baseline_psth)
-        bfr_std = std(baseline_psth)
-        fl = suprathreshold_bins(1) * bin_size
-        ll = suprathreshold_bins(end) * bin_size
-        pl = max(suprathreshold_bins) * bin_size
-        peak = max(suprathreshold_bins)
-        corrected_peak = peak - avg_bfr
-        rm = sum(response_psth(first_bin:last_bin))
-        corrected_rm = rm - avg_bfr
-        duration = fl - ll
-
-%% GO through all significant neurons and normalize based on their responses across events
-for neuron in sig_neurons
-    %% Grab events for current neuron
-    sig_events = sig_neurons.event(neuron)
-    sig_magnitudes = sig_neuron.response_magnitude(neuron)
-    max_magnitude = max(sig_magnitudes)
-    norm_magnitude = sig_magnitudes ./ max_magnitude
-    principal_event = sig_events(max_magnitude)
-    total_sig_events = length(sig_events)
-```  
-
-# Input
-
-* label_log: Struct with fields for each region in the dataset. Each field is a copy of the labels file with the selected channels only.
-
-* psth_struct: Struct with the following fields:
-  * all_events: total events x 1 cell array
-    * Column 1: Event string
-    * Column 2: total event trials X 1 double array of chronological event timestamps
-  * region_name(s):  
-    * relative_response: Matrix with dimension: trials x (neurons * total bins)
-    * event_label: Nested struct with the following fields:
-      * relative_response: event trials x (neurons * total bins)
-      * psth: 1 x (neurons * total bins)
-      * channel_name fields:
-        * relative_response: event trials x (total bins)
-        * psth: 1 x (total bins)
-
-* bin_size: bin size used to create PSTH
-* pre_time: Left edge of PSTH
-* pre_start: Left edge of baseline window
-* pre_end: Right edge of baseline window
-* post_start: Left edge of response window
-* post_end: Right edge of response window
-* span: int that specifies # of bins to smooth in a sliding window average
-  * Since smoothing is done with moving average filter, span must be odd and greater than or equal to 3 for smoothing to occur.
-* threshold_scale: # of stds to scale background firing rate
-* sig_check: int where 0 = no stats check, 1 = paired t test, 2 = ks test on baseline and response windows
-* sig_alpha: Alpha value for statistical testing
-* consec_bins: int # of consecutive bins required above threshold
-* unsmoothed_recfield_metrics: to use smoothed or unsmoothed psth for measures
-* analysis_column_names:  
-```m
-analysis_column_names = {'region', 'channel', 'event', 'significant', ...
-  'background_rate', 'background_std', 'threshold', 'first_latency', 'last_latency', 'duration', ...
-  'peak_latency', 'peak_response', 'corrected_peak', 'response_magnitude', 'corrected_response_magnitude', ...
-  'total_sig_events', 'principal_event', 'norm_magnitude', 'recording_notes'};
-```
+# Calculations
+## Questions
+* response_window_rm: is this affected by `mixed_smoothing`
+* avg_response: is this affected by `mixed_smoothing`?
+|Name|description|
+|:-:|:-:|
+|background_rate|the mean firing rate of the psth across the baseline window|
+|background_std|the standard deviation of the firing rate of the psth across the baseline window|
+|avg_response|mean firing rate of the psth across the response window|
+|response_window_rm|`response_magnitude` of all bins, regardless of significance|
+|threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the config file
+|first_latency|timepoint of the first bin of the response window above threshold|
+|last_latency|timepoint of the last bin of the response window above threshold|
+|duration|`last_latency` subtracted from `first_latency|`
+|peak_latency|the bin with the maximum firing rate|
+|peak_response|the bin that has the maximum firing rate|
+|corrected_peak|`background_rate` subtracted from `peak_response`|
+|response_magnitude|sum of all bins between first and last bin above threshold (inclusive)|
+|corrected_response_magnitude|`background_rate` subtracted from `response_magnitude`|
 
 # Output
 ## Receptive Field Results CSV File
@@ -162,8 +82,8 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |avg_response|mean firing rate of the psth across the response window|
 |response_window_rm|`response_magnitude` of all bins, regardless of significance|
 |threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the config file
-|first_latency|if `significant` = 1, the timepoint of the first bin of the response window|
-|last_latency|if `significant` = 1, the timepoint of the last bin of the response window|
+|first_latency|if `significant` = 1, the timepoint of the first bin of the response window above threshold|
+|last_latency|if `significant` = 1, the timepoint of the last bin of the response window above threshold|
 |duration|`last_latency` subtracted from `first_latency|`
 |peak_latency|the bin with the maximum firing rate|
 |peak_response|the bin that has the maximum firing rate|
