@@ -28,7 +28,11 @@ There are several ways to determine if a channel has a significant response to a
 # Calculations
 ## Questions
 * response_window_rm: is this affected by `mixed_smoothing`
+  * will be done on the unsmoothed psth if mixed_smoothing
+  * change to `response_window_tot_spikes`
 * avg_response: is this affected by `mixed_smoothing`?  
+  * will be done on the unsmoothed psth if mixed_smoothing
+  * `response_window_FR`  
 
 
 |Variable Name| Description | 
