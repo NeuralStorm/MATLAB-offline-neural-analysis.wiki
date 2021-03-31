@@ -28,17 +28,19 @@ There are several ways to determine if a channel has a significant response to a
 # Calculations
 ## Questions
 * response_window_rm: is this affected by `mixed_smoothing`
-* avg_response: is this affected by `mixed_smoothing`?
-|Name|description|
-|:-:|:-:|
+* avg_response: is this affected by `mixed_smoothing`?  
+
+
+|Variable Name| Description | 
+|:-----------:|:----------:|
 |background_rate|the mean firing rate of the psth across the baseline window|
 |background_std|the standard deviation of the firing rate of the psth across the baseline window|
 |avg_response|mean firing rate of the psth across the response window|
 |response_window_rm|`response_magnitude` of all bins, regardless of significance|
-|threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the config file
+|threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the config file|
 |first_latency|timepoint of the first bin of the response window above threshold|
 |last_latency|timepoint of the last bin of the response window above threshold|
-|duration|`last_latency` subtracted from `first_latency|`
+|duration|`last_latency` subtracted from `first_latency`|
 |peak_latency|the bin with the maximum firing rate|
 |peak_response|the bin that has the maximum firing rate|
 |corrected_peak|`background_rate` subtracted from `peak_response`|
