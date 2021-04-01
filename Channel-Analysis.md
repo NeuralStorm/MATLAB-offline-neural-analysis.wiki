@@ -4,7 +4,7 @@ To determine how each channel is contributing to the population (region) classif
 * This is only done on regions and not on channel classification
 * WE ARE ONLY DOING DROPPING
 
-# Types of Component Analysis
+# Types of Channel Analysis
 Dropping|Order|Possible Parameter value|
 |:------:|:---:|:----------------------:|
 RANDOM|N/A|`drop_rand`|
