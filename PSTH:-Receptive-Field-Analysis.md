@@ -6,11 +6,6 @@ The purpose of the PSTH Receptive Field Analysis is (1) To determine if a respon
 # Significance Determination
 There are several ways to determine if a channel has a significant response to a given event type. Here, we will outline the parameters that can be used to determine if the channel had a significant response.
 
-* How should significance be determined with `mixed_smoothing`?
-  * `mixed_smoothing` finds fbl, lbl, and duration on smoothed psth
-  * `mixed_smoothing` finds rm and peak on unsmoothed psth
-  * since smoothed is used to determine window to look it seems like `mixed_smoothing` should use smooth psth to determine significance?
-
 1. Channel psth is smoothed with a moving average filter
   * user can set `span` to control smoothing
   * if span < 3, no smoothing happens
@@ -24,23 +19,19 @@ There are several ways to determine if a channel has a significant response to a
   * check to see if baseline psth is statistically different from response psth
   * user can set `sig_check`
     * 0 = none, 1 = two sample t test, 2 = two sample ks test
+5. If significant, then find metrics
+  * if `mixed_smoothing` is true
+    * `span` >= 3, otherwise no smoothing will occur
+    * fbl, lbl, and duration will be found using the smoothed psth
+    * rm, corrected rm, peak, pbl, response window firing rate, and response window total spikes will be found based on the unsmoothed psth
 
 # Calculations
-## Questions
-* response_window_rm: is this affected by `mixed_smoothing`
-  * will be done on the unsmoothed psth if mixed_smoothing
-  * change to `response_window_tot_spikes`
-* avg_response: is this affected by `mixed_smoothing`?  
-  * will be done on the unsmoothed psth if mixed_smoothing
-  * `response_window_FR`  
-
-
 |Variable Name| Description | 
 |:-----------:|:----------:|
 |background_rate|the mean firing rate of the psth across the baseline window|
 |background_std|the standard deviation of the firing rate of the psth across the baseline window|
-|avg_response|mean firing rate of the psth across the response window|
-|response_window_rm|`response_magnitude` of all bins, regardless of significance|
+|response_window_firing_rate|mean firing rate of the psth across the response window regardless of significance. `Applies mixed_smoothing`|
+|response_window_tot_spikes|sum of all values in response window of psth regardless of significance. `Applies mixed_smoothing`|
 |threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the config file|
 |first_latency|timepoint of the first bin of the response window above threshold|
 |last_latency|timepoint of the last bin of the response window above threshold|
@@ -85,8 +76,8 @@ When the receptive field analysis is ran from the batch_rec_field function, a CS
 |significant|if the response is significant, the value = 1. If it is not significant, the value = 0.|
 |background_rate|the mean firing rate of the psth across the baseline window|
 |background_std|the standard deviation of the firing rate of the psth across the baseline window|
-|avg_response|mean firing rate of the psth across the response window|
-|response_window_rm|`response_magnitude` of all bins, regardless of significance|
+|response_window_firing_rate|mean firing rate of the psth across the response window|
+|response_window_tot_spikes|`response_magnitude` of all bins, regardless of significance|
 |threshold|`background_rate` multiplied by the number of standard deviations designated by `threshold_scalar` in the config file
 |first_latency|if `significant` = 1, the timepoint of the first bin of the response window above threshold|
 |last_latency|if `significant` = 1, the timepoint of the last bin of the response window above threshold|
