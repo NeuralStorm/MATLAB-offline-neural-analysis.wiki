@@ -1,4 +1,4 @@
-# Main Pipelines
+# Main Routines
 ## Questions  
 * Where does shannon info theory fit? Does it have a separate main?
 
