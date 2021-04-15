@@ -12,3 +12,4 @@ In general, we want to describe a selection of data using precise words. While t
 |Word         | Description |Possible Abbreviations|
 |:-----------:|:----------:|:---------------------:|
 |Feature| abstraction from the raw data that represent some variable of interest (e.g. firing rate of single neuron or power in a particular frequency band) Features can be endless, whatever variables the user creates from their data. Note that features can also be derived from population functions |feat|
+|Pipeline| a series of manual or progrematic steps taken to perform some data manipulation | |
