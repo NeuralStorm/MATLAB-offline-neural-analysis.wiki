@@ -13,4 +13,4 @@ In general, we want to describe a selection of data using precise words. While t
 |:-----------:|:----------:|:---------------------:|
 |Feature| abstraction from the raw data that represent some variable of interest (e.g. firing rate of single neuron or power in a particular frequency band) Features can be endless, whatever variables the user creates from their data. Note that features can also be derived from population functions |feat|
 |Pipeline| a user defined set of routines that is defined by stringing together multiple mains or writing their own main||
-|main| A set of commands that allows the user to run a pre-defined data analysis routine||
+|main| A function that runs a predefined  data analysis routine||
